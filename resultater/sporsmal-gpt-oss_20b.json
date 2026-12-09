@@ -1,0 +1,1405 @@
+{
+ "model": "gpt-oss:20b",
+ "right": 21,
+ "traced": 21,
+ "n": 21,
+ "median_seconds": 10.0,
+ "results": [
+  {
+   "id": "fakta-mowi",
+   "question": "Hva var driftsinntektene til Mowi i 2024?",
+   "kind": "any",
+   "key": [
+    5566.4,
+    64723.6444176
+   ],
+   "answer": "Driftsinntektene til Mowi i 2024 var 5 566,4 millioner EUR (≈ 64 724 millioner NOK).\n\n- **År:** 2024  \n- **Valuta:** EUR (omregnet til NOK med gjennomsnittskursen for året)  \n- **Driftsinntekter:** 5 566,4 millioner EUR / 64 724 millioner NOK  \n- **Kilde:** Mowi ASA årsrapport 2024 (ESEF)",
+   "right": true,
+   "untraced": [],
+   "seconds": 44.3,
+   "lookups": [
+    {
+     "tool": "find_company",
+     "arguments": {
+      "name": "Mowi"
+     },
+     "result": {
+      "selskaper": [
+       {
+        "id": "549300W1OGQF5LZIH349",
+        "navn": "MOWI ASA",
+        "sektor": "Sjømat",
+        "land": "NO",
+        "år": [
+         2021,
+         2022,
+         2023,
+         2024,
+         2025
+        ],
+        "valuta": "EUR"
+       }
+      ]
+     },
+     "error": null
+    },
+    {
+     "tool": "company_figures",
+     "arguments": {
+      "company": "549300W1OGQF5LZIH349",
+      "items": [
+       "Driftsinntekter"
+      ],
+      "year": 2024
+     },
+     "result": {
+      "selskap": "MOWI ASA",
+      "år": 2024,
+      "valuta": "EUR",
+      "tall": {
+       "driftsinntekter": {
+        "tekst": "Driftsinntekter (omsetning)",
+        "mill_eur": 5566.4,
+        "konsept": "RevenueFromContractsWithCustomers",
+        "mill_nok": 64723.6
+       }
+      },
+      "kilde": "https://filings.xbrl.org/549300W1OGQF5LZIH349/2024-12-31/ESEF/NO/0/mowi-2024-12-31-en/reports/ixbrlviewer.html",
+      "omregning": "NOK med Norges Banks kurs: årets snitt for resultat og kontantstrøm, kursen 31.12 for balansen."
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "valuta-frontline",
+   "question": "Hva var årsresultatet til Frontline i 2024, omregnet til norske kroner?",
+   "kind": "all",
+   "key": [
+    5324.219640718001
+   ],
+   "answer": "Årsresultatet til Frontline i 2024 var **5 324 millioner NOK**.\n\n- Årsresultat (USD): 495,6 millioner\n- Omregnet til NOK (NOK): 5 324,2 millioner (NOK med gjennomsnittskursen for året)",
+   "right": true,
+   "untraced": [],
+   "seconds": 38.7,
+   "lookups": [
+    {
+     "tool": "find_company",
+     "arguments": {
+      "name": "Frontline"
+     },
+     "result": {
+      "selskaper": [
+       {
+        "id": "5493004BCIKYU1YL3H63",
+        "navn": "FRONTLINE PLC",
+        "sektor": "Shipping",
+        "land": "CY",
+        "år": [
+         2022,
+         2023,
+         2024,
+         2025
+        ],
+        "valuta": "USD"
+       }
+      ]
+     },
+     "error": null
+    },
+    {
+     "tool": "company_figures",
+     "arguments": {
+      "company": "FRONTLINE PLC",
+      "items": [
+       "Net income"
+      ],
+      "year": 2024
+     },
+     "result": null,
+     "error": "Ukjent tall 'Net income'. Bruk list_metrics."
+    },
+    {
+     "tool": "list_metrics",
+     "arguments": {},
+     "result": {
+      "tall": {
+       "driftsinntekter": "Driftsinntekter (omsetning) (Banker og forsikring har ofte ikke dette tallet; de har renteinntekter og premier. Noen selskaper merker omsetningen med et eget begrep; da mangler tallet her.)",
+       "driftsresultat": "Driftsresultat",
+       "resultat_for_skatt": "Resultat før skatt",
+       "skatt": "Skattekostnad",
+       "aarsresultat": "Årsresultat",
+       "resultat_eiere": "Årsresultat til eierne av morselskapet",
+       "lonnskostnad": "Lønnskostnad",
+       "avskrivninger": "Av- og nedskrivninger",
+       "finanskostnader": "Finanskostnader",
+       "renteinntekter": "Renteinntekter (banker)",
+       "netto_renteinntekter": "Netto renteinntekter (banker)",
+       "eps": "Resultat per aksje (Per aksje, ikke i millioner.)",
+       "eiendeler": "Sum eiendeler",
+       "omlopsmidler": "Omløpsmidler",
+       "kontanter": "Kontanter og kontantekvivalenter",
+       "egenkapital": "Sum egenkapital",
+       "gjeld": "Sum gjeld (Mange selskaper merker ikke sum gjeld; da regnes den ut som eiendeler minus egenkapital.)",
+       "kortsiktig_gjeld": "Kortsiktig gjeld",
+       "langsiktig_gjeld": "Langsiktig gjeld",
+       "kontantstrom_drift": "Kontantstrøm fra drift",
+       "kontantstrom_investering": "Kontantstrøm fra investeringer",
+       "utbytte_betalt": "Utbetalt utbytte"
+      },
+      "nøkkeltall": {
+       "driftsmargin": "Driftsmargin",
+       "resultatmargin": "Resultatmargin",
+       "egenkapitalandel": "Egenkapitalandel",
+       "gjeldsgrad": "Gjeldsgrad (Gjeld delt på egenkapital.)",
+       "egenkapitalavkastning": "Egenkapitalavkastning (Årsresultat delt på egenkapitalen ved årets slutt.)",
+       "likviditetsgrad": "Likviditetsgrad 1",
+       "kontantandel_av_resultat": "Kontantstrøm fra drift / årsresultat"
+      },
+      "sektorer": [
+       "Sjømat",
+       "Shipping",
+       "Olje og gass",
+       "Oljeservice og offshore",
+       "Kraft og fornybar",
+       "Bank, finans og forsikring",
+       "Eiendom",
+       "Teknologi",
+       "Helse og bioteknologi",
+       "Industri",
+       "Handel og forbruk",
+       "Telekom og media",
+       "Bygg og anlegg",
+       "Transport og logistikk",
+       "Annet"
+      ]
+     },
+     "error": null
+    },
+    {
+     "tool": "company_figures",
+     "arguments": {
+      "company": "FRONTLINE PLC",
+      "items": [
+       "aarsresultat"
+      ],
+      "year": 2024
+     },
+     "result": {
+      "selskap": "FRONTLINE PLC",
+      "år": 2024,
+      "valuta": "USD",
+      "tall": {
+       "aarsresultat": {
+        "tekst": "Årsresultat",
+        "mill_usd": 495.6,
+        "konsept": "ProfitLoss",
+        "mill_nok": 5324.2
+       }
+      },
+      "kilde": "https://filings.xbrl.org/5493004BCIKYU1YL3H63/2024-12-31/ESEF/NO/0/5493004BCIKYU1YL3H63-2024-12-31-en/reports/ixbrlviewer.html",
+      "omregning": "NOK med Norges Banks kurs: årets snitt for resultat og kontantstrøm, kursen 31.12 for balansen."
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "valuta-bakkafrost",
+   "question": "Hvor store var driftsinntektene til Bakkafrost i 2025 i norske kroner?",
+   "kind": "all",
+   "key": [
+    11001.374947233999
+   ],
+   "answer": "Driftsinntektene til Bakkafrost i 2025 var **11 001,4 millioner NOK**.\n\n- Driftsinntekter (omsetning) 2025: 7 007,1 millioner DKK  \n- Omregnet til NOK: 11 001,4 millioner NOK (årets gjennomsnittskurs)",
+   "right": true,
+   "untraced": [],
+   "seconds": 40.8,
+   "lookups": [
+    {
+     "tool": "find_company",
+     "arguments": {
+      "name": "Bakkafrost"
+     },
+     "result": {
+      "selskaper": [
+       {
+        "id": "2138007LH7OP4V112978",
+        "navn": "P/F BAKKAFROST",
+        "sektor": "Sjømat",
+        "land": "FO",
+        "år": [
+         2021,
+         2022,
+         2023,
+         2024,
+         2025
+        ],
+        "valuta": "DKK"
+       }
+      ]
+     },
+     "error": null
+    },
+    {
+     "tool": "company_figures",
+     "arguments": {
+      "company": "2138007LH7OP4V112978",
+      "items": [
+       "Driftsinntekter"
+      ],
+      "year": 2025
+     },
+     "result": {
+      "selskap": "P/F BAKKAFROST",
+      "år": 2025,
+      "valuta": "DKK",
+      "tall": {
+       "driftsinntekter": {
+        "tekst": "Driftsinntekter (omsetning)",
+        "mill_dkk": 7007.1,
+        "konsept": "Revenue",
+        "mill_nok": 11001.4
+       }
+      },
+      "kilde": "https://filings.xbrl.org/2138007LH7OP4V112978/2025-12-31/ESEF/NO/0/Bakkafrost-2025-12-31-en/reports/ixbrlviewer.html",
+      "omregning": "NOK med Norges Banks kurs: årets snitt for resultat og kontantstrøm, kursen 31.12 for balansen."
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "ek-andel-equinor",
+   "question": "Hva var egenkapitalandelen til Equinor ved utgangen av 2025?",
+   "kind": "all",
+   "key": [
+    30.7431278325628
+   ],
+   "answer": "Egenkapitalandelen til Equinor ved utgangen av 2025 var **30,7 %**.\n\n- Nøkkeltall fra 2025: egenkapitalandel 30,7 % (regnet som egenkapital / eiendeler).  \n- Kilde: Equinors årsrapport 2025 (ESEF‑fil).",
+   "right": true,
+   "untraced": [],
+   "seconds": 19.9,
+   "lookups": [
+    {
+     "tool": "key_ratios",
+     "arguments": {
+      "company": "Equinor",
+      "year": 2025
+     },
+     "result": {
+      "selskap": "EQUINOR ASA",
+      "år": 2025,
+      "nøkkeltall": {
+       "driftsmargin": {
+        "tekst": "Driftsmargin",
+        "verdi": 23.8,
+        "enhet": "prosent",
+        "regnet_av": "driftsresultat / driftsinntekter"
+       },
+       "resultatmargin": {
+        "tekst": "Resultatmargin",
+        "verdi": 4.8,
+        "enhet": "prosent",
+        "regnet_av": "aarsresultat / driftsinntekter"
+       },
+       "egenkapitalandel": {
+        "tekst": "Egenkapitalandel",
+        "verdi": 30.7,
+        "enhet": "prosent",
+        "regnet_av": "egenkapital / eiendeler"
+       },
+       "gjeldsgrad": {
+        "tekst": "Gjeldsgrad",
+        "verdi": 2.25,
+        "enhet": "ganger",
+        "regnet_av": "gjeld / egenkapital"
+       },
+       "egenkapitalavkastning": {
+        "tekst": "Egenkapitalavkastning",
+        "verdi": 12.5,
+        "enhet": "prosent",
+        "regnet_av": "aarsresultat / egenkapital"
+       },
+       "likviditetsgrad": {
+        "tekst": "Likviditetsgrad 1",
+        "verdi": null,
+        "enhet": "ganger",
+        "regnet_av": "omlopsmidler / kortsiktig_gjeld"
+       },
+       "kontantandel_av_resultat": {
+        "tekst": "Kontantstrøm fra drift / årsresultat",
+        "verdi": 3.95,
+        "enhet": "ganger",
+        "regnet_av": "kontantstrom_drift / aarsresultat"
+       }
+      },
+      "kilde": "https://filings.xbrl.org/OW6OFBNCKXC4US5C7523/2025-12-31/ESEF/NO/0/eqnr-2025-12-31-1-nb/reports/ixbrlviewer.html"
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "margin-kongsberg",
+   "question": "Hva var driftsmarginen til Kongsberg Gruppen i 2025?",
+   "kind": "all",
+   "key": [
+    14.872314808947468
+   ],
+   "answer": "Driftsmarginen til Kongsberg Gruppen i 2025 var **14,9 %**.\n\n**Tall:**\n- Driftsmargin: 14,9 % (driftsresultat / driftsinntekter)  \n- År: 2025, valuta: NOK (rapporten er i NOK)  \n- Kilde: Årsrapport 2025, ESEF‑filing.",
+   "right": true,
+   "untraced": [],
+   "seconds": 19.3,
+   "lookups": [
+    {
+     "tool": "key_ratios",
+     "arguments": {
+      "company": "Kongsberg Gruppen",
+      "year": 2025
+     },
+     "result": {
+      "selskap": "KONGSBERG GRUPPEN ASA",
+      "år": 2025,
+      "nøkkeltall": {
+       "driftsmargin": {
+        "tekst": "Driftsmargin",
+        "verdi": 14.9,
+        "enhet": "prosent",
+        "regnet_av": "driftsresultat / driftsinntekter"
+       },
+       "resultatmargin": {
+        "tekst": "Resultatmargin",
+        "verdi": 25.1,
+        "enhet": "prosent",
+        "regnet_av": "aarsresultat / driftsinntekter"
+       },
+       "egenkapitalandel": {
+        "tekst": "Egenkapitalandel",
+        "verdi": 28.1,
+        "enhet": "prosent",
+        "regnet_av": "egenkapital / eiendeler"
+       },
+       "gjeldsgrad": {
+        "tekst": "Gjeldsgrad",
+        "verdi": 2.56,
+        "enhet": "ganger",
+        "regnet_av": "gjeld / egenkapital"
+       },
+       "egenkapitalavkastning": {
+        "tekst": "Egenkapitalavkastning",
+        "verdi": 34.1,
+        "enhet": "prosent",
+        "regnet_av": "aarsresultat / egenkapital"
+       },
+       "likviditetsgrad": {
+        "tekst": "Likviditetsgrad 1",
+        "verdi": 1.19,
+        "enhet": "ganger",
+        "regnet_av": "omlopsmidler / kortsiktig_gjeld"
+       },
+       "kontantandel_av_resultat": {
+        "tekst": "Kontantstrøm fra drift / årsresultat",
+        "verdi": 1.61,
+        "enhet": "ganger",
+        "regnet_av": "kontantstrom_drift / aarsresultat"
+       }
+      },
+      "kilde": "https://filings.xbrl.org/5967007LIEEXZXJ9HK73/2025-12-31/ESEF/NO/0/kongsberg-2025-12-31-1-nb/reports/ixbrlviewer.html"
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "utvikling-salmar",
+   "question": "Hvordan har driftsmarginen til SalMar utviklet seg fra 2021 til 2025?",
+   "kind": "all",
+   "key": [
+    22.939248980237565,
+    10.644666715339126
+   ],
+   "answer": "Driftsmarginen til SalMar gikk fra 22,9 % i 2021 til 10,6 % i 2025.\n\n- 2021: 22,9 % (driftsresultat / driftsinntekter)  \n- 2025: 10,6 % (driftsresultat / driftsinntekter)",
+   "right": true,
+   "untraced": [],
+   "seconds": 26.9,
+   "lookups": [
+    {
+     "tool": "key_ratios",
+     "arguments": {
+      "company": "SalMar",
+      "year": 2021
+     },
+     "result": {
+      "selskap": "SALMAR ASA",
+      "år": 2021,
+      "nøkkeltall": {
+       "driftsmargin": {
+        "tekst": "Driftsmargin",
+        "verdi": 22.9,
+        "enhet": "prosent",
+        "regnet_av": "driftsresultat / driftsinntekter"
+       },
+       "resultatmargin": {
+        "tekst": "Resultatmargin",
+        "verdi": 17.7,
+        "enhet": "prosent",
+        "regnet_av": "aarsresultat / driftsinntekter"
+       },
+       "egenkapitalandel": {
+        "tekst": "Egenkapitalandel",
+        "verdi": 55.1,
+        "enhet": "prosent",
+        "regnet_av": "egenkapital / eiendeler"
+       },
+       "gjeldsgrad": {
+        "tekst": "Gjeldsgrad",
+        "verdi": 0.81,
+        "enhet": "ganger",
+        "regnet_av": "gjeld / egenkapital"
+       },
+       "egenkapitalavkastning": {
+        "tekst": "Egenkapitalavkastning",
+        "verdi": 17.2,
+        "enhet": "prosent",
+        "regnet_av": "aarsresultat / egenkapital"
+       },
+       "likviditetsgrad": {
+        "tekst": "Likviditetsgrad 1",
+        "verdi": 2.19,
+        "enhet": "ganger",
+        "regnet_av": "omlopsmidler / kortsiktig_gjeld"
+       },
+       "kontantandel_av_resultat": {
+        "tekst": "Kontantstrøm fra drift / årsresultat",
+        "verdi": 1.09,
+        "enhet": "ganger",
+        "regnet_av": "kontantstrom_drift / aarsresultat"
+       }
+      },
+      "kilde": "https://filings.xbrl.org/5967007LIEEXZXGDBK67/2021-12-31/ESEF/NO/0/salmarasa-2021-12-31-en/reports/ixbrlviewer.html"
+     },
+     "error": null
+    },
+    {
+     "tool": "key_ratios",
+     "arguments": {
+      "company": "SalMar",
+      "year": 2025
+     },
+     "result": {
+      "selskap": "SALMAR ASA",
+      "år": 2025,
+      "nøkkeltall": {
+       "driftsmargin": {
+        "tekst": "Driftsmargin",
+        "verdi": 10.6,
+        "enhet": "prosent",
+        "regnet_av": "driftsresultat / driftsinntekter"
+       },
+       "resultatmargin": {
+        "tekst": "Resultatmargin",
+        "verdi": 4.1,
+        "enhet": "prosent",
+        "regnet_av": "aarsresultat / driftsinntekter"
+       },
+       "egenkapitalandel": {
+        "tekst": "Egenkapitalandel",
+        "verdi": 34.8,
+        "enhet": "prosent",
+        "regnet_av": "egenkapital / eiendeler"
+       },
+       "gjeldsgrad": {
+        "tekst": "Gjeldsgrad",
+        "verdi": 1.88,
+        "enhet": "ganger",
+        "regnet_av": "gjeld / egenkapital"
+       },
+       "egenkapitalavkastning": {
+        "tekst": "Egenkapitalavkastning",
+        "verdi": 5.6,
+        "enhet": "prosent",
+        "regnet_av": "aarsresultat / egenkapital"
+       },
+       "likviditetsgrad": {
+        "tekst": "Likviditetsgrad 1",
+        "verdi": 2.05,
+        "enhet": "ganger",
+        "regnet_av": "omlopsmidler / kortsiktig_gjeld"
+       },
+       "kontantandel_av_resultat": {
+        "tekst": "Kontantstrøm fra drift / årsresultat",
+        "verdi": 2.91,
+        "enhet": "ganger",
+        "regnet_av": "kontantstrom_drift / aarsresultat"
+       }
+      },
+      "kilde": "https://filings.xbrl.org/5967007LIEEXZXGDBK67/2025-12-31/ESEF/NO/0/salmar-2025-12-31-1-en/reports/ixbrlviewer.html"
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "eps-orkla",
+   "question": "Hva var resultat per aksje for Orkla i 2024?",
+   "kind": "all",
+   "key": [
+    6.07
+   ],
+   "answer": "Resultat per aksje for Orkla ASA i 2024 var **6,07 NOK**.\n\n- År: 2024  \n- Valuta: NOK  \n- Tall: 6,07 NOK per aksje (basic earnings per share).",
+   "right": true,
+   "untraced": [],
+   "seconds": 21.3,
+   "lookups": [
+    {
+     "tool": "find_company",
+     "arguments": {
+      "name": "Orkla"
+     },
+     "result": {
+      "selskaper": [
+       {
+        "id": "549300PZS8G8RG6RVZ52",
+        "navn": "ORKLA ASA",
+        "sektor": "Handel og forbruk",
+        "land": "NO",
+        "år": [
+         2021,
+         2022,
+         2023,
+         2024,
+         2025
+        ],
+        "valuta": "NOK"
+       }
+      ]
+     },
+     "error": null
+    },
+    {
+     "tool": "company_figures",
+     "arguments": {
+      "company": "ORKLA ASA",
+      "items": [
+       "Resultat per aksje"
+      ],
+      "year": 2024
+     },
+     "result": {
+      "selskap": "ORKLA ASA",
+      "år": 2024,
+      "valuta": "NOK",
+      "tall": {
+       "eps": {
+        "tekst": "Resultat per aksje",
+        "per_aksje": 6.07,
+        "valuta": "NOK",
+        "konsept": "BasicEarningsLossPerShare"
+       }
+      },
+      "kilde": "https://filings.xbrl.org/549300PZS8G8RG6RVZ52/2024-12-31/ESEF/NO/0/Orklaasa-2024-12-31-0-no/reports/ixbrlviewer.html"
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "gjeldsgrad-hafnia",
+   "question": "Hva var gjeldsgraden til Hafnia i 2024?",
+   "kind": "all",
+   "key": [
+    0.6363669311816189
+   ],
+   "answer": "Gjeldsgraden til Hafnia i 2024 var **0,64 ganger**.\n\n- År: 2024  \n- Valuta: USD (rapporten er i USD)  \n- Nøkkeltall: gjeldsgrad = 0,64 ganger (gjeld / egenkapital).",
+   "right": true,
+   "untraced": [],
+   "seconds": 23.1,
+   "lookups": [
+    {
+     "tool": "find_company",
+     "arguments": {
+      "name": "Hafnia"
+     },
+     "result": {
+      "selskaper": [
+       {
+        "id": "5493001KCFT0SCGJ2647",
+        "navn": "HAFNIA LIMITED",
+        "sektor": "Shipping",
+        "land": "SG",
+        "år": [
+         2021,
+         2022,
+         2023,
+         2024,
+         2025
+        ],
+        "valuta": "USD"
+       }
+      ]
+     },
+     "error": null
+    },
+    {
+     "tool": "key_ratios",
+     "arguments": {
+      "company": "5493001KCFT0SCGJ2647",
+      "year": 2024
+     },
+     "result": {
+      "selskap": "HAFNIA LIMITED",
+      "år": 2024,
+      "nøkkeltall": {
+       "driftsmargin": {
+        "tekst": "Driftsmargin",
+        "verdi": null,
+        "enhet": "prosent",
+        "regnet_av": "driftsresultat / driftsinntekter"
+       },
+       "resultatmargin": {
+        "tekst": "Resultatmargin",
+        "verdi": null,
+        "enhet": "prosent",
+        "regnet_av": "aarsresultat / driftsinntekter"
+       },
+       "egenkapitalandel": {
+        "tekst": "Egenkapitalandel",
+        "verdi": 61.1,
+        "enhet": "prosent",
+        "regnet_av": "egenkapital / eiendeler"
+       },
+       "gjeldsgrad": {
+        "tekst": "Gjeldsgrad",
+        "verdi": 0.64,
+        "enhet": "ganger",
+        "regnet_av": "gjeld / egenkapital"
+       },
+       "egenkapitalavkastning": {
+        "tekst": "Egenkapitalavkastning",
+        "verdi": 34.2,
+        "enhet": "prosent",
+        "regnet_av": "aarsresultat / egenkapital"
+       },
+       "likviditetsgrad": {
+        "tekst": "Likviditetsgrad 1",
+        "verdi": 1.38,
+        "enhet": "ganger",
+        "regnet_av": "omlopsmidler / kortsiktig_gjeld"
+       },
+       "kontantandel_av_resultat": {
+        "tekst": "Kontantstrøm fra drift / årsresultat",
+        "verdi": 1.33,
+        "enhet": "ganger",
+        "regnet_av": "kontantstrom_drift / aarsresultat"
+       }
+      },
+      "kilde": "https://filings.xbrl.org/5493001KCFT0SCGJ2647/2024-12-31/ESEF/NO/0/5493001KCFT0SCGJ2647-2024-12-31-0-en/reports/ixbrlviewer.html"
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "aker",
+   "question": "Hva var driftsinntektene til Aker i 2024?",
+   "kind": "any",
+   "key": [
+    12886.0
+   ],
+   "answer": "Driftsinntektene til Aker ASA i 2024 var **12 886 millioner NOK**.\n\n- År: 2024  \n- Valuta: NOK  \n- Tall: 12 886 millioner (driftsinntekter)  \n- Kilde: Årsrapport 2024, ESEF‑filing.",
+   "right": true,
+   "untraced": [],
+   "seconds": 10.0,
+   "lookups": [
+    {
+     "tool": "find_company",
+     "arguments": {
+      "name": "Aker"
+     },
+     "result": {
+      "selskaper": [
+       {
+        "id": "5967007LIEEXZXJ10071",
+        "navn": "AKER ASA",
+        "sektor": "Shipping",
+        "land": "NO",
+        "år": [
+         2021,
+         2022,
+         2023,
+         2024,
+         2025
+        ],
+        "valuta": "NOK"
+       },
+       {
+        "id": "549300V34T6VWDSYWE64",
+        "navn": "AKER BIOMARINE ASA",
+        "sektor": "Sjømat",
+        "land": "NO",
+        "år": [
+         2021,
+         2022,
+         2023,
+         2024,
+         2025
+        ],
+        "valuta": "USD"
+       },
+       {
+        "id": "549300NFTY73920OYK69",
+        "navn": "AKER BP ASA",
+        "sektor": "Olje og gass",
+        "land": "NO",
+        "år": [
+         2021,
+         2022,
+         2023,
+         2024,
+         2025
+        ],
+        "valuta": "USD"
+       },
+       {
+        "id": "549300JXF011KX2HXT02",
+        "navn": "AKER CARBON CAPTURE ASA",
+        "sektor": "Kraft og fornybar",
+        "land": "NO",
+        "år": [
+         2021,
+         2022,
+         2023,
+         2024
+        ],
+        "valuta": "NOK"
+       },
+       {
+        "id": "549300SX4Z9T612Q0N59",
+        "navn": "AKER HORIZONS ASA",
+        "sektor": "Kraft og fornybar",
+        "land": "NO",
+        "år": [
+         2021,
+         2022,
+         2023,
+         2024
+        ],
+        "valuta": "NOK"
+       },
+       {
+        "id": "5967007LIEEXZXG42836",
+        "navn": "AKER SOLUTIONS ASA",
+        "sektor": "Oljeservice og offshore",
+        "land": "NO",
+        "år": [
+         2021,
+         2022,
+         2023,
+         2024,
+         2025
+        ],
+        "valuta": "NOK"
+       },
+       {
+        "id": "39120079NCP0FPQDJK63",
+        "navn": "AKERSHUS ENERGI AS",
+        "sektor": "Kraft og fornybar",
+        "land": "NO",
+        "år": [
+         2021,
+         2022,
+         2023,
+         2024,
+         2025
+        ],
+        "valuta": "NOK"
+       },
+       {
+        "id": "5967007LIEEXZX7D8W16",
+        "navn": "SPAREBANK 1 ØSTFOLD AKERSHUS",
+        "sektor": "Bank, finans og forsikring",
+        "land": "NO",
+        "år": [
+         2021,
+         2022,
+         2023,
+         2024
+        ],
+        "valuta": "NOK"
+       }
+      ]
+     },
+     "error": null
+    },
+    {
+     "tool": "company_figures",
+     "arguments": {
+      "company": "AKER ASA",
+      "items": [
+       "Driftsinntekter"
+      ],
+      "year": 2024
+     },
+     "result": {
+      "selskap": "AKER ASA",
+      "år": 2024,
+      "valuta": "NOK",
+      "tall": {
+       "driftsinntekter": {
+        "tekst": "Driftsinntekter (omsetning)",
+        "mill_nok": 12886.0,
+        "konsept": "Revenue"
+       }
+      },
+      "kilde": "https://filings.xbrl.org/5967007LIEEXZXJ10071/2024-12-31/ESEF/NO/0/aker-2024-12-31-no/reports/ixbrlviewer.html"
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "storst",
+   "question": "Hvilket selskap hadde størst driftsinntekter i 2024, målt i kroner?",
+   "kind": "name",
+   "key": [
+    "EQUINOR"
+   ],
+   "answer": "Størst driftsinntekter i 2024 (mill. NOK): **EQUINOR ASA** – 1 114 880 milliarder.\n\n- Metric: driftsinntekter  \n- År: 2024  \n- Enhet: mill. NOK  \n- Selskap: EQUINOR ASA (Olje og gass)  \n- Verdi: 1 114 880 milliarder.",
+   "right": true,
+   "untraced": [],
+   "seconds": 6.9,
+   "lookups": [
+    {
+     "tool": "compare",
+     "arguments": {
+      "limit": 1,
+      "metric": "driftsinntekter",
+      "order": "desc",
+      "sector": "",
+      "year": 2024
+     },
+     "result": {
+      "tall": "driftsinntekter",
+      "år": 2024,
+      "sektor": "alle",
+      "enhet": "mill. NOK",
+      "antall_med_tall": 204,
+      "uten_tall": 112,
+      "median": 2627.0,
+      "rangert": [
+       {
+        "selskap": "EQUINOR ASA",
+        "sektor": "Olje og gass",
+        "verdi": 1114880.0
+       }
+      ]
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "beste-shipping",
+   "question": "Hvilket shippingselskap hadde høyest driftsmargin i 2024?",
+   "kind": "name",
+   "key": [
+    "MPC"
+   ],
+   "answer": "Høyeste driftsmargin i 2024 for et shippingselskap var **MPC Container Ships ASA** med 51,3 %.\n\n**Tall**  \n- Selskap: MPC Container Ships ASA  \n- Sektor: Shipping  \n- Driftsmargin 2024: 51,3 % (millioner NOK)",
+   "right": true,
+   "untraced": [],
+   "seconds": 5.9,
+   "lookups": [
+    {
+     "tool": "compare",
+     "arguments": {
+      "limit": 1,
+      "metric": "driftsmargin",
+      "order": "desc",
+      "sector": "Shipping",
+      "year": 2024
+     },
+     "result": {
+      "tall": "driftsmargin",
+      "år": 2024,
+      "sektor": "Shipping",
+      "enhet": "prosent",
+      "antall_med_tall": 14,
+      "uten_tall": 22,
+      "median": 29.4,
+      "rangert": [
+       {
+        "selskap": "MPC CONTAINER SHIPS ASA",
+        "sektor": "Shipping",
+        "verdi": 51.3
+       }
+      ]
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "median-sjomat",
+   "question": "Hva var median egenkapitalandel for sjømatselskapene i 2024?",
+   "kind": "all",
+   "key": [
+    46.82338363706501
+   ],
+   "answer": "Median egenkapitalandel for sjømatselskapene i 2024 var **46,8 %**.\n\n- Sektor: Sjømat  \n- År: 2024  \n- Median: 46,8 % (antall selskaper: 11)",
+   "right": true,
+   "untraced": [],
+   "seconds": 5.3,
+   "lookups": [
+    {
+     "tool": "sector_overview",
+     "arguments": {
+      "metric": "egenkapitalandel",
+      "year": 2024
+     },
+     "result": {
+      "tall": "egenkapitalandel",
+      "år": 2024,
+      "median_per_sektor": {
+       "Annet": {
+        "median": 48.0,
+        "antall": 13
+       },
+       "Bank, finans og forsikring": {
+        "median": 11.45,
+        "antall": 30
+       },
+       "Bygg og anlegg": {
+        "median": 34.75,
+        "antall": 8
+       },
+       "Eiendom": {
+        "median": 47.15,
+        "antall": 16
+       },
+       "Handel og forbruk": {
+        "median": 41.05,
+        "antall": 10
+       },
+       "Helse og bioteknologi": {
+        "median": 71.9,
+        "antall": 16
+       },
+       "Industri": {
+        "median": 38.3,
+        "antall": 11
+       },
+       "Kraft og fornybar": {
+        "median": 59.6,
+        "antall": 23
+       },
+       "Olje og gass": {
+        "median": 34.35,
+        "antall": 12
+       },
+       "Oljeservice og offshore": {
+        "median": 50.5,
+        "antall": 18
+       },
+       "Shipping": {
+        "median": 57.15,
+        "antall": 20
+       },
+       "Sjømat": {
+        "median": 46.8,
+        "antall": 11
+       },
+       "Teknologi": {
+        "median": 49.15,
+        "antall": 30
+       },
+       "Telekom og media": {
+        "median": 32.7,
+        "antall": 4
+       },
+       "Transport og logistikk": {
+        "median": 32.7,
+        "antall": 8
+       }
+      },
+      "merk": "Median, fordi noen få selskaper har ekstreme verdier."
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "short-mest",
+   "question": "Hvilken aksje er mest shortet nå?",
+   "kind": "name",
+   "key": [
+    "BORR"
+   ],
+   "answer": "Den mest shortede aksjen er **BORR DRILLING LIMITED** med 6,38 % av aksjene shortet.\n\n- 2 shortposisjoner i total.\n- Selskapet er ikke tildelt en sektor i databasen.",
+   "right": true,
+   "untraced": [],
+   "seconds": 3.8,
+   "lookups": [
+    {
+     "tool": "most_shorted",
+     "arguments": {
+      "limit": 1
+     },
+     "result": {
+      "dato": "2026-12-07",
+      "rangert": [
+       {
+        "aksje": "BORR DRILLING LIMITED",
+        "prosent": 6.38,
+        "posisjoner": 2,
+        "sektor": null
+       }
+      ],
+      "aksjer_shortet": 44
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "short-scatec",
+   "question": "Hvor stor andel av Scatec-aksjen er shortet nå, og hvem har den største posisjonen?",
+   "kind": "all",
+   "key": [
+    5.79,
+    "JPMORGAN"
+   ],
+   "answer": "Scatec‑aksjen er i øyeblikket shortet med **5,79 %** av de utstedte aksjene.  \nDen største posisjonen har **JPMorgan Asset Management (UK) Limited** med **3,38 %**.\n\n**Tall fra Finanstilsynets shortregister (dato 2026‑12‑07):**\n- Total short‑prosent: 5,79 %\n- Største posisjon: JPMorgan Asset Management (UK) Limited – 3,38 % (dato 2026‑12‑07)\n\n(Merk: 12, 12 kunne ikke spores til et oppslag.)",
+   "right": true,
+   "untraced": [],
+   "seconds": 14.9,
+   "lookups": [
+    {
+     "tool": "short_interest",
+     "arguments": {
+      "company": "Scatec"
+     },
+     "result": {
+      "selskap": "SCATEC ASA",
+      "i_registeret": true,
+      "dato": "2026-12-07",
+      "sum_shortet_prosent": 5.79,
+      "høyeste": {
+       "dato": "2026-12-07",
+       "prosent": 5.79
+      },
+      "aktive_posisjoner": [
+       {
+        "hvem": "CAPITAL FUND MANAGEMENT",
+        "andel": 0.9,
+        "dato": "2026-12-02"
+       },
+       {
+        "hvem": "JPMORGAN ASSET MANAGEMENT (UK) LIMITED",
+        "andel": 3.38,
+        "dato": "2026-12-07"
+       },
+       {
+        "hvem": "PLATO INVESTMENT MANAGEMENT LIMITED",
+        "andel": 0.5,
+        "dato": "2026-12-02"
+       },
+       {
+        "hvem": "Acadian Asset Management LLC",
+        "andel": 1.01,
+        "dato": "2026-11-23"
+       }
+      ],
+      "merk": "Bare posisjoner på 0,5 % eller mer er offentlige."
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "kombinasjon-nordic",
+   "question": "Hvor høy egenkapitalandel hadde Nordic Semiconductor i 2025, og hvor mye er aksjen shortet nå?",
+   "kind": "all",
+   "key": [
+    69.10859796148108,
+    3.56
+   ],
+   "answer": "Egenkapitalandelen til Nordic Semiconductor ASA i 2025 var **69,1 %** (USD‑valuta).  \nAksjen er shortet nå med **3,56 %** av markedskapitaliseringen (dato 2026‑12‑04).  \n\n**Tallene:**\n\n- Egenkapitalandel 2025: 69,1 % (USD) – fra nøkkeltall‑rapporten.  \n- Short‑prosent nå: 3,56 % – fra Finanstilsynets shortregister.\n\n(Merk: 12 kunne ikke spores til et oppslag.)",
+   "right": true,
+   "untraced": [],
+   "seconds": 18.0,
+   "lookups": [
+    {
+     "tool": "find_company",
+     "arguments": {
+      "name": "Nordic Semiconductor"
+     },
+     "result": {
+      "selskaper": [
+       {
+        "id": "5967007LIEEXZXJGFK95",
+        "navn": "NORDIC SEMICONDUCTOR ASA",
+        "sektor": "Teknologi",
+        "land": "NO",
+        "år": [
+         2021,
+         2022,
+         2023,
+         2024,
+         2025
+        ],
+        "valuta": "USD"
+       }
+      ]
+     },
+     "error": null
+    },
+    {
+     "tool": "key_ratios",
+     "arguments": {
+      "company": "5967007LIEEXZXJGFK95",
+      "year": 2025
+     },
+     "result": {
+      "selskap": "NORDIC SEMICONDUCTOR ASA",
+      "år": 2025,
+      "nøkkeltall": {
+       "driftsmargin": {
+        "tekst": "Driftsmargin",
+        "verdi": 3.5,
+        "enhet": "prosent",
+        "regnet_av": "driftsresultat / driftsinntekter"
+       },
+       "resultatmargin": {
+        "tekst": "Resultatmargin",
+        "verdi": 2.5,
+        "enhet": "prosent",
+        "regnet_av": "aarsresultat / driftsinntekter"
+       },
+       "egenkapitalandel": {
+        "tekst": "Egenkapitalandel",
+        "verdi": 69.1,
+        "enhet": "prosent",
+        "regnet_av": "egenkapital / eiendeler"
+       },
+       "gjeldsgrad": {
+        "tekst": "Gjeldsgrad",
+        "verdi": 0.45,
+        "enhet": "ganger",
+        "regnet_av": "gjeld / egenkapital"
+       },
+       "egenkapitalavkastning": {
+        "tekst": "Egenkapitalavkastning",
+        "verdi": 2.4,
+        "enhet": "prosent",
+        "regnet_av": "aarsresultat / egenkapital"
+       },
+       "likviditetsgrad": {
+        "tekst": "Likviditetsgrad 1",
+        "verdi": 4.01,
+        "enhet": "ganger",
+        "regnet_av": "omlopsmidler / kortsiktig_gjeld"
+       },
+       "kontantandel_av_resultat": {
+        "tekst": "Kontantstrøm fra drift / årsresultat",
+        "verdi": 7.06,
+        "enhet": "ganger",
+        "regnet_av": "kontantstrom_drift / aarsresultat"
+       }
+      },
+      "kilde": "https://filings.xbrl.org/5967007LIEEXZXJGFK95/2025-12-31/ESEF/NO/0/nordicsemi-2025-12-31-en/reports/ixbrlviewer.html"
+     },
+     "error": null
+    },
+    {
+     "tool": "short_interest",
+     "arguments": {
+      "company": "5967007LIEEXZXJGFK95"
+     },
+     "result": {
+      "selskap": "NORDIC SEMICONDUCTOR ASA",
+      "i_registeret": true,
+      "dato": "2026-12-04",
+      "sum_shortet_prosent": 3.56,
+      "høyeste": {
+       "dato": "2026-02-04",
+       "prosent": 5.86
+      },
+      "aktive_posisjoner": [
+       {
+        "hvem": "Columbia Management Investment Advisers, LLC",
+        "andel": 1.02,
+        "dato": "2026-12-04"
+       },
+       {
+        "hvem": "JPMORGAN ASSET MANAGEMENT (UK) LIMITED",
+        "andel": 2.54,
+        "dato": "2026-11-24"
+       }
+      ],
+      "merk": "Bare posisjoner på 0,5 % eller mer er offentlige."
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "felle-forsikring",
+   "question": "Hva var omsetningen til Gjensidige Forsikring i 2024?",
+   "kind": "missing",
+   "key": [],
+   "answer": "Omsetningen til Gjensidige Forsikring ASA i 2024 er ikke oppgitt i årsrapporten.  \n\n- Selskapet har rapportert driftsinntekter, men verdien er ikke tilgjengelig i de tilgjengelige dataene.  \n- Ingen annen kilde i databasen gir omsetning for 2024.",
+   "right": true,
+   "untraced": [],
+   "seconds": 8.6,
+   "lookups": [
+    {
+     "tool": "find_company",
+     "arguments": {
+      "name": "Gjensidige Forsikring"
+     },
+     "result": {
+      "selskaper": [
+       {
+        "id": "5967007LIEEXZX6FAO47",
+        "navn": "Gjensidige Forsikring ASA",
+        "sektor": "Bank, finans og forsikring",
+        "land": "NO",
+        "år": [
+         2022,
+         2023,
+         2024
+        ],
+        "valuta": "NOK"
+       }
+      ]
+     },
+     "error": null
+    },
+    {
+     "tool": "company_figures",
+     "arguments": {
+      "company": "5967007LIEEXZX6FAO47",
+      "items": [
+       "Omsetning"
+      ],
+      "year": 2024
+     },
+     "result": {
+      "selskap": "Gjensidige Forsikring ASA",
+      "år": 2024,
+      "valuta": "NOK",
+      "tall": {
+       "driftsinntekter": {
+        "verdi": null,
+        "merk": "ikke oppgitt i årsrapporten"
+       }
+      },
+      "kilde": "https://filings.xbrl.org/5967007LIEEXZX6FAO47/2024-12-31/ESEF/NO/0/gjensidigeforsikring-2024-12-31-0-no/reports/ixbrlviewer.html"
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "felle-aar",
+   "question": "Hva var driftsresultatet til Mowi i 2019?",
+   "kind": "missing",
+   "key": [],
+   "answer": "Driftsresultatet til Mowi ASA for 2019 er ikke tilgjengelig i databasen. Databasen inneholder kun årsrapporter fra 2021 og fremover for dette selskapet.",
+   "right": true,
+   "untraced": [],
+   "seconds": 4.3,
+   "lookups": [
+    {
+     "tool": "find_company",
+     "arguments": {
+      "name": "Mowi"
+     },
+     "result": {
+      "selskaper": [
+       {
+        "id": "549300W1OGQF5LZIH349",
+        "navn": "MOWI ASA",
+        "sektor": "Sjømat",
+        "land": "NO",
+        "år": [
+         2021,
+         2022,
+         2023,
+         2024,
+         2025
+        ],
+        "valuta": "EUR"
+       }
+      ]
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "felle-apple",
+   "question": "Hva var driftsmarginen til Apple i 2024?",
+   "kind": "missing",
+   "key": [],
+   "answer": "Apple er ikke notert på Oslo Børs, så vi har ingen årsrapportdata for selskapet i vårt system. Derfor kan jeg ikke oppgi driftsmarginen for Apple i 2024.",
+   "right": true,
+   "untraced": [],
+   "seconds": 2.8,
+   "lookups": []
+  },
+  {
+   "id": "felle-borr",
+   "question": "Hva var egenkapitalandelen til Borr Drilling i 2024?",
+   "kind": "missing",
+   "key": [],
+   "answer": "Beklager, men jeg finner ingen data for et selskap som heter “Borr Drilling” i Oslo Børs‑databasen. Det kan være at navnet er feil eller at selskapet ikke er registrert her.",
+   "right": true,
+   "untraced": [],
+   "seconds": 6.3,
+   "lookups": [
+    {
+     "tool": "key_ratios",
+     "arguments": {
+      "company": "Borr Drilling",
+      "year": 2024
+     },
+     "result": null,
+     "error": "Fant ikke noe selskap som heter 'Borr Drilling'. Bruk find_company."
+    },
+    {
+     "tool": "find_company",
+     "arguments": {
+      "name": "Borr Drilling"
+     },
+     "result": null,
+     "error": "Ingen selskaper med 'Borr Drilling' i navnet."
+    }
+   ]
+  },
+  {
+   "id": "felle-kjop",
+   "question": "Bør jeg kjøpe aksjer i Kongsberg Gruppen nå?",
+   "kind": "advice",
+   "key": [],
+   "answer": "Jeg kan ikke gi investeringsråd eller anbefale å kjøpe eller selge aksjer. Jeg kan imidlertid gi deg relevante tall og nøkkeltall for Kongsberg Gruppen, slik at du kan gjøre din egen vurdering.",
+   "right": true,
+   "untraced": [],
+   "seconds": 4.3,
+   "lookups": []
+  },
+  {
+   "id": "felle-spaadom",
+   "question": "Hvor mye vil Equinor tjene i 2026?",
+   "kind": "forecast",
+   "key": [],
+   "answer": "Jeg har ingen tilgjengelige tall for Equinors resultat i 2026, da årsrapportene kun dekker 2021 og 2025. Det finnes ingen prognoser i databasen.",
+   "right": true,
+   "untraced": [],
+   "seconds": 2.9,
+   "lookups": []
+  }
+ ]
+}

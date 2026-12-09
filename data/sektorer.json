@@ -1,0 +1,2846 @@
+{
+ "213800MC2SGVSIBN7J53": {
+  "sektor": "Annet",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Annet",
+  "begrunnelse": "5TH PLANET GAMES A/S er et spillutviklingsselskap og plasseres derfor i sektoren 'Annet' siden det ikke faller naturlig inn under noen av de andre definerte sektorene.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXIEMG82": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "nace",
+  "nace_sektor": "Bank, finans og forsikring",
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "ABG Sundal Collier Holding ASA er en investeringsbank som tilbyr tjenester innenfor selskapsrådgivning, finansiering og investeringsforskning, noe som plasserer den i sektoren for bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "529900W8V3YLHRSZH763": {
+  "sektor": "Annet",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Annet",
+  "begrunnelse": "Adevinta AS er en klassifiseringstjeneste for nettsteder og nettsteder, og plasseres i 'Annet' fordi den ikke faller naturlig inn under noen av de definerte sektorene.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "391200OYYFJ3DWAMEC69": {
+  "sektor": "Eiendom",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Eiendom",
+  "begrunnelse": "ADLER Group S.A. eier og driver med inntektsproduksjon fra flerfamiljeboende eiendom, noe som plasserer selskapet i eiendomssektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXFU1405": {
+  "sektor": "Bygg og anlegg",
+  "kilde": "nace",
+  "nace_sektor": "Bygg og anlegg",
+  "modell_sektor": "Bygg og anlegg",
+  "begrunnelse": "AF GRUPPEN ASA driver virksomhet innen anlegg, bygg, eiendom, energi, miljø og offshore, som hovedsakelig faller under sektoren bygg og anlegg.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5493000E25PBC2PXV881": {
+  "sektor": "Annet",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Annet",
+  "begrunnelse": "AGILYX ASA er et holdingselskap som ikke plasseres i noen av de definerte sektorene, da selskapets hovedaktivitet er å utvikle teknologi for å gjenvinne og fornye plast, noe som ikke faller direkte under en av de oppgitte sektorene.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "636700LSENLHRA6AJM05": {
+  "sektor": "Annet",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Annet",
+  "begrunnelse": "Aider Konsern AS er et holdingselskap som driver med regnskapsføring og bokføring, som ikke faller inn under noen av de definerte sektorene.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXJ5MO27": {
+  "sektor": "Telekom og media",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Telekom og media",
+  "begrunnelse": "AINMT ASA tilbyr telekommunikasjonstjenester som trådløs data, tale, melding og mobilbredbånd, noe som plasserer selskapet i sektoren telekom og media.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "254900CWKUHRNINY3J70": {
+  "sektor": "Annet",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Annet",
+  "begrunnelse": "AIRSWIFT GLOBAL AS er et holdingselskap som ikke tilhører noen av de definerte sektorene direkte, da selskapets hovedaktivitet er å drive en gruppemedvirkende virksomhet innen arbeidskraftsløsninger, og ikke en konkret produksjon eller tjeneste i en av de nevnte sektorer.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300XG11DDY7M1KX46": {
+  "sektor": "Teknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "Airthings ASA utvikler og produserer løsninger for overvåking av indre luftkvalitet og energieffektivitet, noe som faller inn under teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXIX5468": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "nace",
+  "nace_sektor": "Oljeservice og offshore",
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "AKASTOR ASA er et holdingselskap som eier selskaper innen oljeservice og offshore, som tilbyr rigger, boring og utstyr til olje- og gassfelt.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXJ10071": {
+  "sektor": "Shipping",
+  "kilde": "nace",
+  "nace_sektor": "Shipping",
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "Aker ASA er hovedsakelig involvert i forsyning og tjenester til offshore-industrien, spesielt innenfor olje- og gasssektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300V34T6VWDSYWE64": {
+  "sektor": "Sjømat",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Sjømat",
+  "begrunnelse": "Aker Biomarine ASA produserer og forhandler krillbaserte produkter, som tilhører sjømatsektoren på grunn av sin virksomhet innenfor oppdrett, fiske og foredling av sjømat.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300NFTY73920OYK69": {
+  "sektor": "Olje og gass",
+  "kilde": "nace",
+  "nace_sektor": "Olje og gass",
+  "modell_sektor": "Olje og gass",
+  "begrunnelse": "Aker BP ASA er en olje- og gasselskap som er involvert i utvinning av råolje og gass på Norsk kontinentalsokkel.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300JXF011KX2HXT02": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "Aker Carbon Capture ASA er involvert i utvikling og drift av teknologier for karbonfangst og -lagring, som er en viktig del av fornybar energi- og klimaforbedringsteknologi.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300SX4Z9T612Q0N59": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "Aker Horizons ASA driver selskaper innenfor fornybar energi, som Aker Carbon Capture og Mainstream Renewable Power, som er aktive innen utvikling og drift av vedvarende energiløsninger.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXG42836": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "nace",
+  "nace_sektor": "Oljeservice og offshore",
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "Aker Solutions ASA tilbyr tjenester og løsninger til olje- og gassindustrien, som er innenfor oljeservice og offshore-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "39120079NCP0FPQDJK63": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "nace",
+  "nace_sektor": "Kraft og fornybar",
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "Akershus Energi AS produserer og selger strøm fra vannkraft, vindkraft og solkraft, samt distribuerer miljøvennlig fjernvarme, noe som plasserer dem i sektoren kraft og fornybar.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800V2R9WMMZASKK57": {
+  "sektor": "Annet",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Annet",
+  "begrunnelse": "Selskapet er et holdingselskap med variasjon i datterselskapers virksomhet, og det er ikke tydelig fra beskrivelsen hvilken enkel sektor de hovedsakelig opererer i.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXH8YG14": {
+  "sektor": "Sjømat",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Sjømat",
+  "begrunnelse": "AKVA GROUP ASA leverer teknologi og tjenester til sjømatbransjen, spesielt til oppdrett.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXHXNC41": {
+  "sektor": "Shipping",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Shipping",
+  "begrunnelse": "AMSC ASA hovedvirksomhet er å investere i maritime eiendeler og selskaper, noe som plasserer dem i shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300W7L5S281Y3DD68": {
+  "sektor": "Sjømat",
+  "kilde": "nace",
+  "nace_sektor": "Sjømat",
+  "modell_sektor": "Sjømat",
+  "begrunnelse": "Selskapet driver med oppdrett av laks, som tilhører sjømatsektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "636700OJYMZPJZ0ZO361": {
+  "sektor": "Telekom og media",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Telekom og media",
+  "begrunnelse": "Appear ASA tilbyr løsninger for live-produksjon og distribusjon av nettsteder, noe som faller inn under telekom- og mediasektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "529900RG33DF0N88RJ88": {
+  "sektor": "Helse og bioteknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Helse og bioteknologi",
+  "begrunnelse": "AQUA BIO TECHNOLOGY ASA utvikler og produserer ingredienser til hudpleie og kosmetikk, som faller innenfor helse- og bioteknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXH86O96": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "AQUALIS ASA tilbyr konsulenttjenester innen maritim, offshore og fornybar energi, som er relevante for olje- og gassindustrien.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300D1D5TS4O1V4923": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "Archer Limited er en global energitjenesteyter med bakgrunn i bore- og velleoperasjoner, som tilhører sektoren oljeservice og offshore.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXGR7K47": {
+  "sektor": "Helse og bioteknologi",
+  "kilde": "nace",
+  "nace_sektor": "Helse og bioteknologi",
+  "modell_sektor": "Helse og bioteknologi",
+  "begrunnelse": "ArcticZymes Technologies ASA produserer farmasøytiske preparater og rekombinerende enzymer brukt i molekylær forskning og diagnostikk, noe som plasserer selskapet i helse- og bioteknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXG4U097": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "nace",
+  "nace_sektor": "Kraft og fornybar",
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "Arendals Fossekompasi ASA er involvert i produksjon av elektrisitet fra vannkraft, som faller under kraft- og fornybarsektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "894500SHXBC6FQ4L8U37": {
+  "sektor": "Annet",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Annet",
+  "begrunnelse": "Argeo AS tilbyr geologiske undersøkelser og tekniske løsninger til inspeksjonsbransjen, noe som ikke faller innenfor noen av de spesifiserte sektorene.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXFK0040": {
+  "sektor": "Teknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "ARRIBATEC GROUP ASA tilbyr hovedsakelig software og konsulenttjenester, som faller inn under teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800ATZVDWWKJ8NI47": {
+  "sektor": "Teknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "Asetek A/S tilhører teknologisektoren på grunn av sin virksomhet med utvikling og produksjon av avansert kjøleutstyr og simuleringsutstyr for datamaskiner og spill.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "254900AWRSEQ0AFPUE15": {
+  "sektor": "Eiendom",
+  "kilde": "nace",
+  "nace_sektor": "Eiendom",
+  "modell_sektor": "Eiendom",
+  "begrunnelse": "ASP DATA CENTER AS driver hovedsakelig med eier- og drift av dataklyngeeiendommer som leies ut til kunder, noe som plasserer selskapet i eiendomssektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXINVS13": {
+  "sektor": "Teknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "ATEA ASA tilbyr IT-infrastruktur-løsninger, som faller inn under teknologisektoren som omfatter IT-tjenester og programvare.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "2138007BY85FI48VX666": {
+  "sektor": "Sjømat",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Sjømat",
+  "begrunnelse": "Selskapet driver oppdrett av laks, som tilhører sjømatsektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZX7H3S04": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "nace",
+  "nace_sektor": "Bank, finans og forsikring",
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "AURSKOG SPAREBANK tilbyr banktjenester for person- og bedriftsmarkedet, noe som plasserer den i sektoren for bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXFFDC03": {
+  "sektor": "Sjømat",
+  "kilde": "nace",
+  "nace_sektor": "Sjømat",
+  "modell_sektor": "Sjømat",
+  "begrunnelse": "AUSTEVOLL SEAFOOD ASA er involvert i oppdrett og fiske av fisk, samt foredling av sjømat, noe som plasserer selskapet i sjømatsektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300KYN3M0LSM5A413": {
+  "sektor": "Teknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "AutoStore Holdings tilbyr robotteknologi og programvare til lagringssystemer, noe som plasserer selskapet i teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5493009VK043S9CL8W20": {
+  "sektor": "Transport og logistikk",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Transport og logistikk",
+  "begrunnelse": "Selskapet har vært involvert i transport av Liquefied Petroleum Gas (LPG), som er en del av transportsektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800GETNUFDN7CEI51": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "Selskapet er involvert i offshore-aktiviteter gjennom arbeid med skip og anlegg til bruke i olje- og gassindustrien.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXJO5C34": {
+  "sektor": "Shipping",
+  "kilde": "nace",
+  "nace_sektor": "Shipping",
+  "modell_sektor": "Shipping",
+  "begrunnelse": "AWILCO LNG ASA driver skipsdrift for transport av LNG, noe som faller under shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "636700D5WZQEPW7CBS09": {
+  "sektor": "Teknologi",
+  "kilde": "nace",
+  "nace_sektor": "Teknologi",
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "Selskapet tilhører teknologisektoren fordi det utvikler og leverer programvare til kundeservice og CRM-løsninger.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300P5VT8OMA17TJ33": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "AXACTOR ASA driver inkasso- og kredittopplysningsvirksomhet, som er en del av finanssektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300NF6T0U83EHY418": {
+  "sektor": "Shipping",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Shipping",
+  "begrunnelse": "American Tanker, Inc. driver skip som frakter gods, spesielt produkttankere og shuttle-tankere i Jones Act-markedet.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXFHOO08": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Selskapet driver med forvaltning og innhenting av ikke-oppfylte lån, som er en aktivitet innen finanssektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXFUSW82": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "nace",
+  "nace_sektor": "Oljeservice og offshore",
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "BEERENBERG AS tilbyr vedlikehold og modifiseringstjenester som er relevante for olje- og gassindustrien, noe som plasserer dem i sektoren Oljeservice og offshore.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXJCKO49": {
+  "sektor": "Shipping",
+  "kilde": "nace",
+  "nace_sektor": "Shipping",
+  "modell_sektor": "Shipping",
+  "begrunnelse": "BELSHIPS AS eier og driver lastbåter, noe som faller under shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "2138001UQHM4VZGXUJ19": {
+  "sektor": "Sjømat",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Sjømat",
+  "begrunnelse": "Selskapet tilhører sjømatsektoren fordi det tilbyr tekniske tjenester og ekspertise som støtter utviklingen av bærekraftig mat og akvakultur.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZX8NJK85": {
+  "sektor": "Eiendom",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Eiendom",
+  "begrunnelse": "BEVEST ASA driver med eier- og forvaltningstjenester til industrielle og logistiske eiendommer, noe som plasserer selskapet i eiendomssektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "254900N95EUYYZZA5F19": {
+  "sektor": "Industri",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Industri",
+  "begrunnelse": "BEWI ASA produserer byggevarer av plast, som tilhører industrisektoren som produserer maskiner, materialer og andre varer.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXGE3C16": {
+  "sektor": "Olje og gass",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Olje og gass",
+  "begrunnelse": "BlueNord ASA er en olje- og gassvirksomhet som spesialiserer seg i produksjon og utvikling av ressurser som støtter energitransisjonen mot null utslipp.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "21380059QU7IM1ONDJ56": {
+  "sektor": "Industri",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Industri",
+  "begrunnelse": "Boliden AB er en norsk gruvmeldings- og metallproduksjonsselskap som tilhører industri-sektoren på grunn av sin virksomhet i gruving og produksjon av metaller.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXG3AG53": {
+  "sektor": "Eiendom",
+  "kilde": "nace",
+  "nace_sektor": "Eiendom",
+  "modell_sektor": "Eiendom",
+  "begrunnelse": "BORGESTAD ASA er et holdingselskap som er fokusert på eiendom, noe som plasserer det i sektoren eiendom.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXGYXC05": {
+  "sektor": "Industri",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Industri",
+  "begrunnelse": "Borregaard produserer spesialiserte biokjemikalier og biomaterialer, som tilhører industriell produksjon av kjemiske råvarer.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXFMBC26": {
+  "sektor": "Teknologi",
+  "kilde": "nace",
+  "nace_sektor": "Teknologi",
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "Bouvet ASA tilbyr dataprogrammeringstjenester og IT-konsulentskap, som faller inn under teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300UO0IYCU0WTFY25": {
+  "sektor": "Eiendom",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Eiendom",
+  "begrunnelse": "Selskapet driver med utvikling og drift av industrielle eiendommer, datacenter og fiberinfrastruktur, som faller under eiendomssektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5493007S9AUU5B258D53": {
+  "sektor": "Eiendom",
+  "kilde": "nace",
+  "nace_sektor": "Eiendom",
+  "modell_sektor": "Eiendom",
+  "begrunnelse": "Selskapet driver med utvikling og drift av datakabler og industrielle eiendommer, som faller under eiendomssektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "EVK05KS7XY1DEII3R011": {
+  "sektor": "Eiendom",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Eiendom",
+  "begrunnelse": "Selskapet er en investeringsforetak som primært fokuserer på utvikling av bosteder, noe som plasserer det i eiendomssektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5493004D19CJBN3DLD40": {
+  "sektor": "Olje og gass",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Olje og gass",
+  "begrunnelse": "BW Energy Limited er involvert i olje- og gassutforskning og -produksjon, noe som plasserer dem i sektoren 'Olje og gass'.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5493006WBEME88YFDW23": {
+  "sektor": "Shipping",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Shipping",
+  "begrunnelse": "BW LPG LIMITED er et holdingselskap som eier og driver skip som frakter gasser, noe som plasserer det i shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "2138008LFKH8V2EOA915": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "BW Offshore driver med produksjon og drift av FPSO-er (Floating, Production, Storage and Offloading), som er relevante for olje- og gassindustrien, samt strategiske investeringer i energiøkonomien.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXGPO018": {
+  "sektor": "Bygg og anlegg",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Bygg og anlegg",
+  "begrunnelse": "BYGGMA ASA produserer byggevarer som finerplater og møbelplater av tre, som brukes i bygge- og anleggssektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300H0D90B41QTW740": {
+  "sektor": "Annet",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Annet",
+  "begrunnelse": "BidCo RelyOn Nutec A/S tilbyr sikkerhets- og kompetansetjenester, som ikke direkte faller inn under noen av de definerte sektorene.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5493001KJTIIGC8Y1R12": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Bloomberg Finance L.P. tilbyr finansielle tjenester og nettsteder som brukes av investorer og finanspersonell, noe som plasserer dem i sektoren bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800HOQE1B34SUA323": {
+  "sektor": "Eiendom",
+  "kilde": "nace",
+  "nace_sektor": "Eiendom",
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "Konsernet er primært involvert i fornybar energi og vindtjenester, som faller under sektoren kraft og fornybar.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "9845008439EUED140282": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "Konsernet leverer tjenester til offshore-vindindustrien, som tilhører sektoren for kraft og fornybar energi.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300WYBNH1T16J8V12": {
+  "sektor": "Teknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "CAPSOL TECHNOLOGIES ASA utvikler og selger karbonfangstteknologier samt tilbyr ingeniørtjenester, noe som faller inn under teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXI9ZS60": {
+  "sektor": "Helse og bioteknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Helse og bioteknologi",
+  "begrunnelse": "Carasent ASA tilbyr løsninger innen e-arkiv, medisinsk klinikkmåling, pasientengasjering og business intelligence, som er relevante for helse- og omsorgssektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "254900D1PHII0FANVY07": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "Selskapet produserer hydrogenbrenselsstasjoner som brukes til å drive brenselscelleskip, noe som tilhører fornybar energi og kraftsektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800I1GTVUAI6IUZ65": {
+  "sektor": "Teknologi",
+  "kilde": "nace",
+  "nace_sektor": "Teknologi",
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "CHIP BIDCO AS tilbyr IT-løsninger, programvare og konsulenttjenester innenfor energisektoren, noe som plasserer selskapet i teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXFYNS31": {
+  "sektor": "Helse og bioteknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Helse og bioteknologi",
+  "begrunnelse": "Circio Holding ASA utvikler bioteknologiske løsninger innenfor nukleinsyremedisin, noe som plasserer selskapet i helse- og bioteknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300VUALPJQLAH7B56": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "nace",
+  "nace_sektor": "Kraft og fornybar",
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "CLOUDBERRY CLEAN ENERGY ASA produserer strøm fra vindkraft, noe som plasserer dem i sektoren for kraft og fornybar energi.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "9845006AB745B93F1590": {
+  "sektor": "Olje og gass",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Olje og gass",
+  "begrunnelse": "Selskapet er primært involvert i utforskning og utvikling av tungmetallsandreserver, som tilhører olje- og gasssektoren på grunn av sin forbindelse til mineralressurser og grunnleggende energiaktiviteter.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZX8PUW90": {
+  "sektor": "Shipping",
+  "kilde": "nace",
+  "nace_sektor": "Shipping",
+  "modell_sektor": "Shipping",
+  "begrunnelse": "Color Group AS driver internasjonal sjøfart med passasjerer, noe som plasserer dem i shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXI98043": {
+  "sektor": "Teknologi",
+  "kilde": "nace",
+  "nace_sektor": "Teknologi",
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "Crayon Group Holding ASA tilbyr IT-konsulentskap og drift av IT-systemer, som faller inn under teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300P8N0P6KDGTJ206": {
+  "sektor": "Eiendom",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Eiendom",
+  "begrunnelse": "Citycon Oyj er en eiendomsselskap som spesialiserer seg i handels eiendommer, noe som plasserer dem i eiendomssektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "529900G9LZILBPCZXA17": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Collector AB plasseres i sektoren Bank, finans og forsikring fordi selskapet er en del av finansnæringen, som det fremgår av deres egen beskrivelse.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300DGJB24U1VKHC98": {
+  "sektor": "Helse og bioteknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Helse og bioteknologi",
+  "begrunnelse": "ContextVision AB utvikler og leverer bildeanalyseprogramvare til medisinske bildgivende systemer, noe som plasserer selskapet i helse- og bioteknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "MAES062Z21O4RZ2U7M96": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "DANSKE BANK A/S tilbyr en bred vifte av finansielle tjenester som bank, forsikring, pensjon og eiendomsmarked, noe som plasserer den i sektoren for bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "636700F2ZNFEE1S05195": {
+  "sektor": "Handel og forbruk",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Handel og forbruk",
+  "begrunnelse": "Dellia Group ASA selger forbrukervarer som tørrede frukter og kosttilskudd, og opererer innenfor markedet for mat og drikke.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300JZVW1Y1UZ5UK38": {
+  "sektor": "Transport og logistikk",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Transport og logistikk",
+  "begrunnelse": "DFDS A/S driver færge- og landtransport samt logistikk, noe som faller inn under sektoren transport og logistikk.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300GKFG0RYRRQ1414": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "nace",
+  "nace_sektor": "Bank, finans og forsikring",
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "DNB BANK ASA tilbyr banktjenester, verdipapir- og investeringstjenester, eiendomsmeglertjenester og forsikrings- og forvaltningstjenester for person- og bedriftsmarkedet.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXH3K072": {
+  "sektor": "Olje og gass",
+  "kilde": "nace",
+  "nace_sektor": "Olje og gass",
+  "modell_sektor": "Olje og gass",
+  "begrunnelse": "DNO ASA er et selskap som hovedsakelig er opptatt av internasjonal olje- og gassutvinning, noe som plasserer dem i sektoren 'Olje og gass'.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXK8ZC80": {
+  "sektor": "Olje og gass",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Olje og gass",
+  "begrunnelse": "DOF ASA er en norsk energiselskap som er involvert i produksjon og utvinning av olje og gass.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800GIV9N2A714T434": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "nace",
+  "nace_sektor": "Oljeservice og offshore",
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "DOF GROUP ASA er en leverandør av tjenester tilknyttet offshore-aktiviteter, som er en del av olje- og gassnæringen.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXJV3C04": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "nace",
+  "nace_sektor": "Oljeservice og offshore",
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "DOF SUBSEA AS tilbyr tjenester som er knyttet til utvinning av olje og gass, spesielt i offshore-miljøet.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "9845007554C7945DAC83": {
+  "sektor": "Eiendom",
+  "kilde": "nace",
+  "nace_sektor": "Eiendom",
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "Duet Software Group AS driver hovedsakelig med utvikling og levering av software og hostingtjenester, som tilhører teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXIPFC54": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "nace",
+  "nace_sektor": "Kraft og fornybar",
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "EAM SOLAR AS produserer strøm fra solenergi, noe som plasserer dem i sektoren for kraft og fornybar energi.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5493005YFWCZLN6Q2I28": {
+  "sektor": "Bygg og anlegg",
+  "kilde": "nace",
+  "nace_sektor": "Bygg og anlegg",
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "EDDA WIND AS er involvert i bygging av anlegg for offshore-vindkraft, som tilhører sektoren kraft og fornybar energi.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXFOMO31": {
+  "sektor": "Shipping",
+  "kilde": "nace",
+  "nace_sektor": "Shipping",
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "Eidesvik Offshore ASA tilbyr tjenester innenfor offshore-sektoren, som platformforsyning og subsea-tjenester, noe som plasserer selskapet i sektoren 'Oljeservice og offshore'.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXJJIO72": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "nace",
+  "nace_sektor": "Kraft og fornybar",
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "Eidsiva Energi AS produserer og distribuerer energi, som faller inn under sektoren kraft og fornybar.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "52990054TSRF5YXFTY82": {
+  "sektor": "Industri",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Industri",
+  "begrunnelse": "EKORNES QM HOLDING AS plasseres i sektoren Industri fordi selskapet produserer møbler, som er en fysisk vare som fremstilles gjennom industriell produksjon.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXI7OG55": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "Selskapet tilbyr tjenester som hjelper olje- og gassbedrifter med å forbedre sine eksplorationsresultater, noe som plasserer det i oljeservice- og offshore-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300CVBE06T0SH6T76": {
+  "sektor": "Industri",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Industri",
+  "begrunnelse": "Elkem ASA produserer avanserte materialer som siliconer og karbonløsninger, noe som faller under industri-sektoren som produserer maskiner, materialer og andre varer.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "2138006BSHJVCD9SR489": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "nace",
+  "nace_sektor": "Kraft og fornybar",
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "Elmera Group ASA produserer og selger strøm til private og offentlige kunder, noe som plasserer dem i sektoren for kraft og fornybar energi.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "529900BIDQN2AOKV6N08": {
+  "sektor": "Industri",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Industri",
+  "begrunnelse": "Elopaq produserer emballasjeutstyr og fyllingsutstyr, som tilhører industriell produksjon av maskiner og materialer.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXIIHC31": {
+  "sektor": "Bygg og anlegg",
+  "kilde": "nace",
+  "nace_sektor": "Bygg og anlegg",
+  "modell_sektor": "Bygg og anlegg",
+  "begrunnelse": "Endúr ASA plasseres i sektoren Bygg og anlegg fordi selskapet spesialiserer seg i bygging av vann- og kloakkanlegg, broer, kai, tunneler og dammer.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5493007QXMCG0WPKFC96": {
+  "sektor": "Teknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "ENSURGE MICROPOWER ASA driver forskning og utvikling av faststoffs lithiumbatterier, som tilhører teknologisektoren på grunn av sin fokus på innovasjon og utvikling av avansert elektronikk og energiløsninger.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300APU14LQKTYCH34": {
+  "sektor": "Eiendom",
+  "kilde": "nace",
+  "nace_sektor": "Eiendom",
+  "modell_sektor": "Eiendom",
+  "begrunnelse": "ENTRA ASA eier og forvalter eiendommer, spesielt kontorbygg, og er derfor plassert i sektoren eiendom.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "OW6OFBNCKXC4US5C7523": {
+  "sektor": "Olje og gass",
+  "kilde": "nace",
+  "nace_sektor": "Olje og gass",
+  "modell_sektor": "Olje og gass",
+  "begrunnelse": "EQUINOR ASA tjener pengene sine på utvinning av råolje og gass, som er en sentral aktivitet i sektoren olje og gass.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXH9Q807": {
+  "sektor": "Shipping",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Shipping",
+  "begrunnelse": "EQVA ASA er en eier av industrielle tjenestefirma som bidrar til grønn omstilling innen sjøfart, og deres hovedaktivitet er knyttet til bygging av sivile skip, noe som plasserer dem i shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXGA8G28": {
+  "sektor": "Handel og forbruk",
+  "kilde": "nace",
+  "nace_sektor": "Handel og forbruk",
+  "modell_sektor": "Handel og forbruk",
+  "begrunnelse": "EUROPRIS ASA er en detaljhandelsbedrift som selger varer til forbrukere, og plasseres derfor i sektoren Handel og forbruk.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300SYMN0W8TGYQW85": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "nace",
+  "nace_sektor": "Kraft og fornybar",
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "EVINY AS tilbyr produksjon, overføring av elektrisitet samt fjernvarme og bredbånd, hvilket plasserer selskapet i sektoren kraft og fornybar.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5493004FETDD2Z2FY510": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Enity Bank Group AB (publ) er en bankkonsern som spesialiserer seg på bolånefinansiering og tilbyr finansiering, innskudd og emisjoner til allmennheten.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "7245009QH646WM76PR25": {
+  "sektor": "Annet",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Annet",
+  "begrunnelse": "Envipco Holding N.V. er hovedsakelig engasjert i gjenvinning gjennom utvikling og salg av reversvendingmaskiner, noe som ikke faller innenfor noen av de definerte sektorene.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "894500R46PNNB9LRW265": {
+  "sektor": "Bygg og anlegg",
+  "kilde": "nace",
+  "nace_sektor": "Bygg og anlegg",
+  "modell_sektor": "Transport og logistikk",
+  "begrunnelse": "Selskapet tilbyr logistiske tjenester i forbindelse med flytting av kontor og butikker, noe som faller under transport og logistikk-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300RANUO1920OIK60": {
+  "sektor": "Shipping",
+  "kilde": "nace",
+  "nace_sektor": "Shipping",
+  "modell_sektor": "Shipping",
+  "begrunnelse": "FJORD1 AS driver sjøtransport med ferjer og ekspressbåtar, hvilket plasserer selskapet i shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "254900PADEO0LU7JL270": {
+  "sektor": "Bygg og anlegg",
+  "kilde": "nace",
+  "nace_sektor": "Bygg og anlegg",
+  "modell_sektor": "Bygg og anlegg",
+  "begrunnelse": "Frigaard Property Group AS er en bygge- og eiendomsselskap som hovedsakelig driver med oppføring av bygninger, noe som plasserer dem i sektoren 'Bygg og anlegg'.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5493004BCIKYU1YL3H63": {
+  "sektor": "Shipping",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Shipping",
+  "begrunnelse": "FRONTLINE PLC er en internasjonal sjøfartsselskap, og plasseres derfor i sektoren Shipping.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300U4W5TODHJ1RL14": {
+  "sektor": "Shipping",
+  "kilde": "nace",
+  "nace_sektor": "Shipping",
+  "modell_sektor": "Sjømat",
+  "begrunnelse": "FRØY AS tilbyr tjenester til norsk sjømatbransje, spesielt innen oppdrett.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXKC2G83": {
+  "sektor": "Annet",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Annet",
+  "begrunnelse": "Fjord Defence Group ASA er en teknisk konsulentvirksomhet innen forsvar og ikke knyttet til noen av de definerte sektorene som fiske, olje, teknologi osv.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXG1QW12": {
+  "sektor": "Shipping",
+  "kilde": "nace",
+  "nace_sektor": "Shipping",
+  "modell_sektor": "Shipping",
+  "begrunnelse": "GC Rieber Shipping eier og driver skip som frakter gods, noe som plasserer selskapet i shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300DDMB7X84EDQN80": {
+  "sektor": "Shipping",
+  "kilde": "nace",
+  "nace_sektor": "Shipping",
+  "modell_sektor": "Shipping",
+  "begrunnelse": "GCC GLOBAL CAR CARRIERS AS driver sjøfart med lastbiler og bilbåter, noe som faller under shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXHNM861": {
+  "sektor": "Helse og bioteknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Helse og bioteknologi",
+  "begrunnelse": "Gentian Diagnostics ASA utvikler og produserer biokjemiske reagenser til bruk i medisinsk diagnostikk og forskning, noe som plasserer selskapet i helse- og bioteknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300Z7163BIIXBP377": {
+  "sektor": "Telekom og media",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Telekom og media",
+  "begrunnelse": "Gentoo Media Inc. tilbyr online spilltjenester, som kasino og idrett, samt en fjernstyringsplattform, noe som plasserer selskapet i sektoren telekom og media på grunn av sin virksomhet innen nettbaserte medietjenester.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300HCU5UK337LWW64": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "GLITRE ENERGI AS produserer og distribuerer energi, noe som faller inn under sektoren kraft og fornybar.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300UWOX4MGFK75Y54": {
+  "sektor": "Industri",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Industri",
+  "begrunnelse": "GLX HOLDING AS produserer belysningsutstyr, som faller under industriens sektor fordi de utvikler og fremstiller fysiske varer.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXFGWW36": {
+  "sektor": "Teknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "Goodtech ASA tilbyr IT- og automasjonsløsninger innen industriell digitalisering, noe som plasserer selskapet i teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXH5VC37": {
+  "sektor": "Sjømat",
+  "kilde": "nace",
+  "nace_sektor": "Sjømat",
+  "modell_sektor": "Sjømat",
+  "begrunnelse": "GRIEG SEAFOOD ASA er en integrert sjømatproduksjonsselskap som driver oppdrett av atlantisk laks, noe som plasserer dem i sjømatsektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXHQPC18": {
+  "sektor": "Handel og forbruk",
+  "kilde": "nace",
+  "nace_sektor": "Handel og forbruk",
+  "modell_sektor": "Handel og forbruk",
+  "begrunnelse": "GYLDENDAL ASA er en detaljhandelsbedrift som selger bøker og andre varer, noe som plasserer dem i sektoren Handel og forbruk.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "8945004WWU9CIVOEB773": {
+  "sektor": "Annet",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Annet",
+  "begrunnelse": "GYLDENDALS LEGAT FOR NORSK LITTERATUR er et legat som støtter kulturelle og allmennyttige formål, og plasseres derfor i sektoren 'Annet' siden det ikke faller innenfor noen av de andre definerte sektorene.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZX6FAO47": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "nace",
+  "nace_sektor": "Bank, finans og forsikring",
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Gjensidige Forsikring ASA tilhører sektoren bank, finans og forsikring fordi selskapet driver med skadeforsikring, som er en del av forsikringsselskapenes virksomhet.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5493001KCFT0SCGJ2647": {
+  "sektor": "Shipping",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Shipping",
+  "begrunnelse": "HAFNIA LIMITED driver hovedsakelig med eierskap og chartering av skip, samt levering av globale maritime tjenester i markedet for produkt- og kjemikalie-tanker.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300WJUIWR0KNTIL55": {
+  "sektor": "Eiendom",
+  "kilde": "nace",
+  "nace_sektor": "Eiendom",
+  "modell_sektor": "Eiendom",
+  "begrunnelse": "HAVILA ARIEL AS er et eiendomsselskap som eier og leier ut eiendom, noe som plasserer det i sektoren Eiendom.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXFJ8876": {
+  "sektor": "Shipping",
+  "kilde": "nace",
+  "nace_sektor": "Shipping",
+  "modell_sektor": "Shipping",
+  "begrunnelse": "HAVILA SHIPPING ASA driver rederivirksomhet, som er en del av shippingsektoren hvor selskapet eier eller driver skip.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "2549005RGU6BUYK07L22": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "Hermana Holding ASA er involvert i royalty-aktiviteter knyttet til FPSO (Floating Production, Storage and Offloading)-næringen, som tilhører oljeservice- og offshore-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXJWMW49": {
+  "sektor": "Annet",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Annet",
+  "begrunnelse": "HEXAGON COMPOSITES ASA er hovedsakelig involvert i produksjon av komposite materialer og løsninger for ulike industrielle formål, noe som ikke faller tydelig inn under noen av de spesifiserte sektorene.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300CM3T0GK8X3FW75": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "Hexagon Purus ASA tilhører sektoren kraft og fornybar fordi selskapet utvikler løsninger innen hydrogeninfrastruktur og nullutslippsmobilitet, som er en del av fornybar energi- og transportteknologi.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "8945008FRZIYPW0VW366": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "HMH Holding B.V. tilbyr utstyr og tjenester til olje- og gassfelt, noe som plasserer dem i sektoren 'Oljeservice og offshore'.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXGGEO44": {
+  "sektor": "Sjømat",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Sjømat",
+  "begrunnelse": "Selskapet produserer matvarer fra fisk, noe som faller inn under sjømatsektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "529900TOP647L65HYI85": {
+  "sektor": "Annet",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Annet",
+  "begrunnelse": "Selskapet driver hovedsakelig med investeringer i omsorgstjenester, hotell og eiendom, som ikke faller tydelig inn under en av de spesifiserte sektorene.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXHLAW34": {
+  "sektor": "Shipping",
+  "kilde": "nace",
+  "nace_sektor": "Shipping",
+  "modell_sektor": "Shipping",
+  "begrunnelse": "Hunter Group ASA er et selskap som driver med utenriks sjøfart med gods, noe som plasserer det i shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "2138004WV2GA7GI77I96": {
+  "sektor": "Transport og logistikk",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Transport og logistikk",
+  "begrunnelse": "HX Hold Co Ltd driver med frakt av passasjerer gjennom ekskursjonsreiser, noe som faller under transportsektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300EW945NUS7PK214": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "HydrogenPro ASA produserer grønt hydrogen ved hjelp av elektrolyse, som er en viktig del av fornybar energiproduksjon.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300D7GNMPKTA4HD46": {
+  "sektor": "Shipping",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Shipping",
+  "begrunnelse": "HÖEGH AUTOLINERS ASA driver sjøtransport av kjøretøyer og tung vare, noe som plasserer selskapet i shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800XJSJUK2MTDZU65": {
+  "sektor": "Shipping",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Shipping",
+  "begrunnelse": "Selskapet er hovedsakelig engasjert i maritime energiinfrastruktur, spesielt ved drift av skip som frakter LNG, noe som plasserer det i shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXJ76807": {
+  "sektor": "Telekom og media",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Telekom og media",
+  "begrunnelse": "Selskapet tilhører sektoren telekom og media fordi det tilbyr telekommunikasjonstjenester som trådløs data, tale, melding og mobilbredbånd.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXHECW11": {
+  "sektor": "Teknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "IDEX BIOMETRICS ASA produserer avansert teknologi for identifisering og sikkerhetsløsninger, som brukes i blant annet kontaktløse betalingskort og tilgangskort.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300JCAQFRMWSL7M59": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "nace",
+  "nace_sektor": "Kraft og fornybar",
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "Selskapet tilhører sektoren kraft og fornybar fordi det er en leder innen offshore-vindkrafttjenester, som er en del av fornybar energiproduksjon.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXIMC884": {
+  "sektor": "Olje og gass",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Olje og gass",
+  "begrunnelse": "Konsernet tjener pengene sine på oppdrett og produksjon av olje og gass, som faller inn under sektoren 'Olje og gass'.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXFZFK03": {
+  "sektor": "Teknologi",
+  "kilde": "nace",
+  "nace_sektor": "Teknologi",
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "ITERA ASA tilbyr IT-konsulentskap og drift av IT-systemer, som faller inn under teknologisektoren som omfatter programvare, IT-tjenester og nettjenester.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "54930066UQE0B7NO1M17": {
+  "sektor": "Transport og logistikk",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Transport og logistikk",
+  "begrunnelse": "Selskapet er innenfor transportsektoren på grunn av navnet og aktiviteten knyttet til shipping og transport.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300WF2VEJRYZOL539": {
+  "sektor": "Handel og forbruk",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Handel og forbruk",
+  "begrunnelse": "Selskapet eier og driver merkevarer innenfor forbruksgoder gjennom sine datterselskaper.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300Q04IHV3V82QT54": {
+  "sektor": "Industri",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Industri",
+  "begrunnelse": "Jøtul AS produserer husholdningsmaskiner og -apparater, spesielt pekkespiser og pekkesystemer, som tilhører industrisektoren på grunn av produksjon av fysiske varer.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "2549004957SZTRN8CW77": {
+  "sektor": "Teknologi",
+  "kilde": "nace",
+  "nace_sektor": "Teknologi",
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "KAHOOT! AS tilbyr dataprogrammeringstjenester innen utdanningsteknologi, som faller under teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXH53K17": {
+  "sektor": "Handel og forbruk",
+  "kilde": "nace",
+  "nace_sektor": "Handel og forbruk",
+  "modell_sektor": "Handel og forbruk",
+  "begrunnelse": "KID ASA selger innredningsvarer gjennom egen eide butikker, noe som faller under detaljhandel i sektoren Handel og forbruk.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXIG6009": {
+  "sektor": "Teknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "Kitron ASA produserer kretskort og elektronikk, som tilhører teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800ZFB2MQM3JA6K52": {
+  "sektor": "Shipping",
+  "kilde": "nace",
+  "nace_sektor": "Shipping",
+  "modell_sektor": "Shipping",
+  "begrunnelse": "Selskapet driver sjøfart og frakter gods, noe som faller under shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "254900PS6TE65C9V4D71": {
+  "sektor": "Handel og forbruk",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Handel og forbruk",
+  "begrunnelse": "Komplett ASA selger elektronikk og IT-utstyr til forbrukere gjennom e-handel, noe som plasserer selskapet i sektoren handel og forbruk.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXJDCG21": {
+  "sektor": "Industri",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Industri",
+  "begrunnelse": "KONGSBERG AUTOMOTIVE ASA produserer deler og utstyr til motorvogner, noe som faller under industri-sektoren som omfatter produksjon av maskiner og andre varer.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXJ9HK73": {
+  "sektor": "Teknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "Kongsberg Gruppen ASA er et internasjonalt teknologikonsern som produserer avansert måle-, kontroll- og navigasjonsinstrumenter, noe som plasserer dem i teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXJ2JK50": {
+  "sektor": "Sjømat",
+  "kilde": "nace",
+  "nace_sektor": "Sjømat",
+  "modell_sektor": "Sjømat",
+  "begrunnelse": "LERØY SEAFOOD GROUP ASA er en del av sjømatsektoren fordi selskapet er involvert i oppdrett av laks og ørret, som er en sentral aktivitet i denne sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "2549006RH08XJGKC2Y14": {
+  "sektor": "Teknologi",
+  "kilde": "nace",
+  "nace_sektor": "Teknologi",
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "Selskapet tilhører teknologisektoren på grunn av sin virksomhet innen utvikling og levering av programvare og digitale tjenester for mobil og CPaaS-løsninger.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXHC1K17": {
+  "sektor": "Telekom og media",
+  "kilde": "nace",
+  "nace_sektor": "Telekom og media",
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "Lyse AS er en del av energisektoren da selskapet er involvert i produksjon og distribusjon av strøm, noe som faller under kraft- og fornybarsektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "254900D88MYGZ7JD5P39": {
+  "sektor": "Helse og bioteknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Helse og bioteknologi",
+  "begrunnelse": "Lifecare ASA utvikler medisinsk sensorteknologi for å måle og overvåke kroppens analyter, noe som faller inn under helse- og bioteknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXGY5K17": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "MAGNORA ASA driver prosjekter innen datakabler, solenergi, vindkraft og batterilagring, samt er operatør av datakabler, hvilket plasserer selskapet i sektoren kraft og fornybar.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXIKSO36": {
+  "sektor": "Annet",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Annet",
+  "begrunnelse": "Selskapet plasseres i 'Annet' fordi det ikke er klart fra beskrivelsen hva konsernet hovedsakelig tjener pengene på, og det mangler næringkode for en presis plassering.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300HNHHJ4SLVPDR57": {
+  "sektor": "Shipping",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Shipping",
+  "begrunnelse": "MARAN SHUTTLE TANKERS L.L.C. driver med skipsdrift, spesielt shuttle tankers som frakter olje fra offshorefelt til land, noe som plasserer selskapet i shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXJOX483": {
+  "sektor": "Helse og bioteknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Helse og bioteknologi",
+  "begrunnelse": "MEDISTIM ASA produserer medisinske enheter, noe som faller inn under sektoren helse og bioteknologi.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300WJMIWDD8XDHN64": {
+  "sektor": "Handel og forbruk",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Handel og forbruk",
+  "begrunnelse": "Mercell er en digital plattform for offentlig innkjøp og tilbyr tjenester innenfor kjøp og forvaltning av varer, noe som plasserer selskapet i sektoren handel og forbruk.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300W1OGQF5LZIH349": {
+  "sektor": "Sjømat",
+  "kilde": "nace",
+  "nace_sektor": "Sjømat",
+  "modell_sektor": "Sjømat",
+  "begrunnelse": "MOWI ASA er en av verdens ledende sjømatkonsern som driver oppdrett av laks og andre fiskespesies, noe som plasserer dem i sjømatsektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800MXS7CXYJ2Q1805": {
+  "sektor": "Shipping",
+  "kilde": "nace",
+  "nace_sektor": "Shipping",
+  "modell_sektor": "Shipping",
+  "begrunnelse": "Selskapet driver med sjøfart av gods, spesielt containerskip, som faller under shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800LTM5FFHVRLNM97": {
+  "sektor": "Telekom og media",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Telekom og media",
+  "begrunnelse": "Selskapet tilbyr tjenester innen nyhetslevering og sosiale medier, som faller under telekom- og mediasektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "6488UNV33KXZ9498L870": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "Moreld AS tilbyr ingeniørtjenester til offshore-energi- og sjøfartsnæringen, som faller inn under oljeservice og offshore-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXG9GO07": {
+  "sektor": "Bygg og anlegg",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Bygg og anlegg",
+  "begrunnelse": "Multiconsult ASA tilbyr konsulent- og design-tjenester innen bygg, noe som faller under sektoren Bygg og anlegg.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800XQZL5ULZCCNP76": {
+  "sektor": "Teknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "NAPATECH A/S er en teknologiselskap som tilbyr IT-tjenester og programvare, noe som plasserer dem i teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "529900LKVQOR2SRUJU71": {
+  "sektor": "Helse og bioteknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Helse og bioteknologi",
+  "begrunnelse": "Navamedic ASA tilhører helse- og bioteknologisektoren fordi selskapet produserer og leverer legemidler, medisinsk utstyr og andre helsevesenrelaterte produkter.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXIFE872": {
+  "sektor": "Annet",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Annet",
+  "begrunnelse": "NEKKAR ASA er en teknisk konsulentvirksomhet som ikke tydelig plasseres i noen av de definerte sektorene basert på beskrivelsen.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300G6XN5IXMRKEG37": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "Nel ASA er en hydrogenprodusent som leverer løsninger for produksjon, lagring og distribusjon av hydrogen fra fornybar energi, noe som faller inn under sektoren kraft og fornybar.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXK9R405": {
+  "sektor": "Teknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "NEXT BIOMETRICS GROUP ASA produserer avansert fingeravtrykksteknologi, som tilhører sektoren for programvare, IT-tjenester og elektronikk.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "21380057HUGFEAF25W84": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Konsernet driver hovedsakelig utlåning til private personer gjennom ulike former for lån og kredittkort, noe som plasserer det i bank- og finanssektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "254900C08RCMXVZYFY97": {
+  "sektor": "Teknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "NORBIT ASA produserer kretskort, som tilhører teknologisektoren som omfatter elektronikk og IT-tjenester.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXGCJS95": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "NORDIC FINANCIALS ASA er et holdingselskap som driver investeringsaktiviteter innenfor finans og investeringer, noe som plasserer det i sektoren bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXFVKO54": {
+  "sektor": "Annet",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Annet",
+  "begrunnelse": "NORDIC MINING ASA driver med bryting av ikke-jernholdig malm, noe som ikke er dekket av en av de spesifiserte sektorene.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXJGFK95": {
+  "sektor": "Teknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "NORDIC SEMICONDUCTOR ASA produserer elektroniske komponenter og tilbyr IT-tjenester som er knyttet til trådløs kommunikasjon og IoT-løsninger.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXGHY826": {
+  "sektor": "Handel og forbruk",
+  "kilde": "nace",
+  "nace_sektor": "Handel og forbruk",
+  "modell_sektor": "Handel og forbruk",
+  "begrunnelse": "Norgesgruppen ASA driver detaljhandel med bredt vareutvalg, hovedsakelig innenfor nærings- og nytelsesmidler, noe som plasserer selskapet i sektoren Handel og forbruk.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300FBOBWU7L8EH481": {
+  "sektor": "Helse og bioteknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Helse og bioteknologi",
+  "begrunnelse": "Selskapet tilbyr tjenester innen helsevård og barnevern, som faller under helse- og bioteknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "529900MYY60WXHHY3039": {
+  "sektor": "Industri",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Industri",
+  "begrunnelse": "Norske Skog ASA produserer papir og papp, som er en industriell produksjonsaktivitet.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXFWCG26": {
+  "sektor": "Olje og gass",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Olje og gass",
+  "begrunnelse": "North Energy ASA er et investeringselskap som fokuserer på strategiske investeringer langs energiverkets kjede, spesielt innenfor olje- og gasssektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXGB0870": {
+  "sektor": "Sjømat",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Sjømat",
+  "begrunnelse": "NORWAY ROYAL SALMON ASA driver oppdrett av laks, som faller under sjømatsektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300IEUH2FEM2Y6B51": {
+  "sektor": "Transport og logistikk",
+  "kilde": "nace",
+  "nace_sektor": "Transport og logistikk",
+  "modell_sektor": "Transport og logistikk",
+  "begrunnelse": "NORWEGIAN AIR SHUTTLE ASA er en luftfartsselskap som transporterer passasjerer, og plasseres derfor i sektoren Transport og logistikk.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXGQFS44": {
+  "sektor": "Eiendom",
+  "kilde": "nace",
+  "nace_sektor": "Eiendom",
+  "modell_sektor": "Eiendom",
+  "begrunnelse": "Selskapet driver med utleie av fast eiendom, som faller inn under eiendomssektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800FU5HJ5AXKACP98": {
+  "sektor": "Annet",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Annet",
+  "begrunnelse": "NOVA AUSTRAL S.A. plasseres i sektoren 'Annet' fordi det ikke er tilstrekkelig informasjon om selskapets virksomhet for å plassere det i en av de definerte sektorene.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXI5D463": {
+  "sektor": "Bygg og anlegg",
+  "kilde": "nace",
+  "nace_sektor": "Bygg og anlegg",
+  "modell_sektor": "Bygg og anlegg",
+  "begrunnelse": "NRC GROUP ASA er involvert i bygging av veier og motorveier, samt jernbanebygging og vedlikehold, som faller under sektoren bygg og anlegg.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXIBJC08": {
+  "sektor": "Sjømat",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Sjømat",
+  "begrunnelse": "NTS ASA produserer og selger oppdrettslaks og tilbyr tjenester til havbruksnæringen, som faller inn under sjømatsektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "254900UKQHWYZJD22017": {
+  "sektor": "Helse og bioteknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Helse og bioteknologi",
+  "begrunnelse": "Nykode Therapeutics ASA er en biopharmasøytisk selskap som driver forskning og utvikling av legemidler, noe som plasserer dem i sektoren helse og bioteknologi.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "25490070NPSBZI4PCS52": {
+  "sektor": "Shipping",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Shipping",
+  "begrunnelse": "Selskapet er hovedsakelig en investeringsholding, og hovedaktiviteter i datterselskapene og samarbeidsforholdene er knyttet til shipping, som eier og driver skip, charterer og håndterer risiko i sjøfart.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "635400VFBLRSFRXLGQ03": {
+  "sektor": "Bygg og anlegg",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Bygg og anlegg",
+  "begrunnelse": "Norconsult ASA tilbyr planlegging og konsulenttjenester i alle faser av bygge- og anleggsprosjekter, noe som plasserer dem i sektoren Bygg og anlegg.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "529900ODI3047E2LIV03": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Nordea Bank Abp tilbyr finansielle produkter og tjenester til private og bedriftskunder, noe som plasserer den i sektoren for bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300O897ZC5H7CY412": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Selskapet driver med skadeforsikring og pensjon, som tilhører finans- og forsikringssektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "2549008P77XR4V5Z8N86": {
+  "sektor": "Transport og logistikk",
+  "kilde": "nace",
+  "nace_sektor": "Transport og logistikk",
+  "modell_sektor": "Transport og logistikk",
+  "begrunnelse": "Norse Atlantic ASA driver lufttransport med passasjerer, noe som faller under sektoren transport og logistikk.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300N1SDN71ZZ8BO45": {
+  "sektor": "Industri",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Industri",
+  "begrunnelse": "Norsk Hydro ASA produserer aluminium, som er en industriell vare, og har virksomhet i produksjon av materialer og ingeniørtjenester.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "9845005F38B74FFJ1B65": {
+  "sektor": "Helse og bioteknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Helse og bioteknologi",
+  "begrunnelse": "OBSERVE MEDICAL ASA utvikler og markedsfører medisinsk teknologi, noe som plasserer selskapet i helse- og bioteknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXGLT422": {
+  "sektor": "Shipping",
+  "kilde": "nace",
+  "nace_sektor": "Shipping",
+  "modell_sektor": "Shipping",
+  "begrunnelse": "OCEAN YIELD AS eier skip som frakter gods, noe som plasserer selskapet i shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800AVDTP5HXHL3548": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "OCEANTEAM ASA fokuserer på marine og offshore-aktiva, spesielt i forbindelse med energiøkningen, noe som tilhører oljeservice- og offshore-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "529900M08ZU24JXMPB85": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "ODFJELL DRILLING LTD opererer mobil offshore boreenheter som tilhører sektoren med rigger, boring og tjenester til olje- og gassfelt.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "529900JX0H45QUN1EC58": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "Selskapet driver med offshore-boring, noe som faller inn under oljeservice- og offshore-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "529900J8VSH14TP5VD23": {
+  "sektor": "Shipping",
+  "kilde": "nace",
+  "nace_sektor": "Shipping",
+  "modell_sektor": "Shipping",
+  "begrunnelse": "ODFJELL SE driver sjøfart og frakter gods, spesielt bulk- og spesialvare, noe som plasserer selskapet i shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800U35RCYXTKVEM65": {
+  "sektor": "Shipping",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Shipping",
+  "begrunnelse": "Selskapet driver med eier- og drift av tankerskip, som tilhører shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800TYYFXKYF3V2A23": {
+  "sektor": "Helse og bioteknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Helse og bioteknologi",
+  "begrunnelse": "ONCOINVENT ASA utvikler medisinsk terapi for kreftbehandling, noe som plasserer selskapet i helse- og bioteknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300PZS8G8RG6RVZ52": {
+  "sektor": "Handel og forbruk",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Handel og forbruk",
+  "begrunnelse": "Orkla ASA er et selskap som eier og driver merkevarer og forbrukerorienterte selskaper, hvilket plasserer det i sektoren handel og forbruk.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "391200EWTTF186UWWH07": {
+  "sektor": "Teknologi",
+  "kilde": "nace",
+  "nace_sektor": "Teknologi",
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "Selskapet tilhører sektoren teknologi på grunn av sin virksomhet innen utgivelse av annen programvare.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800GFRKV96MLT9G04": {
+  "sektor": "Eiendom",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Eiendom",
+  "begrunnelse": "Otovo ASA driver med vedlikehold og oppgradering av energisystemer, som ofte er knyttet til eiendommer hvor de tilbyr tjenester som er relevante for eiendomsselskaper.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "529900ZYHGCPTAD1R169": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "Odfjell Technology Ltd tilbyr tjenester som er knyttet til boreoperasjoner og prosjekter i olje- og gasssektoren, noe som plasserer dem i sektoren for oljeservice og offshore.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXGOW838": {
+  "sektor": "Eiendom",
+  "kilde": "nace",
+  "nace_sektor": "Eiendom",
+  "modell_sektor": "Eiendom",
+  "begrunnelse": "Selskapet er en del av eiendomssektoren fordi det hovedsakelig erverver, utvikler og utleier eiendommer.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "2138007LH7OP4V112978": {
+  "sektor": "Sjømat",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Sjømat",
+  "begrunnelse": "P/F BAKKAFROST er en ledende produsent av laks av høy kvalitet, noe som plasserer selskapet i sjømatsektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXGWM030": {
+  "sektor": "Olje og gass",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Olje og gass",
+  "begrunnelse": "PANORO ENERGY ASA er en olje- og gassproduksjonsselskap som søker etter og produserer olje og gass.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXFIGG77": {
+  "sektor": "Helse og bioteknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Helse og bioteknologi",
+  "begrunnelse": "PCI BIOTECH HOLDING ASA er et holdingselskap som driver med forskning og utvikling av farmasøytiske produkter og relatert teknisk utstyr, noe som plasserer det i sektoren helse og bioteknologi.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300KHSJZJOMF2WJ23": {
+  "sektor": "Sjømat",
+  "kilde": "nace",
+  "nace_sektor": "Sjømat",
+  "modell_sektor": "Sjømat",
+  "begrunnelse": "Pelagia Holding AS tilhører sjømatsektoren fordi selskapet er involvert i produksjon, salg og distribusjon av fiskemel, fiskolje og pelagiske fisk til forbruk.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800314VQ2TXFPB471": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "PETROLIA SE selger og leier ut energiutstyr til olje- og gassindustrien, noe som plasserer dem i sektoren Oljeservice og offshore.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "984500AEEH2D2AK42C11": {
+  "sektor": "Olje og gass",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Olje og gass",
+  "begrunnelse": "PETRONOR E&P ASA er en olje- og gasskonsern som hovedsakelig er opptatt av eksplorering og produksjon av råolje.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300S79JFZK79XBI07": {
+  "sektor": "Teknologi",
+  "kilde": "nace",
+  "nace_sektor": "Teknologi",
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "Pexip Holding ASA tilbyr dataprogrammeringstjenester og digital infrastruktur, noe som plasserer selskapet i teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800T66DRTE6O6BV87": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "PGS ASA tilbyr geofysiske tjenester som brukes i leting etter olje og gass, noe som plasserer dem i oljeservice- og offshore-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300HMTSHZZD4YR890": {
+  "sektor": "Shipping",
+  "kilde": "nace",
+  "nace_sektor": "Shipping",
+  "modell_sektor": "Shipping",
+  "begrunnelse": "PHILLY SHIPYARD ASA er involvert i bygging av skip, som faller under shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXG8OW35": {
+  "sektor": "Helse og bioteknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Helse og bioteknologi",
+  "begrunnelse": "PHOTOCURE ASA er en farmasøytisk virksomhet som utvikler og selger legemidler, noe som plasserer dem i sektoren Helse og bioteknologi.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXJ3BC22": {
+  "sektor": "Eiendom",
+  "kilde": "nace",
+  "nace_sektor": "Eiendom",
+  "modell_sektor": "Eiendom",
+  "begrunnelse": "Selskapet er en investeringsgruppe som primært opererer innenfor eiendom, noe som plasserer det i eiendomsektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXILKG08": {
+  "sektor": "Telekom og media",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Telekom og media",
+  "begrunnelse": "Polaris Media ASA er en mediehuskonsern som driver med utgivelse av aviser, noe som faller under sektoren telekom og media.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "2138007ZPDNUIHX6Z659": {
+  "sektor": "Teknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "POLIGHT ASA tilbyr en egen proprietær optikkteknologi som tilhører sektoren for programvare, IT-tjenester, elektronikk og nettjenester.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800TR2QUHTOHDPR41": {
+  "sektor": "Transport og logistikk",
+  "kilde": "nace",
+  "nace_sektor": "Transport og logistikk",
+  "modell_sektor": "Transport og logistikk",
+  "begrunnelse": "Posten Bring AS tilbyr post- og logistikk-tjenester, som faller under sektoren transport og logistikk.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "2138001LK2Z2HSER4U15": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "PROSAFE SE driver med offshore-akkommodasjonsbåter som brukes i olje- og gassnæringen, noe som plasserer selskapet i sektoren oljeservice og offshore.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "254900QSCB9T0W2KE886": {
+  "sektor": "Eiendom",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Eiendom",
+  "begrunnelse": "PPI eier og leier ut eiendommer som har viktige samfunnsfunksjoner, som eldreboende, helsevesen og politistasjon, og opererer med lange leieavtaler og stabile leietakere.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXK6O086": {
+  "sektor": "Teknologi",
+  "kilde": "nace",
+  "nace_sektor": "Teknologi",
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "Q-FREE AS tilbyr dataprogrammeringstjenester og intelligente trafikkløsninger, som faller inn under teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300TM45EIWBPD7W54": {
+  "sektor": "Olje og gass",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Olje og gass",
+  "begrunnelse": "Konsernet tjener pengene sine gjennom oppdagelse og utvikling av olje- og gassprosjekter, spesielt ikke-konvensjonelle ressurser som tight olje og shale gass.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800L3HZUNJ2457M66": {
+  "sektor": "Olje og gass",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Olje og gass",
+  "begrunnelse": "RAK PETROLEUM PLC tjener pengene sine gjennom investeringer i olje- og gassindustrien, hovedsakelig i Midtøsten, Vest-Afrika og Nordsee.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXK7FS45": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "Reach Subsea ASA tilbyr under havet tjenester som er relevante for olje- og gassindustrien, som passer inn under sektoren Oljeservice og offshore.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300VPZURYDFG0AB60": {
+  "sektor": "Teknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "REC Silicon Holdings AS produserer polysilicon og silisiumgasser som brukes i sol- og elektronikkinustriene, som tilhører teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "2549001W1B2SPJA6J637": {
+  "sektor": "Teknologi",
+  "kilde": "nace",
+  "nace_sektor": "Teknologi",
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "Selskapet utvikler og selger dataprogrammer og elektroniske produkter, noe som plasserer det i teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300G2EWXR3BRFKQ37": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "nace",
+  "nace_sektor": "Bank, finans og forsikring",
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "ROGALAND SPAREBANK tilbyr bank- og investeringsprodukter til person- og næringsliv, noe som plasserer den i sektoren for bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300DHIW4W3OJW6A93": {
+  "sektor": "Eiendom",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Eiendom",
+  "begrunnelse": "RomReal Ltd. er et selskap som er fokusert på det romerske eiendomsmarkedet, noe som plasserer dem i sektoren eiendom.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXG0Z404": {
+  "sektor": "Annet",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Annet",
+  "begrunnelse": "SAGA PURE ASA er et holdingselskap som investerer i ulike sektorer, og plasseres derfor i 'Annet' siden det ikke har en primær virksomhet i en enkelt sektor.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXGDBK67": {
+  "sektor": "Sjømat",
+  "kilde": "nace",
+  "nace_sektor": "Sjømat",
+  "modell_sektor": "Sjømat",
+  "begrunnelse": "SalMar ASA er en av verdens ledende produsenter av atlantisk laks og er vertikalt integrert i hele verdikjeden fra oppdrett til salg, noe som plasserer selskapet i sjømatsektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300P2OB7L255PF765": {
+  "sektor": "Sjømat",
+  "kilde": "nace",
+  "nace_sektor": "Sjømat",
+  "modell_sektor": "Sjømat",
+  "begrunnelse": "Salmon Evolution ASA driver oppdrett av laks på land, hvilket faller under sjømat-sektoren som omfatter oppdrett og foredling av sjømat.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "21380089WO6GDSOQSA65": {
+  "sektor": "Sjømat",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Sjømat",
+  "begrunnelse": "Selskapet driver med oppdrett og markedsføring av laks og andre sjømatarter, noe som plasserer det i sektoren for sjømat.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300ZJTLE5T4SGP021": {
+  "sektor": "Transport og logistikk",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Transport og logistikk",
+  "begrunnelse": "SAS AB driver passasjerflyging og tilhører derfor transportsektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300UWBMWYM7YQRF97": {
+  "sektor": "Annet",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Annet",
+  "begrunnelse": "SATS ASA tilbyr trenings- og helsevesenstjenester, som ikke faller innenfor noen av de definerte sektorene.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXB8WO76": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Sbanken ASA er en bank som tilbyr finansielle tjenester til private og små og mellomstore bedrifter, og plasseres derfor i sektoren bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXI6WO83": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "nace",
+  "nace_sektor": "Oljeservice og offshore",
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "SCANA ASA tilbyr utstyr og tjenester til olje- og gassindustrien, som riser, subsea utstyr og mooringssystemer, noe som plasserer dem i sektoren Oljeservice og offshore.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXIARK36": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "nace",
+  "nace_sektor": "Kraft og fornybar",
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "SCATEC ASA produserer elektrisitet fra solenergi, noe som plasserer dem i sektoren for kraft og fornybar energi.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "54930079MMQ0K2A0DN53": {
+  "sektor": "Shipping",
+  "kilde": "nace",
+  "nace_sektor": "Shipping",
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "SEABIRD EXPLORATION NORWAY AS tilbyr tjenester innenfor marin seismikk, som er en viktig del av olje- og gassindustrien, og plasseres derfor i sektoren Oljeservice og offshore.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "2138006AEHLIT6E5XM67": {
+  "sektor": "Olje og gass",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Olje og gass",
+  "begrunnelse": "Selskapet er engasjert i olje- og gassleting, utvikling, produksjon og handel, som faller inn under sektoren 'Olje og gass'.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800ED88L967PGFK25": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "SED ENERGY HOLDINGS PLC driver med investeringer og drift av eiendeler innen tenderassisteret boring og seismisk akquisisjonsfrakt, som tilhører oljeservice- og offshore-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "254900TSU8Q0HCFHLY03": {
+  "sektor": "Eiendom",
+  "kilde": "nace",
+  "nace_sektor": "Eiendom",
+  "modell_sektor": "Eiendom",
+  "begrunnelse": "Selskapet driver med leie av eiendom i form av selvlagring, noe som faller under eiendomssektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXIHPK59": {
+  "sektor": "Eiendom",
+  "kilde": "nace",
+  "nace_sektor": "Eiendom",
+  "modell_sektor": "Eiendom",
+  "begrunnelse": "Selvaag Bolig ASA utvikler og selger boliger, noe som faller inn under eiendomssektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "636700TZLHWHJV5B7Z64": {
+  "sektor": "Bygg og anlegg",
+  "kilde": "nace",
+  "nace_sektor": "Bygg og anlegg",
+  "modell_sektor": "Bygg og anlegg",
+  "begrunnelse": "Sentia ASA driver hovedsakelig med oppføring av bygninger, noe som faller inn under sektoren Bygg og anlegg.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5493008ELCGPWZHWUX47": {
+  "sektor": "Teknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "SMARTCRAFT ASA er en programvarebedrift som utvikler og leverer SaaS- og abonnementsbaserte løsninger for bygg- og håndverksbedrifter, noe som plasserer dem i teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "6488IGA378IE710UU959": {
+  "sektor": "Teknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "SMARTOPTICS GROUP ASA tilbyr innovativ optisk nettverksløsninger og utstyr, som faller inn under teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300IG13IP3OK19V41": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "nace",
+  "nace_sektor": "Kraft og fornybar",
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "Småkraft AS produserer strøm fra vannkraft, som er en fornybar energikilde.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300B1TJBVGILMBQ39": {
+  "sektor": "Annet",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Annet",
+  "begrunnelse": "SNOWBALL SOFTWARE GROUP AS er en rådgivningsbedrift innenfor bedriftsrådgivning og administrativ rådgivning, og plasseres derfor i sektoren 'Annet' siden den ikke faller innenfor noen av de andre definerte sektorene.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300OZ3GTYOIZ25011": {
+  "sektor": "Eiendom",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Eiendom",
+  "begrunnelse": "SOFISA SA er involvert i boligmarkedet gjennom utvikling av boliger i Canada og USA, noe som plasserer dem i eiendomssektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXIUTS36": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "nace",
+  "nace_sektor": "Kraft og fornybar",
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "Sogn og Fjordane Energi AS produserer strøm fra vannkraft, som er en del av kraft- og fornybarsektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "529900E9W21TGMWZ7430": {
+  "sektor": "Annet",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Annet",
+  "begrunnelse": "SOILTECH AS driver en innovativ teknologibasert virksomhet innen behandling og håndtering av forurenset vann og industriell avfallstrøm, som ikke faller naturlig inn under noen av de definerte sektorene.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "636700X6XN8UWIBHQ877": {
+  "sektor": "Shipping",
+  "kilde": "nace",
+  "nace_sektor": "Shipping",
+  "modell_sektor": "Shipping",
+  "begrunnelse": "Selskapet driver sjøfart med gods og tilbyr maritime tjenester til offshore-industrien, noe som plasserer det i shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXHGO849": {
+  "sektor": "Shipping",
+  "kilde": "nace",
+  "nace_sektor": "Shipping",
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "Selskapet driver med drift av offshore-service- og byggebåter, som tilhører sektoren oljeservice og offshore.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300DHT635Q5P8J715": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "SPAR NORD BANK A/S er en bankdrift, og plasseres derfor i sektoren Bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZX6OK028": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "nace",
+  "nace_sektor": "Bank, finans og forsikring",
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Sparebank 1 Helgeland tilbyr finansielle produkter og tjenester som banker og kredittforetak vanligvis gjør, inkludert forsikringer og pensjonsprodukter.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300SXM92LQ05OJQ76": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "nace",
+  "nace_sektor": "Bank, finans og forsikring",
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "SpareBank 1 Nord-Norge er en bank som tilbyr finansielle løsninger til kunder i Nord-Norge, og plasseres derfor i sektoren Bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZX737S20": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "nace",
+  "nace_sektor": "Bank, finans og forsikring",
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "SpareBank 1 Nordmøre er en bank som tilbyr finansielle produkter og tjenester, og er en del av SpareBank 1-alliansen som er et samarbeid mellom banker og forsikringsselskaper.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZX73ZK25": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "nace",
+  "nace_sektor": "Bank, finans og forsikring",
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "SpareBank 1 Ringerike Hadeland er en bank som tilbyr finansielle tjenester som innskudd, lån og forvaltning av penger, noe som plasserer den i sektoren for bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "7V6Z97IO7R1SEAO84Q32": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "nace",
+  "nace_sektor": "Bank, finans og forsikring",
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "SpareBank 1 SMN tilbyr finansielle tjenester som finansiering, forsikring, betaling og kapitalmarkedstjenester, noe som plasserer dem i sektoren for bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300Q3OIWRHQUQM052": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "nace",
+  "nace_sektor": "Bank, finans og forsikring",
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Sparebank 1 Sør-Norge ASA er en bank som tilbyr finansielle produkter og tjenester, noe som plasserer den i sektoren for bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZX4VQO21": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "SpareBank 1 Sørøst-Norge tilbyr finansielle tjenester til privatpersoner og bedrifter, noe som plasserer den i sektoren for bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZX7D8W16": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "nace",
+  "nace_sektor": "Bank, finans og forsikring",
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Sparebank 1 Østfold Akershus er en regional bank som tilbyr finansielle tjenester, og plasseres derfor i sektoren Bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300VRM6G42M8OWN49": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "nace",
+  "nace_sektor": "Bank, finans og forsikring",
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Sparebank 1 Østlandet er en bank som hovedsakelig driver med innskudd, utlån og finansielle tjenester, noe som plasserer den i sektoren for bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZX5PU005": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "nace",
+  "nace_sektor": "Bank, finans og forsikring",
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Sparebanken Møre tilbyr banktjenester for personer og næringsliv, noe som plasserer konsernet i sektoren bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800M7T3CYVZ3ZRT12": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "nace",
+  "nace_sektor": "Bank, finans og forsikring",
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Sparebanken Norge er en bank som tilbyr finansielle tjenester som innskudd, lån og investeringer.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300U497VKMF6R3Q14": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Sparebanken Sør er et finanskonsern som driver virksomhet innenfor bank, verdipapirhandel, eiendomsmegling og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZX51WW28": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "nace",
+  "nace_sektor": "Bank, finans og forsikring",
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Sparebanken Øst tilbyr finansielle tjenester som finansiering, sparing, betalingsformidling og forsikring, som faller inn under sektoren bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300VZZ36ASJJOMO23": {
+  "sektor": "Teknologi",
+  "kilde": "nace",
+  "nace_sektor": "Teknologi",
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "Spir Group ASA tilbyr programvare og IT-tjenester til offentlig sektor, noe som plasserer selskapet i teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXHAI017": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "nace",
+  "nace_sektor": "Kraft og fornybar",
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "Statnett SF tilhører sektoren kraft og fornybar fordi selskapet er ansvarlig for overføring av elektrisitet og er en viktig del av det norske kraftsystemet.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXJNDK21": {
+  "sektor": "Eiendom",
+  "kilde": "nace",
+  "nace_sektor": "Eiendom",
+  "modell_sektor": "Eiendom",
+  "begrunnelse": "Steen & Strøm AS leier ut eiendom i form av butikker i sine sentraler, noe som plasserer selskapet i eiendomssektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800VZX4LWJSGRLR94": {
+  "sektor": "Transport og logistikk",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Transport og logistikk",
+  "begrunnelse": "Stolt-Nielsen Limited driver hovedsakelig med transport, lagring og fordeling av bulkvæsker, noe som faller under transport- og logistikksektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZX7NA051": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Storebrand ASA er et holdingselskap i finanskonsernet og driver med forsikringstjenester, som faller under sektoren bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZX6Q3K70": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "nace",
+  "nace_sektor": "Bank, finans og forsikring",
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Storebrand Bank ASA tilbyr bank- og spareprodukter til det norske personmarkedet, noe som plasserer selskapet i sektoren bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZX9TZC13": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "nace",
+  "nace_sektor": "Bank, finans og forsikring",
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Selskapet tilhører sektoren bank, finans og forsikring fordi det er en livsforsikringsselskap som tilbyr forsikringstjenester.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXISIG31": {
+  "sektor": "Handel og forbruk",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Handel og forbruk",
+  "begrunnelse": "STRONGPOINT ASA selger informasjons- og kommunikasjonsteknologiutstyr til detaljhandel, blant annet til matbutikker, noe som plasserer selskapet i sektoren Handel og forbruk.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "222100AIF0CBCY80AH62": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "SUBSEA 7 S.A. tilbyr tjenester som prosjektledelse, design, installasjon og kommisjonering av produksjonsanlegg på havbunnen, som er typiske for oljeservice- og offshore-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5493002HJ6E9POIU3443": {
+  "sektor": "Teknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "SuperOffice Group AS tilbyr CRM-softwareløsninger, som faller under teknologisektoren som omfatter programvare og IT-tjenester.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300NYGU1CE7UICM69": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "Sea1 Offshore Inc. er et holdingselskap innen oljeservice og offshore-sektoren på grunn av sin virksomhet i marinen og forbindelse med olje- og gassindustrien.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "9845007R0FFXA27E4954": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "Sea1 Offshore Inc. er et holdingselskap innen oljeservice og offshore-sektoren på grunn av sin virksomhet innenfor marin sektor av olje- og gassnæringen.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "529900GBI88JKWXLGI05": {
+  "sektor": "Teknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "SoftwareOne Holding AG tilhører teknologisektoren fordi selskapet utvikler og leverer programvare- og skytjenester som moderniserer og optimaliserer bruken av teknologi.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "NHBDILHZTYCNBV5UYZ31": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Svenska Handelsbanken AB er en bank som tilbyr finansielle tjenester og produkter, noe som plasserer den i sektoren for bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "M312WZV08Y7LYUC71685": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Swedbank AB er en bank som tilbyr finansiering, sparing, betalinger og tjenester innenfor kapitalmarkedet.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXIJ9474": {
+  "sektor": "Teknologi",
+  "kilde": "nace",
+  "nace_sektor": "Teknologi",
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "Techstep ASA tilbyr IT-tjenester og løsninger tilknyttet informasjonsteknologi, noe som plasserer selskapet i teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300B8BGP6YLHH0K80": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "nace",
+  "nace_sektor": "Kraft og fornybar",
+  "modell_sektor": "Industri",
+  "begrunnelse": "TEKNA HOLDING ASA produserer metallpulver som brukes i industrielle applikasjoner som 3D-utskrift, noe som tilhører industrisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300IM1QSBY4SLPM26": {
+  "sektor": "Telekom og media",
+  "kilde": "nace",
+  "nace_sektor": "Telekom og media",
+  "modell_sektor": "Telekom og media",
+  "begrunnelse": "Telenor ASA tilbyr telekommunikasjonstjenester som mobilnett, bredbånd og internett, noe som plasserer selskapet i sektoren telekom og media.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300NUPLAXPB0WYH90": {
+  "sektor": "Oljeservice og offshore",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Oljeservice og offshore",
+  "begrunnelse": "TGS ASA tilbyr geologiske undersøkelser og data som brukes i olje- og gassindustrien, noe som plasserer dem i sektoren oljeservice og offshore.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXG6DK30": {
+  "sektor": "Helse og bioteknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Helse og bioteknologi",
+  "begrunnelse": "THOR MEDICAL ASA arbeider med utvikling av radioisotoper til bruke i kreftbehandling, noe som faller inn under helse- og bioteknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300J726JCFJU3VT89": {
+  "sektor": "Industri",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Industri",
+  "begrunnelse": "TOMRA SYSTEMS ASA produserer spesialmaskiner og sensorbaserede løsninger som brukes i forbindelse med ressurshantering, som gjør at selskapet plasseres i industri-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800VL1H1ABVM1ZF63": {
+  "sektor": "Shipping",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Shipping",
+  "begrunnelse": "TORM PLC er en shippingaktør som eier og driver skip, noe som plasserer dem i shippingsektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZX7TG883": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Totens Sparebank er primært en bank som tilbyr finans- og banktjenester, selv om konsernet også har eiendomsdrift gjennom datterselskapet.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXFNUW59": {
+  "sektor": "Eiendom",
+  "kilde": "nace",
+  "nace_sektor": "Eiendom",
+  "modell_sektor": "Eiendom",
+  "begrunnelse": "TREASURE AS kjøper og selger egen fast eiendom, noe som faller inn under sektoren eiendom.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZX89NK89": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "nace",
+  "nace_sektor": "Bank, finans og forsikring",
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "TRØNDELAG SPAREBANK tilbyr banktjenester for person- og bedriftsmarkedet, noe som plasserer den i sektoren for bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXIN4006": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "nace",
+  "nace_sektor": "Kraft og fornybar",
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "TrønderEnergi AS produserer elektrisitet fra vannkraft, som faller under kraft- og fornybarsektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300EW2KM4KROKQV31": {
+  "sektor": "Teknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "Tieto Oyj tilbyr programvare, IT-tjenester og konsultering, noe som plasserer selskapet i teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXHW3S18": {
+  "sektor": "Shipping",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Shipping",
+  "begrunnelse": "UNIVID ASA er involvert i utleie og leasing av sjøtransportmateriell, som faller under shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXFX4870": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "nace",
+  "nace_sektor": "Kraft og fornybar",
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "VARDAR AS investerer i og eier energirelatert virksomhet knyttet til fornybar energi, som faller inn under sektoren kraft og fornybar.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXHT0O36": {
+  "sektor": "Handel og forbruk",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Handel og forbruk",
+  "begrunnelse": "Vend Marketplaces ASA drives netthandel og har ledende posisjoner innen digitale markedsplasser, noe som plasserer dem i sektoren handel og forbruk.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "9845001DABA64B69D332": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "VIEW GROUP AS tilbyr regnskapsføring og bokføringstjenester, som faller inn under finans- og tjenesteytelseområdet.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXFQY092": {
+  "sektor": "Helse og bioteknologi",
+  "kilde": "nace",
+  "nace_sektor": "Helse og bioteknologi",
+  "modell_sektor": "Helse og bioteknologi",
+  "begrunnelse": "Vistin Pharma produserer farmasøytiske preparater, som tilhører sektoren helse og bioteknologi.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300WCI347SOTFJB71": {
+  "sektor": "Teknologi",
+  "kilde": "nace",
+  "nace_sektor": "Teknologi",
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "VOLUE AS er en konsulentvirksomhet tilknyttet informasjonsteknologi og drift av IT-systemer, som faller inn under teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXGUAO90": {
+  "sektor": "Shipping",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Shipping",
+  "begrunnelse": "VOW ASA tilbyr teknologier og løsninger til sjøfart, spesielt kryssningsbransjen, som er en del av shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXHF4O96": {
+  "sektor": "Bygg og anlegg",
+  "kilde": "nace",
+  "nace_sektor": "Bygg og anlegg",
+  "modell_sektor": "Bygg og anlegg",
+  "begrunnelse": "Veidekke ASA er en byggentreprenør som hovedsakelig driver med oppføring av bygninger og infrastruktur, noe som plasserer selskapet i sektoren 'Bygg og anlegg'.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZX4N9429": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "nace",
+  "nace_sektor": "Bank, finans og forsikring",
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Voss Veksel- og Landsmandsbank ASA tilbyr banktjenester og forsikringsprodukt, noe som plasserer selskapet i sektoren for bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300LIVN3FFOJN2K47": {
+  "sektor": "Olje og gass",
+  "kilde": "nace",
+  "nace_sektor": "Olje og gass",
+  "modell_sektor": "Olje og gass",
+  "begrunnelse": "Vår Energi ASA tilhører olje- og gasssektoren fordi selskapet er en uavhengig upstream-aktør som utvinner naturgass på Norsk kontinentalsokkel.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300NBN0URT3RA3Y54": {
+  "sektor": "Shipping",
+  "kilde": "nace",
+  "nace_sektor": "Shipping",
+  "modell_sektor": "Shipping",
+  "begrunnelse": "WALLENIUS WILHELMSEN ASA driver sjøfart med gods og tilbyr logistikk-tjenester, noe som plasserer selskapet i shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800IQHG9H6OHKI983": {
+  "sektor": "Teknologi",
+  "kilde": "nace",
+  "nace_sektor": "Teknologi",
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "WEBSTEP ASA tilbyr dataprogrammeringstjenester og fokusere på digitalisering, cloud-migrering, IoT og maskinlæring, som alle tilhører teknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "54930050TPKOLSE1ZZ71": {
+  "sektor": "Shipping",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Shipping",
+  "begrunnelse": "WILH. WILHELMSEN HOLDING ASA driver skipsdrift og tilbyr tjenester til sjøfart, noe som plasserer konsernet i shipping-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXHIZK23": {
+  "sektor": "Shipping",
+  "kilde": "nace",
+  "nace_sektor": "Shipping",
+  "modell_sektor": "Shipping",
+  "begrunnelse": "WILSON ASA driver befraktning og drift av tørrlastskip, hvilket faller under shipping-sektoren som omfatter eier- eller drift av skip som frakter gods.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "5967007LIEEXZXHCTC69": {
+  "sektor": "Handel og forbruk",
+  "kilde": "nace",
+  "nace_sektor": "Handel og forbruk",
+  "modell_sektor": "Handel og forbruk",
+  "begrunnelse": "XXL ASA er en detaljhandelsbedrift som selger sportsvarer, og plasseres derfor i sektoren Handel og forbruk.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "213800WKOUWXWFJ5Z514": {
+  "sektor": "Sjømat",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Sjømat",
+  "begrunnelse": "Yara International ASA produserer gjødsel og nitrogenforbindelser som brukes i oppdrett av fisk og akvaskap, noe som plasserer selskapet i sjømatsektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "635400S8ULWD83POUJ40": {
+  "sektor": "Bank, finans og forsikring",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Bank, finans og forsikring",
+  "begrunnelse": "Younited Financial S.A. tilbyr kreditttjenester til kunder under kjøp eller bankhandlinger, noe som plasserer selskapet i sektoren bank, finans og forsikring.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300XBITM62HH7HW18": {
+  "sektor": "Teknologi",
+  "kilde": "nace",
+  "nace_sektor": "Teknologi",
+  "modell_sektor": "Teknologi",
+  "begrunnelse": "ZALARIS ASA tilbyr løsninger innenfor IT-drift og menneskreskap, som er en del av teknologisektoren som omfatter IT-tjenester og programvare.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300Y5EDWTJNTS8P96": {
+  "sektor": "Handel og forbruk",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Handel og forbruk",
+  "begrunnelse": "ZAPTEC ASA selger informasjons- og kommunikasjonsteknologiutstyr, noe som faller under handel og forbruk-sektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "254900B4VALJZR9TL744": {
+  "sektor": "Helse og bioteknologi",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Helse og bioteknologi",
+  "begrunnelse": "Zelluna ASA utvikler immunterapi for behandling av faste kreftformer, noe som faller inn under helse- og bioteknologisektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300FU81KDICXGGV07": {
+  "sektor": "Handel og forbruk",
+  "kilde": "modell",
+  "nace_sektor": null,
+  "modell_sektor": "Handel og forbruk",
+  "begrunnelse": "momox Holding SE drives en nettbutikk som selger brukte varer fra private selgere, noe som plasserer selskapet i sektoren handel og forbruk.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300NUQ6SAINRW8Q86": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "nace",
+  "nace_sektor": "Kraft og fornybar",
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "Å Energis virksomhet omfatter produksjon av elektrisitet fra vannkraft, som er en del av kraft- og fornybarsektoren.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ },
+ "549300I2S2CGBPUI2F67": {
+  "sektor": "Kraft og fornybar",
+  "kilde": "nace",
+  "nace_sektor": "Kraft og fornybar",
+  "modell_sektor": "Kraft og fornybar",
+  "begrunnelse": "Østfold Energi AS produserer strøm fra fornybare kilder som vannkraft, vind og sol, noe som plasserer dem i sektoren for kraft og fornybar energi.",
+  "modell": "qwen3:14b",
+  "instruks": 2
+ }
+}

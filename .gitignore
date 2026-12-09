@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+# Raw downloads are rebuilt with `make fetch`; only the small, derived files are in git.
+data/raw/

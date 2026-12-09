@@ -1,0 +1,18 @@
+[project]
+name = "borsagent"
+version = "0.1.0"
+description = "A local agent that answers questions about companies on Oslo Børs from their annual reports, with every number traced to the source."
+requires-python = ">=3.13"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["."]

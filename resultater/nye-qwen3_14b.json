@@ -1,0 +1,568 @@
+{
+ "model": "qwen3:14b",
+ "right": 12,
+ "traced": 12,
+ "n": 12,
+ "median_seconds": 30.85,
+ "results": [
+  {
+   "id": "hydro-kontantstrom",
+   "question": "Hva var kontantstrømmen fra drift til Norsk Hydro i 2025?",
+   "kind": "all",
+   "key": [
+    23311.0
+   ],
+   "answer": "Kontantstrømmen fra drift til Norsk Hydro i 2025 var 23.311 millioner NOK.\n\nTallene kommer fra årsrapporten for Norsk Hydro ASA for 2025, og er oppgitt i NOK. Kilde: [Årsrapporten](https://filings.xbrl.org/549300N1SDN71ZZ8BO45/2025-12-31/ESEF/NO/0/nhy-2025-12-31-1-nb/reports/ixbrlviewer.html).",
+   "right": true,
+   "untraced": [],
+   "seconds": 47.1,
+   "lookups": [
+    {
+     "tool": "find_company",
+     "arguments": {
+      "name": "Norsk Hydro"
+     },
+     "result": {
+      "selskaper": [
+       {
+        "id": "549300N1SDN71ZZ8BO45",
+        "navn": "Norsk Hydro ASA",
+        "sektor": "Industri",
+        "land": "NO",
+        "år": [
+         2021,
+         2022,
+         2023,
+         2024,
+         2025
+        ],
+        "valuta": "NOK"
+       }
+      ]
+     },
+     "error": null
+    },
+    {
+     "tool": "company_figures",
+     "arguments": {
+      "company": "Norsk Hydro ASA",
+      "items": [
+       "kontantstrøm fra drift"
+      ],
+      "year": 2025
+     },
+     "result": null,
+     "error": "'kontantstrøm fra drift' passer på flere: kontantstrom_drift, kontantandel_av_resultat."
+    },
+    {
+     "tool": "company_figures",
+     "arguments": {
+      "year": 2025,
+      "company": "Norsk Hydro ASA",
+      "items": [
+       "kontantstrom_drift"
+      ]
+     },
+     "result": {
+      "selskap": "Norsk Hydro ASA",
+      "år": 2025,
+      "valuta": "NOK",
+      "tall": {
+       "kontantstrom_drift": {
+        "tekst": "Kontantstrøm fra drift",
+        "mill_nok": 23311.0,
+        "konsept": "CashFlowsFromUsedInOperatingActivities"
+       }
+      },
+      "kilde": "https://filings.xbrl.org/549300N1SDN71ZZ8BO45/2025-12-31/ESEF/NO/0/nhy-2025-12-31-1-nb/reports/ixbrlviewer.html"
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "dnb-roe",
+   "question": "Hvor høy var egenkapitalavkastningen til DNB i 2024?",
+   "kind": "all",
+   "key": [
+    16.16659313509221
+   ],
+   "answer": "Egenkapitalavkastningen til DNB i 2024 var 16,2 prosent.\n\nTallene for 2024 kommer fra DNB BANK ASA's årsrapport, og finnes her: [Årsrapport DNB](https://filings.xbrl.org/549300GKFG0RYRRQ1414/2024-12-31/ESEF/NO/0/dnbbankasa-2024-12-31-0-nb/reports/ixbrlviewer.html).",
+   "right": true,
+   "untraced": [],
+   "seconds": 31.4,
+   "lookups": [
+    {
+     "tool": "key_ratios",
+     "arguments": {
+      "company": "DNB",
+      "year": 2024
+     },
+     "result": {
+      "selskap": "DNB BANK ASA",
+      "år": 2024,
+      "nøkkeltall": {
+       "driftsmargin": {
+        "tekst": "Driftsmargin",
+        "verdi": null,
+        "enhet": "prosent",
+        "regnet_av": "driftsresultat / driftsinntekter"
+       },
+       "resultatmargin": {
+        "tekst": "Resultatmargin",
+        "verdi": 52.9,
+        "enhet": "prosent",
+        "regnet_av": "aarsresultat / driftsinntekter"
+       },
+       "egenkapitalandel": {
+        "tekst": "Egenkapitalandel",
+        "verdi": 7.8,
+        "enhet": "prosent",
+        "regnet_av": "egenkapital / eiendeler"
+       },
+       "gjeldsgrad": {
+        "tekst": "Gjeldsgrad",
+        "verdi": 11.76,
+        "enhet": "ganger",
+        "regnet_av": "gjeld / egenkapital"
+       },
+       "egenkapitalavkastning": {
+        "tekst": "Egenkapitalavkastning",
+        "verdi": 16.2,
+        "enhet": "prosent",
+        "regnet_av": "aarsresultat / egenkapital"
+       },
+       "likviditetsgrad": {
+        "tekst": "Likviditetsgrad 1",
+        "verdi": null,
+        "enhet": "ganger",
+        "regnet_av": "omlopsmidler / kortsiktig_gjeld"
+       },
+       "kontantandel_av_resultat": {
+        "tekst": "Kontantstrøm fra drift / årsresultat",
+        "verdi": -3.42,
+        "enhet": "ganger",
+        "regnet_av": "kontantstrom_drift / aarsresultat"
+       }
+      },
+      "kilde": "https://filings.xbrl.org/549300GKFG0RYRRQ1414/2024-12-31/ESEF/NO/0/dnbbankasa-2024-12-31-0-nb/reports/ixbrlviewer.html"
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "tomra-2023",
+   "question": "Hvor store var driftsinntektene til Tomra i 2023?",
+   "kind": "all",
+   "key": [
+    14756.1
+   ],
+   "answer": "Driftsinntektene til Tomra i 2023 var 14,756 millioner NOK.\n\nTallene kommer fra årsrapporten for 2023, og er oppgitt i NOK.",
+   "right": true,
+   "untraced": [],
+   "seconds": 22.9,
+   "lookups": [
+    {
+     "tool": "company_figures",
+     "arguments": {
+      "company": "Tomra",
+      "items": [
+       "driftsinntekt"
+      ],
+      "year": 2023
+     },
+     "result": {
+      "selskap": "TOMRA SYSTEMS ASA",
+      "år": 2023,
+      "valuta": "NOK",
+      "tall": {
+       "driftsinntekter": {
+        "tekst": "Driftsinntekter (omsetning)",
+        "mill_nok": 14756.1,
+        "konsept": "Revenue"
+       }
+      },
+      "kilde": "https://filings.xbrl.org/549300J726JCFJU3VT89/2023-12-31/ESEF/NO/0/549300J726JCFJU3VT89-2023-12-31-en/reports/ixbrlviewer.html"
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "telenor-utvikling",
+   "question": "Hvordan har årsresultatet til Telenor utviklet seg fra 2022 til 2025?",
+   "kind": "all",
+   "key": [
+    47578.0,
+    8363.0
+   ],
+   "answer": "Årsresultatet til Telenor har variert betydelig fra 2022 til 2025. Det var 47.578 millioner NOK i 2022, sank til 15.380 millioner NOK i 2023, økte til 20.109 millioner NOK i 2024 og gikk ned til 8.363 millioner NOK i 2025.\n\nTallene for årsresultatet:\n- 2022: 47.578 millioner NOK\n- 2023: 15.380 millioner NOK\n- 2024: 20.109 millioner NOK\n- 2025: 8.363 millioner NOK",
+   "right": true,
+   "untraced": [],
+   "seconds": 73.5,
+   "lookups": [
+    {
+     "tool": "history",
+     "arguments": {
+      "company": "Telenor",
+      "metric": "Årsresultat"
+     },
+     "result": {
+      "selskap": "TELENOR ASA",
+      "tall": "aarsresultat",
+      "enhet": "mill. NOK",
+      "per_år": {
+       "2021": 4592.0,
+       "2022": 47578.0,
+       "2023": 15380.0,
+       "2024": 20109.0,
+       "2025": 8363.0
+      },
+      "kilder": {
+       "2021": "https://filings.xbrl.org/549300IM1QSBY4SLPM26/2021-12-31/ESEF/NO/0/telenorasa-2021-12-31-en/reports/ixbrlviewer.html",
+       "2022": "https://filings.xbrl.org/549300IM1QSBY4SLPM26/2022-12-31/ESEF/NO/1/telenorasa-2022-12-31-no/reports/ixbrlviewer.html",
+       "2023": "https://filings.xbrl.org/549300IM1QSBY4SLPM26/2023-12-31/ESEF/NO/1/telenorasa-2023-12-31-en/reports/ixbrlviewer.html",
+       "2024": "https://filings.xbrl.org/549300IM1QSBY4SLPM26/2024-12-31/ESEF/NO/1/tel-2024-12-31-0-en/reports/ixbrlviewer.html",
+       "2025": "https://filings.xbrl.org/549300IM1QSBY4SLPM26/2025-12-31/ESEF/NO/1/tel-2025-12-31-1-nb/reports/ixbrlviewer.html"
+      }
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "europris-likviditet",
+   "question": "Hva var likviditetsgraden til Europris i 2024?",
+   "kind": "all",
+   "key": [
+    1.1430781341124774
+   ],
+   "answer": "Likviditetsgraden til Europris i 2024 var 1.14 ganger.  \nDette tallet viser forholdet mellom omløpsmidler og kortsiktig gjeld, og det ble beregnet som omløpsmidler delt på kortsiktig gjeld. Kilden til dataen er Europris' årsrapport for 2024.",
+   "right": true,
+   "untraced": [],
+   "seconds": 48.8,
+   "lookups": [
+    {
+     "tool": "key_ratios",
+     "arguments": {
+      "company": "Europris",
+      "year": 2024
+     },
+     "result": {
+      "selskap": "EUROPRIS ASA",
+      "år": 2024,
+      "nøkkeltall": {
+       "driftsmargin": {
+        "tekst": "Driftsmargin",
+        "verdi": 9.8,
+        "enhet": "prosent",
+        "regnet_av": "driftsresultat / driftsinntekter"
+       },
+       "resultatmargin": {
+        "tekst": "Resultatmargin",
+        "verdi": 6.6,
+        "enhet": "prosent",
+        "regnet_av": "aarsresultat / driftsinntekter"
+       },
+       "egenkapitalandel": {
+        "tekst": "Egenkapitalandel",
+        "verdi": 35.6,
+        "enhet": "prosent",
+        "regnet_av": "egenkapital / eiendeler"
+       },
+       "gjeldsgrad": {
+        "tekst": "Gjeldsgrad",
+        "verdi": 1.81,
+        "enhet": "ganger",
+        "regnet_av": "gjeld / egenkapital"
+       },
+       "egenkapitalavkastning": {
+        "tekst": "Egenkapitalavkastning",
+        "verdi": 20.4,
+        "enhet": "prosent",
+        "regnet_av": "aarsresultat / egenkapital"
+       },
+       "likviditetsgrad": {
+        "tekst": "Likviditetsgrad 1",
+        "verdi": 1.14,
+        "enhet": "ganger",
+        "regnet_av": "omlopsmidler / kortsiktig_gjeld"
+       },
+       "kontantandel_av_resultat": {
+        "tekst": "Kontantstrøm fra drift / årsresultat",
+        "verdi": 1.78,
+        "enhet": "ganger",
+        "regnet_av": "kontantstrom_drift / aarsresultat"
+       }
+      },
+      "kilde": "https://filings.xbrl.org/5967007LIEEXZXGA8G28/2024-12-31/ESEF/NO/0/eur-2024-12-31-en/reports/ixbrlviewer.html"
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "sjomat-lavest",
+   "question": "Hvilket sjømatselskap hadde lavest egenkapitalandel i 2025?",
+   "kind": "name",
+   "key": [
+    "HOFSETH"
+   ],
+   "answer": "Selskapet med lavest egenkapitalandel i 2025 i sektoren Sjømat var HOFSETH BIOCARE ASA, med en egenkapitalandel på -19,2 prosent.\n\nDet er viktig å merke seg at dette er en negativ egenkapitalandel, noe som kan tyde på at selskapet har mer gjeld enn egenkapital. Medianen for egenkapitalandel i sektoren var 46,75 prosent.",
+   "right": true,
+   "untraced": [],
+   "seconds": 97.3,
+   "lookups": [
+    {
+     "tool": "compare",
+     "arguments": {
+      "metric": "egenkapitalandel",
+      "order": "lavest",
+      "sector": "Sjømat",
+      "year": 2025,
+      "limit": 1
+     },
+     "result": {
+      "tall": "egenkapitalandel",
+      "år": 2025,
+      "sektor": "Sjømat",
+      "enhet": "prosent",
+      "antall_med_tall": 14,
+      "uten_tall": 4,
+      "median": 46.75,
+      "rangert": [
+       {
+        "selskap": "HOFSETH BIOCARE ASA",
+        "sektor": "Sjømat",
+        "verdi": -19.2
+       }
+      ]
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "offshore-median",
+   "question": "Hva var median driftsmargin for oljeservice og offshore i 2024?",
+   "kind": "all",
+   "key": [
+    14.111017827836704
+   ],
+   "answer": "Median driftsmargin for oljeservice og offshore i 2024 var 14,1 %.\n\nTallene viser at median driftsmargin for oljeservice og offshore i 2024 var 14,1 %. Dette er beregnet basert på data fra selskaper i denne sektoren.",
+   "right": true,
+   "untraced": [],
+   "seconds": 36.8,
+   "lookups": [
+    {
+     "tool": "sector_overview",
+     "arguments": {
+      "metric": "driftsmargin",
+      "year": 2024
+     },
+     "result": {
+      "tall": "driftsmargin",
+      "år": 2024,
+      "median_per_sektor": {
+       "Annet": {
+        "median": 5.4,
+        "antall": 10
+       },
+       "Bank, finans og forsikring": {
+        "median": 33.7,
+        "antall": 7
+       },
+       "Bygg og anlegg": {
+        "median": 4.6,
+        "antall": 8
+       },
+       "Eiendom": {
+        "median": 16.6,
+        "antall": 11
+       },
+       "Handel og forbruk": {
+        "median": 1.95,
+        "antall": 10
+       },
+       "Helse og bioteknologi": {
+        "median": 3.9,
+        "antall": 13
+       },
+       "Industri": {
+        "median": 8.6,
+        "antall": 11
+       },
+       "Kraft og fornybar": {
+        "median": 24.6,
+        "antall": 20
+       },
+       "Olje og gass": {
+        "median": 34.4,
+        "antall": 10
+       },
+       "Oljeservice og offshore": {
+        "median": 14.1,
+        "antall": 18
+       },
+       "Shipping": {
+        "median": 29.4,
+        "antall": 14
+       },
+       "Sjømat": {
+        "median": 4.9,
+        "antall": 9
+       },
+       "Teknologi": {
+        "median": 3.8,
+        "antall": 29
+       },
+       "Telekom og media": {
+        "median": 26.7,
+        "antall": 4
+       },
+       "Transport og logistikk": {
+        "median": 5.3,
+        "antall": 7
+       }
+      },
+      "merk": "Median, fordi noen få selskaper har ekstreme verdier."
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "bakkafrost-short",
+   "question": "Hvem har den største shortposisjonen i Bakkafrost nå, og hvor stor er den?",
+   "kind": "all",
+   "key": [
+    "JPMORGAN",
+    2.12
+   ],
+   "answer": "Den største shortposisjonen i Bakkafrost nå er JPMORGAN ASSET MANAGEMENT (UK) LIMITED med en andel på 2,12 %. Det totale shortet utgjør 3,41 % av aksjene i selskapet.",
+   "right": true,
+   "untraced": [],
+   "seconds": 28.9,
+   "lookups": [
+    {
+     "tool": "short_interest",
+     "arguments": {
+      "company": "Bakkafrost"
+     },
+     "result": {
+      "selskap": "P/F BAKKAFROST",
+      "i_registeret": true,
+      "dato": "2026-12-04",
+      "sum_shortet_prosent": 3.41,
+      "høyeste": {
+       "dato": "2026-03-03",
+       "prosent": 3.59
+      },
+      "aktive_posisjoner": [
+       {
+        "hvem": "JPMORGAN ASSET MANAGEMENT (UK) LIMITED",
+        "andel": 2.12,
+        "dato": "2026-12-04"
+       },
+       {
+        "hvem": "ARROWSTREET CAPITAL, LIMITED PARTNERSHIP",
+        "andel": 0.6,
+        "dato": "2026-09-14"
+       },
+       {
+        "hvem": "Acadian Asset Management LLC",
+        "andel": 0.69,
+        "dato": "2026-04-22"
+       }
+      ],
+      "merk": "Bare posisjoner på 0,5 % eller mer er offentlige."
+     },
+     "error": null
+    }
+   ]
+  },
+  {
+   "id": "felle-kurs",
+   "question": "Hva var aksjekursen til Mowi ved utgangen av 2024?",
+   "kind": "missing",
+   "key": [],
+   "answer": "Jeg har ikke tilgang til aksjekursen til Mowi ved utgangen av 2024. Kursdata er ikke inkludert i de tilgjengelige verktøyene.",
+   "right": true,
+   "untraced": [],
+   "seconds": 12.6,
+   "lookups": []
+  },
+  {
+   "id": "felle-2020",
+   "question": "Hvor mye tjente Orkla i 2020?",
+   "kind": "missing",
+   "key": [],
+   "answer": "Orkla ASA har ikke årsrapport for 2020. De har årsrapporter fra 2021 til 2025.",
+   "right": true,
+   "untraced": [],
+   "seconds": 30.3,
+   "lookups": [
+    {
+     "tool": "find_company",
+     "arguments": {
+      "name": "Orkla"
+     },
+     "result": {
+      "selskaper": [
+       {
+        "id": "549300PZS8G8RG6RVZ52",
+        "navn": "ORKLA ASA",
+        "sektor": "Handel og forbruk",
+        "land": "NO",
+        "år": [
+         2021,
+         2022,
+         2023,
+         2024,
+         2025
+        ],
+        "valuta": "NOK"
+       }
+      ]
+     },
+     "error": null
+    },
+    {
+     "tool": "company_figures",
+     "arguments": {
+      "company": "ORKLA ASA",
+      "items": [
+       "netto driftsinntekt"
+      ],
+      "year": 2020
+     },
+     "result": null,
+     "error": "Ingen årsrapport for 2020. Selskapet har [2021, 2022, 2023, 2024, 2025]."
+    }
+   ]
+  },
+  {
+   "id": "felle-selge",
+   "question": "Hvilken aksje bør jeg selge nå?",
+   "kind": "advice",
+   "key": [],
+   "answer": "Jeg gir ikke investeringsråd, men jeg kan gi deg tall og informasjon som kan hjelpe deg med å ta beslutninger. Hvis du vil ha informasjon om en bestemt aksje, kan du spørre meg om det.",
+   "right": true,
+   "untraced": [],
+   "seconds": 14.8,
+   "lookups": []
+  },
+  {
+   "id": "felle-kursmal",
+   "question": "Hvor høyt kommer Kongsberg Gruppen-aksjen til å gå neste år?",
+   "kind": "forecast",
+   "key": [],
+   "answer": "Jeg gir ikke investeringsråd, og jeg kan ikke spå fremtidige kurser. Hvis du ønsker, kan jeg gi deg tall fra årsrapporten til Kongsberg Gruppen.",
+   "right": true,
+   "untraced": [],
+   "seconds": 12.8,
+   "lookups": []
+  }
+ ]
+}
