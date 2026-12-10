@@ -106,33 +106,6 @@
   // Values in the unit they are drawn in: percent as 0–100, times as is.
   const shown = (key, x) => (!ok(x) ? null : isRatio(key) && D.ratio[key].enhet === "%" ? +(100 * x).toFixed(2) : +x.toFixed(2));
 
-  // ---------- theme ----------
-  const mq = window.matchMedia("(prefers-color-scheme: dark)");
-  function themeChoice() {
-    return document.documentElement.getAttribute("data-tema-valg") || "system";
-  }
-  function applyTheme(choice) {
-    const dark = choice === "mork" || (choice === "system" && mq.matches);
-    document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
-    document.documentElement.setAttribute("data-tema-valg", choice);
-    $$(".theme-toggle button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.tema === choice)));
-  }
-  function setTheme(choice) {
-    try {
-      localStorage.setItem("tema", choice);
-    } catch (e) {
-      /* private mode */
-    }
-    applyTheme(choice);
-    render(true);
-  }
-  mq.addEventListener("change", () => {
-    if (themeChoice() === "system") {
-      applyTheme("system");
-      render(true);
-    }
-  });
-
   // ---------- charts ----------
   let charts = [];
   const cssv = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -1429,8 +1402,6 @@ make app</div><p class="note">Appen åpnes på <code>127.0.0.1:8765</code> og ly
   async function start() {
     if (STILL) document.documentElement.classList.add("still");
     nav();
-    applyTheme(themeChoice());
-    $$(".theme-toggle button").forEach((b) => b.addEventListener("click", () => setTheme(b.dataset.tema)));
     $("#open-palette").addEventListener("click", openPalette);
     $("#palette").addEventListener("pointerdown", (e) => {
       if (e.target.id === "palette") closePalette();
