@@ -19,12 +19,15 @@ oppslag, og hvert oppslag har lenke til årsrapporten det kom fra.
 - **På GitHub Pages** kjører ingen modell, så «Spør agenten» spiller av ekte svar fra
   testkjøringene, med de samme oppslagene og den samme sporingen, og sier at det er opptak.
 
-Sidene: **Oversikt**, **Spør agenten**, **Selskaper** (søk, sortering, ett kort per selskap med
-nøkkeltall mot bransjens median, alle tall år for år med lenke til årsrapporten, i rapportens
-valuta eller kroner), **Bransjer** (varmekart over medianer, klikk en rute for selskapene bak),
-**Short** (historikk og hvem som shorter), **Sammenlign** (inntil fire selskaper i kroner),
+Sidene: **Oversikt** (et dashbord: nøkkeltall med minigrafer, alle selskapene i ett
+spredningsdiagram, bransjene, short og agenten), **Spør agenten**, **Selskaper** (søk, sortering,
+ett kort per selskap med nøkkeltall mot bransjens median, alle tall år for år med lenke til
+årsrapporten, i rapportens valuta eller kroner), **Bransjer** (varmekart over medianer, klikk en
+rute for selskapene bak), **Short** (historikk, og hvem som shorter hva som nettverk),
+**Sammenlign** (inntil fire selskaper i kroner),
 **KI-kontroll** (alle testsvar med fasit og sporing) og **Metode og kilder**. Lyst og mørkt tema
-(eller som systemet), søk med ⌘K, og ingenting lastes fra andre nettsteder.
+(eller som systemet), søk med ⌘K, og ingenting lastes fra andre nettsteder. Hver graf har et funn
+som overskrift, og forklaringene står under «Om tallene» nederst på siden.
 
 All regning skjer i Python med den samme koden som agentens verktøy (`bundle.py`), så appen og
 agenten viser alltid de samme tallene. Nettsiden bare velger, sorterer og formaterer.
@@ -239,5 +242,5 @@ filings.xbrl.org. Shortposisjonene er publisert av Finanstilsynet etter EUs
 shortsalgsforordning; alle som shorter, er selskaper. GLEIF-data er CC0, Brønnøysundregistrene
 NLOD, Norges Banks data er åpne. Rådata lastes ned med `make fetch` og ligger ikke i git; de
 små, avledede filene i `data/` gjør at appen kan bygges uten nett. Appen bruker Apache
-ECharts (Apache-2.0) og skriftene Inter, Space Grotesk og JetBrains Mono (SIL Open Font
-License), lagt inn i `web/`. Dette er ikke investeringsråd.
+ECharts (Apache-2.0) og skriftene Inter og JetBrains Mono (SIL Open Font License), lagt inn i
+`web/`. Dette er ikke investeringsråd.

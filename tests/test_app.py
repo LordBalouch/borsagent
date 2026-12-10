@@ -60,6 +60,16 @@ def test_derived_debt_is_not_counted_as_tagged(built):
     )
 
 
+def test_trends_agree_with_the_rest(built):
+    store, data = built
+    m = data["meta.json"]
+    tr = m["trender"]
+    # The weekly short count ends on the same number as "shorted now".
+    assert tr["shortet"][-1] == [m["short_oppdatert"], m["shortet_naa"]]
+    assert sum(y["rapporter"] for y in tr["år"].values()) == m["rapporter"]
+    assert 0 < tr["stjerner"]["n"] <= m["selskaper"]
+
+
 @pytest.fixture(scope="module")
 def server():
     app = App()

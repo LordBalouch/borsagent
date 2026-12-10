@@ -6,7 +6,10 @@ Used twice: the local server (`app.py`) builds it in memory at start, and `site.
 to docs/data/ for GitHub Pages.
 """
 
+import bisect
 import json
+import statistics
+from datetime import date, timedelta
 
 from . import analysis
 from .ask import system_prompt
@@ -34,6 +37,55 @@ def _r(x: float | None, d: int = 4) -> float | None:
     return None if x is None else round(x, d)
 
 
+def trends(store: Store) -> dict:
+    """The small charts on the overview: per year, the short count per week, and the middle of
+    the star map."""
+    years = {}
+    for y in YEARS:
+        rows = [r for r in store.rows if r["aar"] == y]
+        margins = [m for r in rows if (m := store.ratio(r, "driftsmargin")) is not None]
+        years[str(y)] = {
+            "rapporter": len(rows),
+            "ikke_nok": _r(sum(r["valuta"] != "NOK" for r in rows) / len(rows)) if rows else None,
+            "driftsmargin": _r(statistics.median(margins)) if margins else None,
+            "n_driftsmargin": len(margins),
+        }
+    # How many stocks had at least one public position, week by week (last value on or before).
+    hist = [sorted(s["historikk"]) for s in store.short["aksjer"] if s["historikk"]]
+    dates = [[d for d, _ in h] for h in hist]
+    end = date.fromisoformat(store.short["oppdatert"])
+    # The register only goes two years back, so a position opened before that shows up first at
+    # its next change; the first weeks count too few. Start four weeks in.
+    day = date.fromisoformat(min(h[0][0] for h in hist)) + timedelta(days=28)
+    weeks = []
+    while True:
+        day = min(day, end)
+        key = day.isoformat()
+        count = 0
+        for h, ds in zip(hist, dates, strict=True):
+            i = bisect.bisect_right(ds, key) - 1
+            count += i >= 0 and h[i][1] > 0
+        weeks.append([key, count])
+        if day == end:
+            break
+        day += timedelta(days=7)
+    # The star map: each company's latest report with both ratios.
+    stars = []
+    for lei in store.companies:
+        for _year, row in sorted(store.by_company.get(lei, {}).items(), reverse=True):
+            m, e = store.ratio(row, "driftsmargin"), store.ratio(row, "egenkapitalandel")
+            if m is not None and e is not None:
+                stars.append((m, e))
+                break
+    return {
+        "år": years,
+        "shortet": weeks,
+        "stjerner": {"n": len(stars),
+                     "driftsmargin": _r(statistics.median(x for x, _ in stars)),
+                     "egenkapitalandel": _r(statistics.median(x for _, x in stars))},
+    }  # fmt: skip
+
+
 def meta(store: Store) -> dict:
     read = analysis.readability(store)
     shorted = sum(1 for s in store.short["aksjer"] if s["historikk"] and s["historikk"][-1][1] > 0)
@@ -49,6 +101,7 @@ def meta(store: Store) -> dict:
                         "enhet": "x" if r.key in TIMES else "%"} for r in RATIOS],
         "sektorer": SECTORS,
         "lesbarhet": {**read, "items": {k: round(v, 4) for k, v in read["items"].items()}},
+        "trender": trends(store),
     }  # fmt: skip
 
 

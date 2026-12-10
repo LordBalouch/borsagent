@@ -154,7 +154,7 @@
         backgroundColor: cssv("--bg-raised"),
         borderColor: strong,
         textStyle: { color: cssv("--text"), fontSize: 12 },
-        extraCssText: `border-radius:12px;box-shadow:0 16px 40px -16px rgba(0,0,0,.5),0 0 24px ${rgba(cssv("--accent"), 0.25)};`,
+        extraCssText: "border-radius:10px;box-shadow:0 12px 30px -14px rgba(0,0,0,.45);",
         axisPointer: { type: "line", lineStyle: { color: strong } },
       },
       legend: { top: 0, left: 0, icon: "roundRect", itemWidth: 12, itemHeight: 8, itemGap: 16, textStyle: { color: t2 } },
@@ -170,7 +170,7 @@
     return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
   }
   // A soft light around lines and points: stronger on the dark surface, a shadow on the light.
-  const glow = (c) => (isDark() ? { shadowBlur: 14, shadowColor: rgba(c, 0.7) } : { shadowBlur: 8, shadowColor: rgba(c, 0.3) });
+  const glow = (c) => (isDark() ? { shadowBlur: 8, shadowColor: rgba(c, 0.45) } : {});
   const fade = (c, a = 0.3) =>
     new window.echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: rgba(c, a) }, { offset: 1, color: rgba(c, 0) }]);
   const solidFade = (c) =>
@@ -224,30 +224,6 @@
       mode.innerHTML = '<span class="dot replay"></span><span>Statisk utgave · opptak</span>';
     }
     $("#side-note").textContent = `Årsrapporter ${D.meta.år[0]}–${D.meta.år[1]} · short per ${date(D.meta.short_oppdatert)}. Ikke investeringsråd.`;
-    ticker();
-  }
-
-  // A running band of real numbers: the most shorted stocks and each sector's median margin.
-  // They are not prices; the labels say what they are.
-  function ticker() {
-    const el = $("#ticker");
-    const med = D.bransjer.driftsmargin || {};
-    const year = D.years.slice().reverse().find((y) => Object.values(med).filter((s) => s[y]).length >= 6);
-    const shorts = D.shortNow.slice(0, 14).map((s) => {
-      const v = s.historikk.slice(-1)[0][1];
-      return `<a class="tk" href="${href("short", { aksje: s.isin })}"><b>${esc(nice(s.navn))}</b><span class="hot">${nf(v, 2)} %</span></a>`;
-    });
-    const sectors = Object.keys(med)
-      .filter((s) => med[s][year])
-      .sort((a, b) => med[b][year].median - med[a][year].median)
-      .map((s) => {
-        const v = med[s][year].median;
-        return `<a class="tk" href="${href("bransjer", { m: "driftsmargin", sektor: s, år: year })}"><b>${esc(s)}</b><span class="${v < 0 ? "neg" : "up"}">${v >= 0 ? "▲" : "▼"} ${pct(v)}</span></a>`;
-      });
-    const set = `<span class="tk-label">Short nå · ${esc(date(D.short.oppdatert))}</span>${shorts.join("")}<span class="tk-label">Median driftsmargin ${year}</span>${sectors.join("")}`;
-    el.innerHTML = `<span class="ticker-tag"><span class="dot replay"></span>Tall</span><div class="ticker-view"><div class="ticker-track"><div class="tk-set">${set}</div><div class="tk-set" aria-hidden="true">${set.replace(/<a /g, '<a tabindex="-1" ')}</div></div></div>`;
-    el.setAttribute("aria-label", "Mest shortet nå og median driftsmargin per bransje");
-    el.hidden = false;
   }
 
   let lastPath = null;
@@ -260,6 +236,7 @@
     $$("#nav a").forEach((a) => (a.dataset.seg === active ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
     const routeChanged = path !== lastPath;
     lastPath = path;
+    INFO = [];
     try {
       if (path === "") viewHome(q);
       else if (path === "spor") viewAsk(q);
@@ -273,13 +250,14 @@
       else viewMissing();
     } catch (e) {
       console.error(e);
-      page(head("Feil", "Noe gikk galt", "Siden kunne ikke tegnes. Se konsollen for detaljer."));
+      INFO = [];
+      page(head("Feil", "Noe gikk galt") + `<div class="empty">Siden kunne ikke tegnes. Se konsollen for detaljer.</div>`);
     }
     if (routeChanged && !keepScroll) {
       window.scrollTo(0, 0);
       $("#view").focus({ preventScroll: true });
     }
-    document.title = ($("#view h1")?.textContent || "borsagent") + " · borsagent";
+    document.title = ($("#topbar h1")?.textContent || "borsagent") + " · borsagent";
     countUp($("#view"));
   }
 
@@ -307,20 +285,18 @@
     });
   }
 
-  // The light on cards follows the pointer.
-  document.addEventListener("pointermove", (e) => {
-    const el = e.target.closest?.(".card, .kpi, .hero");
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty("--mx", e.clientX - r.left + "px");
-    el.style.setProperty("--my", e.clientY - r.top + "px");
-  });
-
+  // What used to stand as an introduction above the content: kept, at the bottom of the page.
+  let INFO = [];
+  const info = (html) => INFO.push(html);
   function page(html) {
-    $("#view").innerHTML = `<div class="page">${html}<footer class="foot">borsagent · åpne data fra filings.xbrl.org (ESEF), Finanstilsynet, Norges Bank, GLEIF og Brønnøysundregistrene · tall regnet av kode, ikke av språkmodellen · ingen investeringsråd</footer></div>`;
+    const about = INFO.length ? `<section class="card info"><h2>Om tallene</h2>${INFO.join("")}</section>` : "";
+    $("#view").innerHTML = `<div class="page">${html}${about}<footer class="foot">borsagent · åpne data fra filings.xbrl.org (ESEF), Finanstilsynet, Norges Bank, GLEIF og Brønnøysundregistrene · tall regnet av kode, ikke av språkmodellen · ingen investeringsråd</footer></div>`;
   }
-  function head(eyebrow, title, lede = "", right = "") {
-    return `<header class="page-head"><div><p class="eyebrow">${esc(eyebrow)}</p><h1>${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ""}</div>${right}</header>`;
+  // The top bar: where you are and the page's choices. The introduction goes to the bottom.
+  function head(eyebrow, title, lede = "", right = "", under = "") {
+    $("#topbar").innerHTML = `<div class="tb-l"><p class="crumb">${esc(eyebrow)}</p><h1>${title}</h1>${under ? `<div class="under">${under}</div>` : ""}</div>${right ? `<div class="tb-r">${right}</div>` : ""}`;
+    if (lede) INFO.unshift(`<p>${lede}</p>`);
+    return "";
   }
   // A ring for a share between 0 and 1. Only used for real shares, never for other numbers.
   let ringN = 0;
@@ -331,8 +307,24 @@
   }
   const kpi = (label, value, sub = "", frac = null) =>
     `<div class="kpi${frac != null ? " has-ring" : ""}"><span class="label">${label}</span><span class="value">${value}</span>${sub ? `<span class="sub">${sub}</span>` : ""}${frac != null ? `<span class="kpi-ring">${ring(frac)}</span>` : ""}</div>`;
-  const card = (title, sub, body, right = "") =>
-    `<section class="card"><div class="card-head"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ""}</div>${right}</div>${body}</section>`;
+  // A card. With a finding, the title becomes a small label and the finding the headline.
+  const card = (title, sub, body, right = "", finding = "") =>
+    `<section class="card"><div class="card-head"><div>${finding ? `<p class="kicker">${title}</p><h2 class="find">${finding}</h2>` : `<h2>${title}</h2>`}${sub ? `<p>${sub}</p>` : ""}</div>${right}</div>${body}</section>`;
+  const kpiSpark = (label, value, sub, chip, id) =>
+    `<div class="kpi"><span class="label">${label}</span><span class="value">${value}</span><span class="sub">${sub}</span><div class="kpi-foot">${chip}<div class="spark" id="${id}"></div></div></div>`;
+  const change = (d, unit, note) => `<span class="delta neutral">${d > 0 ? "▲" : d < 0 ? "▼" : "="} ${unit === "pp" ? nf(Math.abs(d), 1) + " pp" : nf(Math.abs(d), 0)}${note ? " " + note : ""}</span>`;
+  // A sparkline: no axes, one series, the value on hover.
+  function spark(el, rows, kind, fmt) {
+    const c = cssv("--s1");
+    chart(el, {
+      animation: !STILL,
+      grid: { left: 2, right: 2, top: 4, bottom: 2 },
+      xAxis: { type: "category", show: false, data: rows.map((r) => r[0]), boundaryGap: kind === "bar" },
+      yAxis: { type: "value", show: false, min: 0 },
+      tooltip: { trigger: "axis", confine: true, axisPointer: { type: "none" }, backgroundColor: cssv("--bg-raised"), borderColor: cssv("--line-strong"), textStyle: { color: cssv("--text"), fontSize: 11 }, padding: [4, 8], formatter: (ps) => `${esc(ps[0].name)}: <b>${fmt(ps[0].value)}</b>` },
+      series: [{ type: kind, data: rows.map((r) => r[1]), symbol: "none", barWidth: "55%", lineStyle: { width: 1.6, color: c }, itemStyle: { color: kind === "bar" ? rgba(c, 0.75) : c, borderRadius: [2, 2, 0, 0] }, ...(kind === "line" ? { areaStyle: { color: fade(c, 0.35) } } : {}) }],
+    });
+  }
   const companyLink = (c) => `<a href="#/selskap/${encodeURIComponent(c.id)}">${esc(nice(c.navn))}</a>`;
 
   // ---------- tooltip ----------
@@ -409,64 +401,97 @@
 
   // ---------- views: home ----------
   function viewHome() {
-    const m = D.meta, read = m.lesbarhet;
+    const m = D.meta, read = m.lesbarhet, tr = m.trender;
+    const ys = Object.keys(tr.år).sort(), yl = ys.slice(-1)[0], yp = ys.slice(-2)[0];
     const notNok = 1 - (read.currencies.NOK || 0) / read.rows;
     const held = D.ki.kjoringer.filter((r) => r.sett === "nye").sort((a, b) => b.riktig - a.riktig || a.median_sekunder - b.median_sekunder);
     const best = held[0];
     const og = D.bransjer.driftsmargin["Olje og gass"] || {};
     const re = D.bransjer.driftsmargin["Eiendom"] || {};
     const top = D.shortNow[0];
-    const s = D.ki.sektor;
+    const s = D.ki.sektor, st = tr.stjerner;
+    const weeks = tr.shortet, yearAgo = weeks[Math.max(0, weeks.length - 53)];
+    const med = D.bransjer.driftsmargin;
+    const enough = (y) => Object.values(med).filter((x) => x[y]).length >= 6;
+    const wy = String(D.years.slice().reverse().find(enough));
+    const secRows = Object.keys(med).filter((x) => med[x][wy]).map((x) => ({ s: x, v: med[x][wy].median, n: med[x][wy].n })).sort((a, b) => b.v - a.v);
     const step = (t, d) => `<div class="step"><b>${t}</b><span>${d}</span></div>`;
     const finding = (h, big, text, go) => `<a class="card finding" href="${h}"><span class="big">${big}</span><p>${text}</p><span class="go">${go} →</span></a>`;
-    page(`
-      <section class="hero">
-        <div class="floor" aria-hidden="true"></div>
-        <div class="hero-grid">
-          <div>
-            <p class="eyebrow">Porteføljeprosjekt · åpne data · lokal KI-agent</p>
-            <h1>Spør om tallene bak <span class="grad">${m.selskaper} selskaper</span> på Oslo Børs</h1>
-            <p class="lede">En agent som leser årsrapportene, slår opp hvert tall med faste verktøy og viser hvor tallet kom fra. Den kjører på en vanlig Mac med en lokal språkmodell, uten skytjenester, og gir ikke investeringsråd.</p>
-            <button class="prompt" type="button" id="hero-prompt" aria-label="Se agenten svare på et eksempel"><span class="pr">›</span><span class="typed" id="typed"></span><span class="caret"></span><kbd>↵</kbd></button>
-            <div class="hero-actions">
-              <a class="btn primary" href="#/spor">${LIVE ? "Spør agenten" : "Se agenten svare"}</a>
-              <a class="btn" href="#/selskaper">Utforsk selskapene</a>
-              <span class="muted small">eller trykk <kbd>⌘K</kbd> for å søke</span>
-            </div>
-          </div>
-          <figure class="constellation" style="margin:0">
-            <div class="chart" id="ch-stars" role="img" aria-label="Spredningsdiagram: driftsmargin mot egenkapitalandel for hvert selskap"></div>
-            <figcaption id="stars-cap"></figcaption>
-          </figure>
-        </div>
-      </section>
-      <section class="kpis">
-        ${kpi("Selskaper", m.selskaper, `${nf(m.rapporter, 0)} årsrapporter, ${m.år[0]}–${m.år[1]}`)}
-        ${kpi("Rapporterer ikke i NOK", pct(notNok, 0), "mest USD og EUR, regnet om med Norges Banks kurs", notNok)}
-        ${kpi("Aksjer shortet nå", m.shortet_naa, `posisjoner på 0,5 % eller mer, ${date(m.short_oppdatert)}`)}
-        ${best ? kpi("Riktig på nye spørsmål", `${best.riktig} av ${best.n}`, `${esc(best.modell)}, spørsmål skrevet etter at agenten var ferdig`, best.riktig / best.n) : ""}
-      </section>
-      ${card("Slik virker det", "Språkmodellen regner ingenting selv. Den velger verktøy, og tallene kommer fra koden.", `<div class="pipeline">
+    const smax = top?.historikk.slice(-1)[0][1] || 1;
+    const cmp = D.short.sammenligning.metrics.driftsinntekter_mrd_nok;
+
+    info(`<p>En agent som leser årsrapportene til selskapene på Oslo Børs, slår opp hvert tall med faste verktøy og viser hvor tallet kom fra. Den kjører på en vanlig Mac med en lokal språkmodell, uten skytjenester, og gir ikke investeringsråd. Tallene for ${yl} er ikke komplette ennå: ${tr.år[yl].rapporter} årsrapporter mot ${tr.år[yp].rapporter} året før.</p>`);
+    info(`<h2 style="margin:18px 0 10px">Slik virker det</h2><p>Språkmodellen regner ingenting selv. Den velger verktøy, og tallene kommer fra koden.</p><div class="pipeline">
         ${step("Åpne kilder", "ESEF-årsrapporter, Finanstilsynets shortregister og Norges Banks valutakurser.")}
         ${step("Tall i Python", "Hvert nøkkeltall og hver omregning regnes av kode, med lenke til rapporten.")}
         ${step("Lokal modell", "qwen3:14b eller gpt-oss:20b i Ollama velger blant ti faste verktøy.")}
         ${step("Sjekk av hvert tall", "Et tall i svaret som ikke finnes i et oppslag, sendes tilbake til modellen.")}
         ${step("Svar med kilder", "Hold musen over et tall i svaret for å se oppslaget det kom fra.")}
-      </div>`)}
-      <div class="kpis" style="margin-top:18px">
+      </div>`);
+    info(`<p class="note" style="margin-top:14px">Minigrafene: årsrapporter og median driftsmargin per år (alle selskaper med tall), andelen rapporter i annen valuta enn NOK per år, og antall aksjer med minst én offentlig shortposisjon uke for uke. Registeret går to år tilbake, så de første ukene er utelatt (posisjoner fra før dukker først opp ved neste endring).</p>`);
+
+    page(
+      head("Oslo Børs · åpne data · lokal KI-agent", `Tallene bak ${m.selskaper} selskaper`, "", `<span class="muted small">Søk med <kbd>⌘K</kbd></span><a class="btn primary" href="#/spor">${LIVE ? "Spør agenten" : "Se agenten svare"}</a>`) +
+      `<section class="kpis">
+        ${kpiSpark("Selskaper", m.selskaper, `${nf(m.rapporter, 0)} årsrapporter, ${m.år[0]}–${m.år[1]}`, `<span class="delta neutral">${tr.år[yl].rapporter} i ${yl}</span>`, "sp-rap")}
+        ${kpiSpark("Median driftsmargin", pct(tr.år[yl].driftsmargin), `alle selskaper med tall, ${yl}`, change(100 * (tr.år[yl].driftsmargin - tr.år[yp].driftsmargin), "pp", "mot " + yp), "sp-mar")}
+        ${kpiSpark("Aksjer shortet nå", m.shortet_naa, `minst én posisjon på 0,5 % · ${date(m.short_oppdatert)}`, change(weeks.slice(-1)[0][1] - yearAgo[1], "", "på ett år"), "sp-short")}
+        ${kpiSpark("Rapporterer ikke i NOK", pct(notNok, 0), "mest USD og EUR, regnet om med Norges Banks kurs", change(100 * (tr.år[yl].ikke_nok - tr.år[ys[0]].ikke_nok), "pp", "siden " + ys[0]), "sp-nok")}
+      </section>
+      <div class="grid g-wide">
+        ${card("Selskapene · siste årsrapport", "", `<div class="chart stars" id="ch-stars" role="img" aria-label="Spredningsdiagram: driftsmargin mot egenkapitalandel for hvert selskap"></div><p class="card-foot" id="stars-cap"></p>`, "", `Median driftsmargin ${pct(st.driftsmargin)} og median egenkapitalandel ${pct(st.egenkapitalandel)}, ${st.n} selskaper.`)}
+        ${card(`Bransjer · median driftsmargin ${wy}`, "", `<div class="chart stars" id="ch-sec" role="img" aria-label="Søylediagram: median driftsmargin per bransje"></div><p class="card-foot">Klikk en søyle for selskapene bak. <a href="${href("bransjer")}">Alle år og nøkkeltall →</a></p>`, "", secRows.length ? `${esc(secRows[0].s)} hadde høyest median: ${pct(secRows[0].v)}.` : "")}
+      </div>
+      <div class="grid g2">
+        ${top ? card(`Short · ${date(D.short.oppdatert)}`, "", `<div class="bars">${D.shortNow.slice(0, 8).map((x) => `<a class="bar-row" href="${href("short", { aksje: x.isin })}"><span class="lbl">${esc(nice(x.navn))}</span><span class="bar-track"><span class="bar-fill" style="width:${(100 * x.historikk.slice(-1)[0][1]) / smax}%"></span></span><span class="val">${nf(x.historikk.slice(-1)[0][1], 2)} %</span></a>`).join("")}</div><p class="card-foot"><a href="${href("short")}">Alle ${D.shortNow.length} aksjer, historikk og hvem som shorter →</a></p>`, "", `${esc(nice(top.navn))} er mest shortet: ${nf(top.historikk.slice(-1)[0][1], 2)} % av aksjene.`) : ""}
+        ${best ? card("Agenten · KI-kontroll", "", `<button class="prompt" type="button" id="hero-prompt" aria-label="Se agenten svare på et eksempel"><span class="pr">›</span><span class="typed" id="typed"></span><span class="caret"></span><kbd>↵</kbd></button>
+          <div class="stats">
+            <div class="stat"><b>${best.sporbare} av ${best.n}</b><span>svar med bare sporbare tall</span></div>
+            <div class="stat"><b>${nf(best.median_sekunder, 0)} s</b><span>median svartid, ${esc(best.modell)}</span></div>
+            <div class="stat"><b>${s.v2.test[0]} av ${s.v2.test[1]}</b><span>bransjer lik næringskoden</span></div>
+            <div class="stat"><b>0 kr</b><span>lokal modell, ingen sky</span></div>
+          </div>
+          <div class="actions"><a class="btn primary" href="#/spor">${LIVE ? "Spør agenten" : "Se agenten svare"}</a><a class="btn" href="#/ki">Se alle svarene</a></div>`, "", `${best.riktig} av ${best.n} riktige på nye spørsmål, skrevet etter at agenten var ferdig.`) : ""}
+      </div>
+      <div class="kpis">
         ${og["2022"] ? finding(href("bransjer", { m: "driftsmargin", sektor: "Olje og gass", år: 2022 }), pct(og["2022"].median, 0), `Median driftsmargin for olje og gass i 2022, under energikrisen. I ${m.år[1]}: ${pct(og[m.år[1]]?.median, 0)}.`, "Bransjer") : ""}
         ${re["2021"] && re["2022"] ? finding(href("bransjer", { m: "driftsmargin", sektor: "Eiendom", år: 2022 }), `${pct(re["2021"].median, 0)} → ${pct(re["2022"].median, 0)}`, "Eiendom, median driftsmargin 2021 og 2022. Verdiendringer føres i driftsresultatet, så rentesjokket slår rett inn.", "Bransjer") : ""}
-        ${top ? finding(href("short", { aksje: top.isin }), nf(top.historikk.slice(-1)[0][1], 2) + " %", `${esc(nice(top.navn))} er mest shortet nå. ${D.shortNow.length} aksjer har minst én posisjon på 0,5 % eller mer.`, "Short") : ""}
-        ${finding("#/ki", `${s.v2.test[0]} av ${s.v2.test[1]}`, `Bransjen modellen valgte, var lik næringskoden etter at instruksen ble rettet. Første utgave: ${s.v1.enige[0]} av ${s.v1.enige[1]}.`, "KI-kontroll")}
-      </div>`);
+        ${cmp ? finding(href("short"), `${nf(cmp.shorted, 1)} mot ${nf(cmp.never, 1)}`, `Median driftsinntekter i mrd. kroner: selskaper som er shortet nå mot dem som aldri har vært i registeret. Short krever aksjer å låne.`, "Short") : ""}
+        ${finding("#/ki", `${s.v1.enige[0]} → ${s.v2.test[0]}`, `Bransjer lik næringskoden før og etter at instruksen til modellen ble rettet (av ${s.v1.enige[1]} og ${s.v2.test[1]}).`, "KI-kontroll")}
+      </div>`,
+    );
+    const pctS = (v) => pct(v);
+    spark($("#sp-rap"), ys.map((y) => [y, tr.år[y].rapporter]), "bar", (v) => `${v} rapporter`);
+    spark($("#sp-mar"), ys.map((y) => [y, tr.år[y].driftsmargin]), "line", pctS);
+    spark($("#sp-short"), weeks.map(([d, n]) => [date(d), n]), "line", (v) => `${v} aksjer`);
+    spark($("#sp-nok"), ys.map((y) => [y, tr.år[y].ikke_nok]), "line", pctS);
     stars();
+    sectorBars($("#ch-sec"), secRows, wy);
     typewriter();
+  }
+
+  // Sector medians for one year as horizontal bars; negative ones point left from zero.
+  function sectorBars(el, rows, year) {
+    const b = base(), pos = cssv("--s1"), neg = cssv("--s3");
+    const ch = chart(el, {
+      ...b,
+      legend: { show: false },
+      grid: { left: 158, right: 56, top: 4, bottom: 4, containLabel: false },
+      tooltip: { ...b.tooltip, trigger: "item", formatter: (p) => `<b>${esc(p.name)} ${year}</b><br>Median ${pct(p.data.real)} av ${p.data.n} selskaper` },
+      xAxis: { type: "value", splitLine: { lineStyle: { color: cssv("--line"), type: "dashed" } }, axisLabel: { color: cssv("--text-3"), formatter: (v) => v + " %" } },
+      yAxis: { type: "category", inverse: true, data: rows.map((r) => r.s), axisLine: { lineStyle: { color: cssv("--line-strong") } }, axisTick: { show: false }, axisLabel: { color: cssv("--text-2"), fontSize: 11.5, width: 150, overflow: "truncate" } },
+      series: [{
+        type: "bar", barWidth: "62%",
+        data: rows.map((r) => ({ value: +(100 * r.v).toFixed(1), real: r.v, n: r.n, itemStyle: { color: r.v < 0 ? neg : pos, borderRadius: r.v < 0 ? [3, 0, 0, 3] : [0, 3, 3, 0] } })),
+        label: { show: true, position: "right", color: cssv("--text-2"), fontFamily: "JetBrains Mono, monospace", fontSize: 11, formatter: (p) => pct(p.data.real) },
+      }],
+    });
+    ch?.on("click", (p) => p.name && (location.hash = href("bransjer", { m: "driftsmargin", sektor: p.name, år: year })));
   }
 
   // Every company as a point of light: operating margin against equity ratio, latest report.
   function stars() {
     const shorted = new Set(D.shortNow.map((s) => s.lei).filter(Boolean));
-    const top = new Set(D.shortNow.slice(0, 5).map((s) => s.lei).filter(Boolean));
     const pts = [];
     let outside = 0;
     for (const c of D.selskaper) {
@@ -478,11 +503,11 @@
         continue;
       }
       const rev = amount(e, "driftsinntekter", true);
-      pts.push({ value: [+(100 * ek).toFixed(1), +(100 * mg).toFixed(1)], id: c.id, name: nice(c.navn), y, rev, s: 5 + 3.2 * Math.log10(Math.max(ok(rev) ? rev : 1, 1)), sh: shorted.has(c.id), top: top.has(c.id) });
+      pts.push({ value: [+(100 * ek).toFixed(1), +(100 * mg).toFixed(1)], id: c.id, name: nice(c.navn), y, rev, s: 5 + 3.2 * Math.log10(Math.max(ok(rev) ? rev : 1, 1)), sh: shorted.has(c.id) });
     }
     const [c1, c3] = [cssv("--s1"), cssv("--s3")], ring = cssv("--bg");
     const b = base();
-    const style = (c) => ({ color: rgba(c, 0.78), borderColor: ring, borderWidth: 1, ...glow(c) });
+    const style = (c) => ({ color: rgba(c, 0.75), borderColor: ring, borderWidth: 1 });
     const size = (v, p) => p.data.s;
     const el = $("#ch-stars");
     const ch = chart(el, {
@@ -500,11 +525,10 @@
         { name: "Øvrige", type: "scatter", symbol: "circle", symbolSize: size, itemStyle: style(c1), emphasis: { scale: 1.6, itemStyle: { color: c1 } }, data: pts.filter((p) => !p.sh), z: 2,
           markLine: { silent: true, symbol: "none", label: { show: false }, lineStyle: { color: cssv("--line-strong"), type: "solid" }, data: [{ yAxis: 0 }] } },
         { name: "Shortet nå", type: "scatter", symbol: "diamond", symbolSize: size, itemStyle: style(c3), emphasis: { scale: 1.6, itemStyle: { color: c3 } }, data: pts.filter((p) => p.sh), z: 3 },
-        ...(STILL ? [] : [{ name: "Shortet nå", type: "effectScatter", symbol: "diamond", symbolSize: size, rippleEffect: { scale: 2.6, period: 4, brushType: "stroke" }, itemStyle: style(c3), data: pts.filter((p) => p.top), z: 4, silent: true }]),
       ],
     });
     ch?.on("click", (p) => p.data?.id && (location.hash = `#/selskap/${encodeURIComponent(p.data.id)}`));
-    $("#stars-cap").textContent = `Hvert punkt er et selskap, siste årsrapport med begge tall (${pts.length}). Størrelse: driftsinntekter. ${outside} med ekstreme verdier er utenfor utsnittet. Klikk et punkt.`;
+    $("#stars-cap").textContent = `Hvert punkt er et selskap. Størrelse: driftsinntekter. ${outside} med ekstreme verdier ligger utenfor utsnittet og er ikke tegnet. Klikk et punkt for selskapet.`;
   }
 
   // The prompt in the hero types real example questions; a click plays the answer.
@@ -975,6 +999,18 @@
       ? `<div class="seg" role="group" aria-label="Valuta"><a href="${href(`selskap/${encodeURIComponent(c.id)}`, { m })}" aria-current="${!nok}">${esc(last.valuta)}</a><a href="${href(`selskap/${encodeURIComponent(c.id)}`, { m, valuta: "nok" })}" aria-current="${nok}">NOK</a></div>`
       : "";
     const actions = `<div class="toolbar" style="margin:0">${curSeg}<a class="btn" href="${href("sammenlign", { c: c.id, m })}">Sammenlign</a>${LIVE && LIVE.modeller.length ? `<a class="btn primary" href="${href("spor", { q: `Hvordan har driftsmarginen til ${nice(c.navn)} utviklet seg?` })}">Spør agenten</a>` : ""}</div>`;
+    const yl = ys.slice(-1)[0], yp = ys.slice(-2)[0];
+    function revenueFinding() {
+      const a = amount(prev, "driftsinntekter", nok), v = amount(last, "driftsinntekter", nok);
+      if (!ok(v)) return "";
+      const d = same && ok(a) && a > 0 ? v / a - 1 : null;
+      return `Driftsinntekter ${mill(v)} mill. ${cur(last)} i ${yl}${d != null ? `, ${d >= 0 ? "opp" : "ned"} ${nf(Math.abs(100 * d), 0)} % fra ${yp}` : ""}.`;
+    }
+    function ratioFinding() {
+      const v = ratioOf(last, m), md = D.bransjer[m]?.[c.sektor]?.[yl]?.median;
+      if (!ok(v)) return "";
+      return `${esc(D.ratio[m].tekst)} ${fmtRatio(m, v)} i ${yl}${ok(md) ? `, mot median ${fmtRatio(m, md)} i ${esc(c.sektor.toLowerCase())}` : ""}.`;
+    }
     const sectorWhy = c.sektorkilde === "nace"
       ? `Bransje fra næringskoden i Brønnøysundregistrene: <span class="mono">${esc(c.nace)}</span> ${esc(c.nace_tekst || "")}.`
       : `Bransje satt av en lokal språkmodell (qwen3:14b) fra selskapets egen beskrivelse, fordi næringskoden ikke sier nok: «${esc(c.begrunnelse || "")}»`;
@@ -991,13 +1027,14 @@
       head(
         c.sektor,
         esc(nice(c.navn)),
-        `<span class="chips" style="margin-top:4px"><a class="chip accent" href="${href("bransjer", { sektor: c.sektor })}">${esc(c.sektor)}</a><span class="chip">${esc(c.land)}</span><span class="chip mono">${[...currencies].join(" / ")}</span>${shortNow ? `<a class="chip warn" href="${href("short", { aksje: short.isin })}">shortet ${nf(shortNow, 2)} %</a>` : ""}<span class="chip mono" data-tip="Legal Entity Identifier">LEI ${esc(c.id)}</span>${c.orgnr ? `<span class="chip mono">org.nr. ${esc(c.orgnr)}</span>` : ""}</span>`,
+        "",
         actions,
+        `<span class="chips"><a class="chip accent" href="${href("bransjer", { sektor: c.sektor })}">${esc(c.sektor)}</a><span class="chip">${esc(c.land)}</span><span class="chip mono">${[...currencies].join(" / ")}</span>${shortNow ? `<a class="chip warn" href="${href("short", { aksje: short.isin })}">shortet ${nf(shortNow, 2)} %</a>` : ""}<span class="chip mono" data-tip="Legal Entity Identifier">LEI ${esc(c.id)}</span>${c.orgnr ? `<span class="chip mono">org.nr. ${esc(c.orgnr)}</span>` : ""}</span>`,
       ) +
         `<section class="kpis">${money("driftsinntekter", "Driftsinntekter")}${money("driftsresultat", "Driftsresultat")}${money("aarsresultat", "Årsresultat")}${ratioK("driftsmargin", "Driftsmargin")}${ratioK("egenkapitalandel", "Egenkapitalandel")}</section>
         <div class="grid g2">
-          ${card("Resultat år for år", `Millioner ${nok ? "NOK" : esc(last.valuta)}${nok && foreign ? ", resultat regnet om med årets snittkurs" : ""}.`, '<div class="chart" id="ch-result"></div>')}
-          ${card("Nøkkeltall", `Selskapet mot medianen i ${esc(c.sektor.toLowerCase())}.`, `<div class="seg" role="group" aria-label="Nøkkeltall" style="margin-bottom:8px">${D.meta.nokkeltall.map((r) => `<a href="${href(`selskap/${encodeURIComponent(c.id)}`, { m: r.key, valuta: nok && currencies.size === 1 ? "nok" : "" })}" aria-current="${r.key === m}">${esc(r.tekst.replace("Kontantstrøm fra drift / årsresultat", "Kontant/resultat"))}</a>`).join("")}</div><div class="chart" id="ch-ratio"></div>`)}
+          ${card("Resultat år for år", `Millioner ${nok ? "NOK" : esc(last.valuta)}${nok && foreign ? ", resultat regnet om med årets snittkurs" : ""}.`, '<div class="chart" id="ch-result"></div>', "", revenueFinding())}
+          ${card("Nøkkeltall", `Selskapet mot medianen i ${esc(c.sektor.toLowerCase())}.`, `<div class="seg" role="group" aria-label="Nøkkeltall" style="margin-bottom:8px">${D.meta.nokkeltall.map((r) => `<a href="${href(`selskap/${encodeURIComponent(c.id)}`, { m: r.key, valuta: nok && currencies.size === 1 ? "nok" : "" })}" aria-current="${r.key === m}">${esc(r.tekst.replace("Kontantstrøm fra drift / årsresultat", "Kontant/resultat"))}</a>`).join("")}</div><div class="chart" id="ch-ratio"></div>`, "", ratioFinding())}
         </div>
         ${card("Alle tall", `Millioner ${nok ? "NOK" : esc(last.valuta)}, resultat per aksje i ${esc(last.valuta)}. Lenkene går til årsrapporten tallet er lest fra.`, `<div class="table-wrap"><table class="data"><thead><tr><th>Post</th>${ys.map((y) => `<th class="r">${y} <a href="${esc(c.år[y].kilde)}" target="_blank" rel="noopener noreferrer" title="Årsrapporten for ${y}">↗</a></th>`).join("")}</tr></thead><tbody>${tableRows}<tr><th colspan="${ys.length + 1}" style="padding-top:18px">Nøkkeltall</th></tr>${ratioRows}</tbody></table></div>`)}
         <div class="grid ${short ? "g2" : ""}">
@@ -1075,11 +1112,16 @@
       ? `<div class="legend"><span>Underskudd</span><span class="ramp">${["d3", "d2", "d1", "d0", "d-1", "d-2", "d-3"].map((c) => `<span class="${c}"></span>`).join("")}</span><span>Overskudd</span><span class="muted">Grensene: −10, −3, 0, 3, 10 og 20 %</span></div>`
       : `<div class="legend"><span>Lavere</span><span class="ramp">${["q0", "q1", "q2", "q3", "q4", "q5"].map((c) => `<span class="${c}"></span>`).join("")}</span><span>Høyere</span><span class="muted">Seks like store grupper av cellene</span></div>`;
     const s = D.ki.sektor;
+    function heatFinding() {
+      const y = String(D.years.slice().reverse().find((y) => sectors.filter((x) => med[x][y]).length >= 6));
+      const best = sectors.filter((x) => med[x][y]).sort((a, b) => med[b][y].median - med[a][y].median)[0];
+      return best ? `Høyest i ${y}: ${esc(best)}, ${full(med[best][y].median)}.` : "";
+    }
     page(
-      head("Utforsk", "Bransjer", `Median ${esc(D.ratio[m].tekst.toLowerCase())} per bransje og år. Medianen, fordi noen få små selskaper har ekstreme verdier. En bransje må ha minst tre selskaper med tall det året. Klikk en rute for å se selskapene bak.`) +
-        `<div class="seg" role="group" aria-label="Nøkkeltall" style="margin-bottom:16px">${D.meta.nokkeltall.map((r) => `<a href="${href("bransjer", { m: r.key, sektor: selS, år: selY })}" aria-current="${r.key === m}">${esc(r.tekst.replace("Kontantstrøm fra drift / årsresultat", "Kontant/resultat"))}</a>`).join("")}</div>
-        <div class="grid g-side">
-          <section class="card"><div class="table-wrap"><table class="heat"><thead><tr><th></th>${D.years.map((y) => `<th>${y}</th>`).join("")}</tr></thead><tbody>
+      head("Utforsk", "Bransjer", `Median ${esc(D.ratio[m].tekst.toLowerCase())} per bransje og år. Medianen, fordi noen få små selskaper har ekstreme verdier. En bransje må ha minst tre selskaper med tall det året. Klikk en rute for å se selskapene bak.`,
+        `<div class="seg" role="group" aria-label="Nøkkeltall">${D.meta.nokkeltall.map((r) => `<a href="${href("bransjer", { m: r.key, sektor: selS, år: selY })}" aria-current="${r.key === m}">${esc(r.tekst.replace("Kontantstrøm fra drift / årsresultat", "Kontant/resultat"))}</a>`).join("")}</div>`) +
+        `<div class="grid g-side">
+          <section class="card"><div class="card-head"><div><p class="kicker">Median ${esc(D.ratio[m].tekst.toLowerCase())} per bransje og år</p><h2 class="find">${heatFinding()}</h2></div></div><div class="table-wrap"><table class="heat"><thead><tr><th></th>${D.years.map((y) => `<th>${y}</th>`).join("")}</tr></thead><tbody>
             ${sectors.map((sec) => `<tr><th>${esc(sec)} <span class="muted">(${Math.max(...Object.values(med[sec]).map((c) => c.n))})</span></th>${D.years.map((y) => {
               const cell = med[sec][y];
               if (!cell) return '<td class="empty">–</td>';
@@ -1088,7 +1130,7 @@
           </tbody></table></div>${legend}</section>
           <section class="card side-sticky" id="sec-detail"></section>
         </div>
-        ${card("Slik leser du tabellen", "", `<p class="note"><b>Eiendom</b> ser rart ut, men er riktig lest: eiendomsselskaper fører verdiendringen på eiendommene i driftsresultatet. I 2021, med lav rente, steg verdiene, og flere hadde driftsresultat på flere ganger leieinntektene. I 2022 steg renten, og verdifallet trakk medianen under null. <b>Bank og finans</b> har lav egenkapitalandel, slik det skal være: en bank låner ut innskuddene. Banker og forsikringsselskaper oppgir ofte ikke driftsinntekter, så marginene deres bygger på få selskaper.</p><p class="note">Bransjen kommer fra næringskoden i Brønnøysundregistrene der den er entydig, ellers fra en lokal språkmodell som leste selskapets egen beskrivelse (${s.fra_modell} av ${s.alle} selskaper). Se <a href="#/ki">KI-kontroll</a> for hvor mye den kan stoles på.</p>`)}`,
+        ${info(`<h2 style="margin:18px 0 10px">Slik leser du tabellen</h2><p class="note"><b>Eiendom</b> ser rart ut, men er riktig lest: eiendomsselskaper fører verdiendringen på eiendommene i driftsresultatet. I 2021, med lav rente, steg verdiene, og flere hadde driftsresultat på flere ganger leieinntektene. I 2022 steg renten, og verdifallet trakk medianen under null. <b>Bank og finans</b> har lav egenkapitalandel, slik det skal være: en bank låner ut innskuddene. Banker og forsikringsselskaper oppgir ofte ikke driftsinntekter, så marginene deres bygger på få selskaper.</p><p class="note">Bransjen kommer fra næringskoden i Brønnøysundregistrene der den er entydig, ellers fra en lokal språkmodell som leste selskapets egen beskrivelse (${s.fra_modell} av ${s.alle} selskaper). Se <a href="#/ki">KI-kontroll</a> for hvor mye den kan stoles på.</p>`) && ""}`,
     );
     const detail = (sec, y) => {
       const el = $("#sec-detail");
@@ -1189,7 +1231,7 @@
     page(
       head("Utforsk", "Short", `Finanstilsynet publiserer alle shortposisjoner på 0,5 % av aksjene eller mer. ${list.length} aksjer har minst én slik posisjon ${date(D.short.oppdatert)}.`) +
         `<div class="grid g-side">
-          ${card("Mest shortet nå", "Sum av offentlige posisjoner per aksje. Klikk for historikk.", `<div class="bars scroll">${list.map((s) => `<button class="bar-row" type="button" data-isin="${esc(s.isin)}" aria-current="${s === sel}"><span class="lbl">${esc(nice(s.navn))}</span><span class="bar-track"><span class="bar-fill" style="width:${(100 * s.historikk.slice(-1)[0][1]) / max}%"></span></span><span class="val">${nf(s.historikk.slice(-1)[0][1], 2)} %</span></button>`).join("")}</div>`)}
+          ${card("Mest shortet nå", "Sum av offentlige posisjoner per aksje. Klikk for historikk.", `<div class="bars scroll">${list.map((s) => `<button class="bar-row" type="button" data-isin="${esc(s.isin)}" aria-current="${s === sel}"><span class="lbl">${esc(nice(s.navn))}</span><span class="bar-track"><span class="bar-fill" style="width:${(100 * s.historikk.slice(-1)[0][1]) / max}%"></span></span><span class="val">${nf(s.historikk.slice(-1)[0][1], 2)} %</span></button>`).join("")}</div>`, "", list[0] ? `${esc(nice(list[0].navn))} er mest shortet: ${nf(list[0].historikk.slice(-1)[0][1], 2)} %.` : "")}
           <section class="card side-sticky">
             ${sel ? `<div class="card-head"><div><h2>${esc(nice(sel.navn))}</h2><p>${company ? `${companyLink(company)} · ${esc(company.sektor)}` : "Ingen årsrapport i dataene"} · <span class="mono">${esc(sel.isin)}</span></p></div><span class="chip warn num">${nf(sel.historikk.slice(-1)[0]?.[1] || 0, 2)} %</span></div>
             <div class="chart short" id="ch-short"></div>
@@ -1374,13 +1416,13 @@ make app</div><p class="note">Appen åpnes på <code>127.0.0.1:8765</code> og ly
           <li><b>Short:</b> Finanstilsynets shortregister (SSR), offentlige posisjoner.</li>
           <li><b>Valutakurser:</b> Norges Bank.</li>
           <li><b>Selskapsdata:</b> GLEIF (CC0) og Brønnøysundregistrene (NLOD).</li>
-          <li><b>Programvare:</b> Apache ECharts (Apache-2.0), skriftene Inter, Space Grotesk og JetBrains Mono (SIL Open Font License). Koden i prosjektet er MIT-lisensiert.</li>
+          <li><b>Programvare:</b> Apache ECharts (Apache-2.0), skriftene Inter og JetBrains Mono (SIL Open Font License). Koden i prosjektet er MIT-lisensiert.</li>
         </ul>`)}`,
     );
   }
 
   function viewMissing() {
-    page(head("404", "Fant ikke siden", `Gå til <a href="#/">oversikten</a> eller søk med <kbd>⌘K</kbd>.`));
+    page(head("404", "Fant ikke siden") + `<div class="empty">Gå til <a href="#/">oversikten</a> eller søk med <kbd>⌘K</kbd>.</div>`);
   }
 
   // ---------- start ----------
@@ -1415,7 +1457,7 @@ make app</div><p class="note">Appen åpnes på <code>127.0.0.1:8765</code> og ly
       await Promise.all([load(), probe()]);
     } catch (e) {
       console.error(e);
-      $("#view").innerHTML = `<div class="page">${head("Feil", "Fant ikke dataene", `Bygg dem med <code>make site</code>, eller start appen med <code>make app</code>. (${esc(e.message)})`)}</div>`;
+      $("#view").innerHTML = `<div class="page">${head("Feil", "Fant ikke dataene")}<div class="empty">Bygg dem med <code>make site</code>, eller start appen med <code>make app</code>. (${esc(e.message)})</div></div>`;
       return;
     }
     shell();
