@@ -239,5 +239,5 @@ filings.xbrl.org. Shortposisjonene er publisert av Finanstilsynet etter EUs
 shortsalgsforordning; alle som shorter, er selskaper. GLEIF-data er CC0, Brønnøysundregistrene
 NLOD, Norges Banks data er åpne. Rådata lastes ned med `make fetch` og ligger ikke i git; de
 små, avledede filene i `data/` gjør at appen kan bygges uten nett. Appen bruker Apache
-ECharts (Apache-2.0) og skriftene Inter og JetBrains Mono (SIL Open Font License), lagt inn i
-`web/`. Dette er ikke investeringsråd.
+ECharts (Apache-2.0) og skriftene Inter, Space Grotesk og JetBrains Mono (SIL Open Font
+License), lagt inn i `web/`. Dette er ikke investeringsråd.

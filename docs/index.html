@@ -14,6 +14,7 @@
 <script defer src="app.js"></script>
 </head>
 <body>
+<div class="fx" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="gridlines"></span><span class="noise"></span></div>
 <a class="sr-only" href="#view">Hopp til innhold</a>
 <div class="shell">
   <aside class="sidebar" aria-label="Meny">
@@ -30,7 +31,10 @@
       <p class="side-note" id="side-note"></p>
     </div>
   </aside>
-  <main id="view" tabindex="-1"><div class="page"><p class="muted">Laster data …</p></div></main>
+  <div class="main-col">
+    <div class="ticker" id="ticker" hidden></div>
+    <main id="view" tabindex="-1"><div class="page"><p class="muted">Laster data …</p></div></main>
+  </div>
 </div>
 <div class="palette" id="palette" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-label="Søk">

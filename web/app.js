@@ -154,7 +154,7 @@
         backgroundColor: cssv("--bg-raised"),
         borderColor: strong,
         textStyle: { color: cssv("--text"), fontSize: 12 },
-        extraCssText: "border-radius:10px;box-shadow:0 12px 30px -14px rgba(0,0,0,.45);",
+        extraCssText: `border-radius:12px;box-shadow:0 16px 40px -16px rgba(0,0,0,.5),0 0 24px ${rgba(cssv("--accent"), 0.25)};`,
         axisPointer: { type: "line", lineStyle: { color: strong } },
       },
       legend: { top: 0, left: 0, icon: "roundRect", itemWidth: 12, itemHeight: 8, itemGap: 16, textStyle: { color: t2 } },
@@ -162,6 +162,19 @@
       yAxis: { type: "value", splitLine: { lineStyle: { color: line, type: "dashed" } }, axisLabel: { color: t3 } },
     };
   }
+  const isDark = () => document.documentElement.getAttribute("data-theme") === "dark";
+  function rgba(hex, a) {
+    let h = String(hex).replace("#", "");
+    if (h.length === 3) h = h.split("").map((x) => x + x).join("");
+    const n = parseInt(h, 16);
+    return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+  }
+  // A soft light around lines and points: stronger on the dark surface, a shadow on the light.
+  const glow = (c) => (isDark() ? { shadowBlur: 14, shadowColor: rgba(c, 0.7) } : { shadowBlur: 8, shadowColor: rgba(c, 0.3) });
+  const fade = (c, a = 0.3) =>
+    new window.echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: rgba(c, a) }, { offset: 1, color: rgba(c, 0) }]);
+  const solidFade = (c) =>
+    new window.echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: c }, { offset: 1, color: rgba(c, 0.35) }]);
   function chart(el, opt) {
     if (!el || !window.echarts) return null;
     const c = window.echarts.init(el, null, { renderer: "svg" });
@@ -211,6 +224,30 @@
       mode.innerHTML = '<span class="dot replay"></span><span>Statisk utgave · opptak</span>';
     }
     $("#side-note").textContent = `Årsrapporter ${D.meta.år[0]}–${D.meta.år[1]} · short per ${date(D.meta.short_oppdatert)}. Ikke investeringsråd.`;
+    ticker();
+  }
+
+  // A running band of real numbers: the most shorted stocks and each sector's median margin.
+  // They are not prices; the labels say what they are.
+  function ticker() {
+    const el = $("#ticker");
+    const med = D.bransjer.driftsmargin || {};
+    const year = D.years.slice().reverse().find((y) => Object.values(med).filter((s) => s[y]).length >= 6);
+    const shorts = D.shortNow.slice(0, 14).map((s) => {
+      const v = s.historikk.slice(-1)[0][1];
+      return `<a class="tk" href="${href("short", { aksje: s.isin })}"><b>${esc(nice(s.navn))}</b><span class="hot">${nf(v, 2)} %</span></a>`;
+    });
+    const sectors = Object.keys(med)
+      .filter((s) => med[s][year])
+      .sort((a, b) => med[b][year].median - med[a][year].median)
+      .map((s) => {
+        const v = med[s][year].median;
+        return `<a class="tk" href="${href("bransjer", { m: "driftsmargin", sektor: s, år: year })}"><b>${esc(s)}</b><span class="${v < 0 ? "neg" : "up"}">${v >= 0 ? "▲" : "▼"} ${pct(v)}</span></a>`;
+      });
+    const set = `<span class="tk-label">Short nå · ${esc(date(D.short.oppdatert))}</span>${shorts.join("")}<span class="tk-label">Median driftsmargin ${year}</span>${sectors.join("")}`;
+    el.innerHTML = `<span class="ticker-tag"><span class="dot replay"></span>Tall</span><div class="ticker-view"><div class="ticker-track"><div class="tk-set">${set}</div><div class="tk-set" aria-hidden="true">${set.replace(/<a /g, '<a tabindex="-1" ')}</div></div></div>`;
+    el.setAttribute("aria-label", "Mest shortet nå og median driftsmargin per bransje");
+    el.hidden = false;
   }
 
   let lastPath = null;
@@ -243,7 +280,41 @@
       $("#view").focus({ preventScroll: true });
     }
     document.title = ($("#view h1")?.textContent || "borsagent") + " · borsagent";
+    countUp($("#view"));
   }
+
+  // Big numbers count up from zero and land on exactly the text that was rendered.
+  const NUM = /\d{1,3}(?:[\u00a0\u202f ]\d{3})+(?:,\d+)?|\d+(?:,\d+)?/g;
+  function countUp(root) {
+    if (STILL) return;
+    $$(".kpi .value, .finding .big", root).forEach((el) => {
+      const text = el.textContent;
+      const parts = [];
+      text.replace(NUM, (m, off) => parts.push({ m, off, d: (m.split(",")[1] || "").length, v: parseFloat(m.replace(/[\u00a0\u202f ]/g, "").replace(",", ".")) }));
+      if (!parts.length) return;
+      const t0 = performance.now(), dur = 1200;
+      const frame = (now) => {
+        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(2, -10 * k);
+        let out = "", pos = 0;
+        for (const p of parts) {
+          out += text.slice(pos, p.off) + (k >= 1 ? p.m : nfmt(p.d).format(p.v * e));
+          pos = p.off + p.m.length;
+        }
+        el.textContent = out + text.slice(pos);
+        if (k < 1 && document.contains(el)) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    });
+  }
+
+  // The light on cards follows the pointer.
+  document.addEventListener("pointermove", (e) => {
+    const el = e.target.closest?.(".card, .kpi, .hero");
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", e.clientX - r.left + "px");
+    el.style.setProperty("--my", e.clientY - r.top + "px");
+  });
 
   function page(html) {
     $("#view").innerHTML = `<div class="page">${html}<footer class="foot">borsagent · åpne data fra filings.xbrl.org (ESEF), Finanstilsynet, Norges Bank, GLEIF og Brønnøysundregistrene · tall regnet av kode, ikke av språkmodellen · ingen investeringsråd</footer></div>`;
@@ -343,13 +414,23 @@
     const finding = (h, big, text, go) => `<a class="card finding" href="${h}"><span class="big">${big}</span><p>${text}</p><span class="go">${go} →</span></a>`;
     page(`
       <section class="hero">
-        <p class="eyebrow">Porteføljeprosjekt · åpne data · lokal KI-agent</p>
-        <h1>Spør om tallene bak <span class="grad">${m.selskaper} selskaper</span> på Oslo Børs</h1>
-        <p class="lede">En agent som leser årsrapportene, slår opp hvert tall med faste verktøy og viser hvor tallet kom fra. Den kjører på en vanlig Mac med en lokal språkmodell, uten skytjenester, og gir ikke investeringsråd.</p>
-        <div class="hero-actions">
-          <a class="btn primary" href="#/spor">${LIVE ? "Spør agenten" : "Se agenten svare"}</a>
-          <a class="btn" href="#/selskaper">Utforsk selskapene</a>
-          <span class="muted small">eller trykk <kbd>⌘K</kbd> for å søke</span>
+        <div class="floor" aria-hidden="true"></div>
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Porteføljeprosjekt · åpne data · lokal KI-agent</p>
+            <h1>Spør om tallene bak <span class="grad">${m.selskaper} selskaper</span> på Oslo Børs</h1>
+            <p class="lede">En agent som leser årsrapportene, slår opp hvert tall med faste verktøy og viser hvor tallet kom fra. Den kjører på en vanlig Mac med en lokal språkmodell, uten skytjenester, og gir ikke investeringsråd.</p>
+            <button class="prompt" type="button" id="hero-prompt" aria-label="Se agenten svare på et eksempel"><span class="pr">›</span><span class="typed" id="typed"></span><span class="caret"></span><kbd>↵</kbd></button>
+            <div class="hero-actions">
+              <a class="btn primary" href="#/spor">${LIVE ? "Spør agenten" : "Se agenten svare"}</a>
+              <a class="btn" href="#/selskaper">Utforsk selskapene</a>
+              <span class="muted small">eller trykk <kbd>⌘K</kbd> for å søke</span>
+            </div>
+          </div>
+          <figure class="constellation" style="margin:0">
+            <div class="chart" id="ch-stars" role="img" aria-label="Spredningsdiagram: driftsmargin mot egenkapitalandel for hvert selskap"></div>
+            <figcaption id="stars-cap"></figcaption>
+          </figure>
         </div>
       </section>
       <section class="kpis">
@@ -371,6 +452,88 @@
         ${top ? finding(href("short", { aksje: top.isin }), nf(top.historikk.slice(-1)[0][1], 2) + " %", `${esc(nice(top.navn))} er mest shortet nå. ${D.shortNow.length} aksjer har minst én posisjon på 0,5 % eller mer.`, "Short") : ""}
         ${finding("#/ki", `${s.v2.test[0]} av ${s.v2.test[1]}`, `Bransjen modellen valgte, var lik næringskoden etter at instruksen ble rettet. Første utgave: ${s.v1.enige[0]} av ${s.v1.enige[1]}.`, "KI-kontroll")}
       </div>`);
+    stars();
+    typewriter();
+  }
+
+  // Every company as a point of light: operating margin against equity ratio, latest report.
+  function stars() {
+    const shorted = new Set(D.shortNow.map((s) => s.lei).filter(Boolean));
+    const top = new Set(D.shortNow.slice(0, 5).map((s) => s.lei).filter(Boolean));
+    const pts = [];
+    let outside = 0;
+    for (const c of D.selskaper) {
+      const y = yearsOf(c).reverse().find((y) => ok(ratioOf(c.år[y], "driftsmargin")) && ok(ratioOf(c.år[y], "egenkapitalandel")));
+      if (!y) continue;
+      const e = c.år[y], mg = ratioOf(e, "driftsmargin"), ek = ratioOf(e, "egenkapitalandel");
+      if (mg < -0.6 || mg > 0.6 || ek < -0.2 || ek > 1) {
+        outside++;
+        continue;
+      }
+      const rev = amount(e, "driftsinntekter", true);
+      pts.push({ value: [+(100 * ek).toFixed(1), +(100 * mg).toFixed(1)], id: c.id, name: nice(c.navn), y, rev, s: 5 + 3.2 * Math.log10(Math.max(ok(rev) ? rev : 1, 1)), sh: shorted.has(c.id), top: top.has(c.id) });
+    }
+    const [c1, c3] = [cssv("--s1"), cssv("--s3")], ring = cssv("--bg");
+    const b = base();
+    const style = (c) => ({ color: rgba(c, 0.78), borderColor: ring, borderWidth: 1, ...glow(c) });
+    const size = (v, p) => p.data.s;
+    const el = $("#ch-stars");
+    const ch = chart(el, {
+      ...b,
+      legend: { ...b.legend, right: 0, left: "auto", data: ["Øvrige", "Shortet nå"] },
+      grid: { left: 4, right: 26, top: 34, bottom: 22, containLabel: true },
+      tooltip: {
+        ...b.tooltip,
+        trigger: "item",
+        formatter: (p) => `<b>${esc(p.data.name)}</b><br>Driftsmargin ${nf(p.data.value[1], 1)} % · EK-andel ${nf(p.data.value[0], 1)} %<br>${ok(p.data.rev) ? `Driftsinntekter ${mill(p.data.rev)} mill. NOK · ` : ""}${p.data.y}${p.data.sh ? "<br>Shortet nå" : ""}`,
+      },
+      xAxis: { type: "value", name: "Egenkapitalandel", nameLocation: "middle", nameGap: 26, nameTextStyle: { color: cssv("--text-3"), fontSize: 11 }, min: -20, max: 100, splitLine: { lineStyle: { color: cssv("--line"), type: "dashed" } }, axisLine: { show: false }, axisTick: { show: false }, axisLabel: { color: cssv("--text-3"), formatter: (v) => v + " %" } },
+      yAxis: { type: "value", name: "Driftsmargin", nameTextStyle: { color: cssv("--text-3"), fontSize: 11, align: "left" }, min: -60, max: 60, splitLine: { lineStyle: { color: cssv("--line"), type: "dashed" } }, axisLabel: { color: cssv("--text-3"), formatter: (v) => v + " %" } },
+      series: [
+        { name: "Øvrige", type: "scatter", symbol: "circle", symbolSize: size, itemStyle: style(c1), emphasis: { scale: 1.6, itemStyle: { color: c1 } }, data: pts.filter((p) => !p.sh), z: 2,
+          markLine: { silent: true, symbol: "none", label: { show: false }, lineStyle: { color: cssv("--line-strong"), type: "solid" }, data: [{ yAxis: 0 }] } },
+        { name: "Shortet nå", type: "scatter", symbol: "diamond", symbolSize: size, itemStyle: style(c3), emphasis: { scale: 1.6, itemStyle: { color: c3 } }, data: pts.filter((p) => p.sh), z: 3 },
+        ...(STILL ? [] : [{ name: "Shortet nå", type: "effectScatter", symbol: "diamond", symbolSize: size, rippleEffect: { scale: 2.6, period: 4, brushType: "stroke" }, itemStyle: style(c3), data: pts.filter((p) => p.top), z: 4, silent: true }]),
+      ],
+    });
+    ch?.on("click", (p) => p.data?.id && (location.hash = `#/selskap/${encodeURIComponent(p.data.id)}`));
+    $("#stars-cap").textContent = `Hvert punkt er et selskap, siste årsrapport med begge tall (${pts.length}). Størrelse: driftsinntekter. ${outside} med ekstreme verdier er utenfor utsnittet. Klikk et punkt.`;
+  }
+
+  // The prompt in the hero types real example questions; a click plays the answer.
+  let typing = 0;
+  function typewriter() {
+    const btn = $("#hero-prompt"), out = $("#typed");
+    const qs = EXAMPLES.map((id) => [id, exampleQuestion(id)]).filter(([, q]) => q).slice(0, 5);
+    if (!btn || !qs.length) return;
+    let cur = 0;
+    btn.addEventListener("click", () => {
+      const [id, q] = qs[cur];
+      location.hash = LIVE && LIVE.modeller.length ? href("spor", { q }) : href("spor", { opptak: id });
+    });
+    if (STILL) {
+      out.textContent = qs[0][1];
+      return;
+    }
+    const me = ++typing;
+    (async () => {
+      for (;;) {
+        const q = qs[cur][1];
+        for (let i = 1; i <= q.length; i++) {
+          if (me !== typing || !document.contains(out)) return;
+          out.textContent = q.slice(0, i);
+          await sleep(28 + Math.random() * 40);
+        }
+        await sleep(2600);
+        for (let i = q.length; i >= 0; i -= 3) {
+          if (me !== typing || !document.contains(out)) return;
+          out.textContent = q.slice(0, i);
+          await sleep(12);
+        }
+        cur = (cur + 1) % qs.length;
+        await sleep(300);
+      }
+    })();
   }
 
   // ---------- views: ask ----------
@@ -461,7 +624,7 @@
     const rec = recording(id, chat.model);
     if (!rec) return;
     const token = ++chat.token;
-    Object.assign(chat, { question: rec.question, events: [], answer: null, running: true, error: null, recorded: id, status: "Modellen leser spørsmålet", started: true, start: performance.now() });
+    Object.assign(chat, { question: rec.question, events: [], answer: null, running: true, error: null, recorded: id, status: "Modellen leser spørsmålet", started: true, start: performance.now(), drawn: 0 });
     draw();
     for (const lk of rec.lookups) {
       await sleep(560);
@@ -481,7 +644,7 @@
     text = String(text || "").trim();
     if (!text || chat.running || !LIVE) return;
     const token = ++chat.token;
-    Object.assign(chat, { question: text, events: [], answer: null, running: true, error: null, recorded: null, status: "Modellen leser spørsmålet", started: true, start: performance.now() });
+    Object.assign(chat, { question: text, events: [], answer: null, running: true, error: null, recorded: null, status: "Modellen leser spørsmålet", started: true, start: performance.now(), drawn: 0 });
     draw();
     clearInterval(chat.timer);
     chat.timer = setInterval(() => {
@@ -546,6 +709,8 @@
     if (chat.answer) html += answerBlock(chat.answer, lookups);
     a.innerHTML = html;
     l.innerHTML = chat.events.length ? lookupCards(chat.events) : `<div class="empty">${chat.running ? "Venter på første oppslag …" : "Ingen oppslag."}</div>`;
+    if (chat.running) $$(".lk", l).slice(chat.drawn || 0).forEach((x) => x.classList.add("fresh"));
+    chat.drawn = chat.events.length;
     if (chat.answer) bindRefs(a, l);
   }
 
@@ -841,7 +1006,7 @@
       tooltip: { ...b.tooltip, valueFormatter: (v) => (ok(v) ? mill(v) : "–") },
       xAxis: { ...b.xAxis, data: x },
       yAxis: { ...b.yAxis, axisLabel: { ...b.yAxis.axisLabel, formatter: (v) => nf(v, 0) } },
-      series: keys.map(([k, name]) => ({ name, type: "bar", barMaxWidth: 22, barGap: "20%", itemStyle: { borderRadius: [4, 4, 0, 0] }, data: ys.map((y) => amount(c.år[y], k, nok)) })),
+      series: keys.map(([k, name], i) => ({ name, type: "bar", barMaxWidth: 22, barGap: "20%", itemStyle: { borderRadius: [4, 4, 0, 0], color: solidFade(series()[i]) }, data: ys.map((y) => amount(c.år[y], k, nok)) })),
     });
     const unit = D.ratio[m].enhet;
     const fmtAxis = (v) => (unit === "%" ? nf(v, 0) + " %" : nf(v, 1));
@@ -853,7 +1018,7 @@
       xAxis: { ...b.xAxis, data: x, boundaryGap: false },
       yAxis: { ...b.yAxis, scale: true, axisLabel: { ...b.yAxis.axisLabel, formatter: fmtAxis } },
       series: [
-        { name: nice(c.navn), type: "line", symbol: "circle", symbolSize: 8, lineStyle: { width: 2 }, data: ys.map((y) => shown(m, ratioOf(c.år[y], m))), connectNulls: false },
+        { name: nice(c.navn), type: "line", symbol: "circle", symbolSize: 8, lineStyle: { width: 2.5, ...glow(cssv("--s1")) }, areaStyle: { color: fade(cssv("--s1"), 0.22), origin: "start" }, data: ys.map((y) => shown(m, ratioOf(c.år[y], m))), connectNulls: false },
         { name: `Median ${c.sektor.toLowerCase()}`, type: "line", symbol: "rect", symbolSize: 7, lineStyle: { width: 2, type: "dashed" }, data: ys.map((y) => shown(m, med[y]?.median)) },
       ],
     });
@@ -869,7 +1034,7 @@
       tooltip: { ...b.tooltip, valueFormatter: (v) => nf(v, 2) + " %" },
       xAxis: { ...b.xAxis, type: "time", splitNumber: 4, axisLabel: { ...b.xAxis.axisLabel, hideOverlap: true, formatter: (v) => new Intl.DateTimeFormat("nb-NO", { month: "short", year: "2-digit" }).format(v) } },
       yAxis: { ...b.yAxis, axisLabel: { ...b.yAxis.axisLabel, formatter: (v) => nf(v, 1) + " %" } },
-      series: [{ name: "Shortet", type: "line", step: "end", symbol: "none", lineStyle: { width: 2, color: cssv("--s1") }, areaStyle: { color: cssv("--accent-soft") }, data: s.historikk.map(([d, v]) => [d, v]) }],
+      series: [{ name: "Shortet", type: "line", step: "end", symbol: "none", lineStyle: { width: 2, color: cssv("--s1"), ...glow(cssv("--s1")) }, areaStyle: { color: fade(cssv("--s1"), 0.35) }, data: s.historikk.map(([d, v]) => [d, v]) }],
     });
   }
 
@@ -1026,7 +1191,7 @@
         tooltip: { ...b.tooltip, valueFormatter: (v) => (!ok(v) ? "–" : unit === "%" ? nf(v, 1) + " %" : unit === "x" ? nf(v, 2) : mill(v)) },
         xAxis: { ...b.xAxis, data: D.years.map(String), boundaryGap: false },
         yAxis: { ...b.yAxis, scale: ratio, axisLabel: { ...b.yAxis.axisLabel, formatter: (v) => (unit === "%" ? nf(v, 0) + " %" : nf(v, unit === "x" ? 1 : 0)) } },
-        series: cos.map((c, i) => ({ name: nice(c.navn), type: "line", symbol: SYMBOLS[i], symbolSize: 9, lineStyle: { width: 2 }, data: D.years.map((y) => shown(m, valOf(c, y))) })),
+        series: cos.map((c, i) => ({ name: nice(c.navn), type: "line", symbol: SYMBOLS[i], symbolSize: 9, lineStyle: { width: 2.5, ...glow(colors[i]) }, itemStyle: { borderColor: cssv("--bg"), borderWidth: 1.5 }, data: D.years.map((y) => shown(m, valOf(c, y))) })),
       });
     }
     $("#cmp-m").addEventListener("change", (e) => go("sammenlign", { c: ids.join(","), m: e.target.value }, true));
@@ -1152,7 +1317,7 @@ make app</div><p class="note">Appen åpnes på <code>127.0.0.1:8765</code> og ly
           <li><b>Short:</b> Finanstilsynets shortregister (SSR), offentlige posisjoner.</li>
           <li><b>Valutakurser:</b> Norges Bank.</li>
           <li><b>Selskapsdata:</b> GLEIF (CC0) og Brønnøysundregistrene (NLOD).</li>
-          <li><b>Programvare:</b> Apache ECharts (Apache-2.0), skriftene Inter og JetBrains Mono (SIL Open Font License). Koden i prosjektet er MIT-lisensiert.</li>
+          <li><b>Programvare:</b> Apache ECharts (Apache-2.0), skriftene Inter, Space Grotesk og JetBrains Mono (SIL Open Font License). Koden i prosjektet er MIT-lisensiert.</li>
         </ul>`)}`,
     );
   }
