@@ -322,8 +322,15 @@
   function head(eyebrow, title, lede = "", right = "") {
     return `<header class="page-head"><div><p class="eyebrow">${esc(eyebrow)}</p><h1>${title}</h1>${lede ? `<p class="lede">${lede}</p>` : ""}</div>${right}</header>`;
   }
-  const kpi = (label, value, sub = "") =>
-    `<div class="kpi"><span class="label">${label}</span><span class="value">${value}</span>${sub ? `<span class="sub">${sub}</span>` : ""}</div>`;
+  // A ring for a share between 0 and 1. Only used for real shares, never for other numbers.
+  let ringN = 0;
+  function ring(frac) {
+    const id = "rg" + ++ringN, r = 44, C = +(2 * Math.PI * r).toFixed(2);
+    const f = Math.max(0, Math.min(1, frac));
+    return `<svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--s1)"/><stop offset="0.55" style="stop-color:var(--accent-2)"/><stop offset="1" style="stop-color:var(--accent-3)"/></linearGradient></defs><circle cx="50" cy="50" r="49" class="ring-ticks"/><circle cx="50" cy="50" r="${r}" class="ring-bg"/><circle cx="50" cy="50" r="${r}" class="ring-fg" stroke="url(#${id})" stroke-dasharray="${C}" style="--c:${C};--o:${(C * (1 - f)).toFixed(2)}" transform="rotate(-90 50 50)"/></svg>`;
+  }
+  const kpi = (label, value, sub = "", frac = null) =>
+    `<div class="kpi${frac != null ? " has-ring" : ""}"><span class="label">${label}</span><span class="value">${value}</span>${sub ? `<span class="sub">${sub}</span>` : ""}${frac != null ? `<span class="kpi-ring">${ring(frac)}</span>` : ""}</div>`;
   const card = (title, sub, body, right = "") =>
     `<section class="card"><div class="card-head"><div><h2>${title}</h2>${sub ? `<p>${sub}</p>` : ""}</div>${right}</div>${body}</section>`;
   const companyLink = (c) => `<a href="#/selskap/${encodeURIComponent(c.id)}">${esc(nice(c.navn))}</a>`;
@@ -435,9 +442,9 @@
       </section>
       <section class="kpis">
         ${kpi("Selskaper", m.selskaper, `${nf(m.rapporter, 0)} årsrapporter, ${m.år[0]}–${m.år[1]}`)}
-        ${kpi("Rapporterer ikke i NOK", pct(notNok, 0), "mest USD og EUR, regnet om med Norges Banks kurs")}
+        ${kpi("Rapporterer ikke i NOK", pct(notNok, 0), "mest USD og EUR, regnet om med Norges Banks kurs", notNok)}
         ${kpi("Aksjer shortet nå", m.shortet_naa, `posisjoner på 0,5 % eller mer, ${date(m.short_oppdatert)}`)}
-        ${best ? kpi("Riktig på nye spørsmål", `${best.riktig} av ${best.n}`, `${esc(best.modell)}, spørsmål skrevet etter at agenten var ferdig`) : ""}
+        ${best ? kpi("Riktig på nye spørsmål", `${best.riktig} av ${best.n}`, `${esc(best.modell)}, spørsmål skrevet etter at agenten var ferdig`, best.riktig / best.n) : ""}
       </section>
       ${card("Slik virker det", "Språkmodellen regner ingenting selv. Den velger verktøy, og tallene kommer fra koden.", `<div class="pipeline">
         ${step("Åpne kilder", "ESEF-årsrapporter, Finanstilsynets shortregister og Norges Banks valutakurser.")}
@@ -962,7 +969,8 @@
       const v = amount(last, key, nok);
       return kpi(label, ok(v) ? mill(v) : "–", ok(v) ? `mill. ${cur(last)} ${ys.slice(-1)[0]}${same ? delta(amount(prev, key, nok), v) : ""}` : esc(D.item[key]?.merk || "Ikke oppgitt i årsrapporten."));
     };
-    const ratioK = (key, label) => kpi(label, fmtRatio(key, ratioOf(last, key)), `${ys.slice(-1)[0]}${prev ? delta(ratioOf(prev, key), ratioOf(last, key), "pp") : ""}`);
+    const share = (key, v) => (key === "egenkapitalandel" && ok(v) && v >= 0 && v <= 1 ? v : null);
+    const ratioK = (key, label) => kpi(label, fmtRatio(key, ratioOf(last, key)), `${ys.slice(-1)[0]}${prev ? delta(ratioOf(prev, key), ratioOf(last, key), "pp") : ""}`, share(key, ratioOf(last, key)));
     const curSeg = foreign && currencies.size === 1
       ? `<div class="seg" role="group" aria-label="Valuta"><a href="${href(`selskap/${encodeURIComponent(c.id)}`, { m })}" aria-current="${!nok}">${esc(last.valuta)}</a><a href="${href(`selskap/${encodeURIComponent(c.id)}`, { m, valuta: "nok" })}" aria-current="${nok}">NOK</a></div>`
       : "";
@@ -1114,6 +1122,53 @@
     });
   }
 
+  // Who shorts what: actors and stocks as nodes, every public position as a line.
+  function network(el) {
+    const stocks = D.short.aksjer.filter((s) => s.aktive?.length);
+    const holders = new Map();
+    const links = [];
+    for (const s of stocks)
+      for (const p of s.aktive) {
+        const h = holders.get(p.hvem) || { n: 0, sum: 0 };
+        h.n++; h.sum += p.andel;
+        holders.set(p.hvem, h);
+        links.push({ source: "h:" + p.hvem, target: "a:" + s.isin, value: p.andel, lineStyle: { width: 0.6 + 0.6 * p.andel } });
+      }
+    const sc = cssv("--s1"), hc = cssv("--s4");
+    // Names only on the largest nodes; the rest show theirs on hover.
+    const topStocks = new Set(stocks.slice().sort((a, b) => (b.historikk.slice(-1)[0]?.[1] || 0) - (a.historikk.slice(-1)[0]?.[1] || 0)).slice(0, 5).map((s) => s.isin));
+    const topHolders = new Set([...holders].sort((a, b) => b[1].n - a[1].n).slice(0, 3).map(([h]) => h));
+    const nodes = [
+      ...stocks.map((s) => { const v = s.historikk.slice(-1)[0]?.[1] || 0; return { id: "a:" + s.isin, isin: s.isin, name: nice(s.navn), category: 0, symbolSize: 9 + 3.4 * v, total: v, cnt: s.aktive.length, label: { show: topStocks.has(s.isin) }, itemStyle: { ...glow(sc) } }; }),
+      ...[...holders].map(([h, x]) => ({ id: "h:" + h, name: nice(h), category: 1, symbol: "diamond", symbolSize: 8 + 3 * x.n, cnt: x.n, sum: x.sum, label: { show: topHolders.has(h) }, itemStyle: { ...glow(hc) } })),
+    ];
+    const b = base();
+    delete b.xAxis;
+    delete b.yAxis;
+    const ch = chart(el, {
+      ...b,
+      animationDurationUpdate: 0,
+      legend: { ...b.legend, data: ["Aksje", "Aktør"] },
+      tooltip: { ...b.tooltip, trigger: "item", formatter: (p) => {
+        if (p.dataType === "edge") return `${esc(nodes.find((n) => n.id === p.data.source)?.name)} → ${esc(nodes.find((n) => n.id === p.data.target)?.name)}<br><b>${nf(p.data.value, 2)} %</b>`;
+        const d = p.data;
+        return d.category === 0 ? `<b>${esc(d.name)}</b><br>Shortet ${nf(d.total, 2)} % i alt · ${d.cnt} ${d.cnt === 1 ? "aktør" : "aktører"} over 0,5 %` : `<b>${esc(d.name)}</b><br>Posisjon i ${d.cnt} ${d.cnt === 1 ? "aksje" : "aksjer"}`;
+      } },
+      series: [{
+        type: "graph", layout: "force", roam: "move", draggable: true,
+        categories: [{ name: "Aksje", itemStyle: { color: sc } }, { name: "Aktør", itemStyle: { color: hc } }],
+        data: nodes, links,
+        force: { repulsion: 120, edgeLength: [30, 95], gravity: 0.17, layoutAnimation: !STILL, friction: 0.15 },
+        labelLayout: { hideOverlap: true },
+        label: { position: "right", color: cssv("--text-2"), fontSize: 11 },
+        lineStyle: { color: "source", opacity: 0.4, curveness: 0.12 },
+        emphasis: { focus: "adjacency", label: { show: true, color: cssv("--text") }, lineStyle: { opacity: 0.9 } },
+        itemStyle: { borderColor: cssv("--bg"), borderWidth: 1 },
+      }],
+    });
+    ch?.on("click", (p) => p.dataType === "node" && p.data.isin && go("short", { aksje: p.data.isin }, true));
+  }
+
   // ---------- views: short ----------
   function viewShort(q) {
     const list = D.shortNow;
@@ -1134,13 +1189,14 @@
     page(
       head("Utforsk", "Short", `Finanstilsynet publiserer alle shortposisjoner på 0,5 % av aksjene eller mer. ${list.length} aksjer har minst én slik posisjon ${date(D.short.oppdatert)}.`) +
         `<div class="grid g-side">
-          ${card("Mest shortet nå", "Sum av offentlige posisjoner per aksje. Klikk for historikk.", `<div class="bars">${list.map((s) => `<button class="bar-row" type="button" data-isin="${esc(s.isin)}" aria-current="${s === sel}"><span class="lbl">${esc(nice(s.navn))}</span><span class="bar-track"><span class="bar-fill" style="width:${(100 * s.historikk.slice(-1)[0][1]) / max}%"></span></span><span class="val">${nf(s.historikk.slice(-1)[0][1], 2)} %</span></button>`).join("")}</div>`)}
+          ${card("Mest shortet nå", "Sum av offentlige posisjoner per aksje. Klikk for historikk.", `<div class="bars scroll">${list.map((s) => `<button class="bar-row" type="button" data-isin="${esc(s.isin)}" aria-current="${s === sel}"><span class="lbl">${esc(nice(s.navn))}</span><span class="bar-track"><span class="bar-fill" style="width:${(100 * s.historikk.slice(-1)[0][1]) / max}%"></span></span><span class="val">${nf(s.historikk.slice(-1)[0][1], 2)} %</span></button>`).join("")}</div>`)}
           <section class="card side-sticky">
             ${sel ? `<div class="card-head"><div><h2>${esc(nice(sel.navn))}</h2><p>${company ? `${companyLink(company)} · ${esc(company.sektor)}` : "Ingen årsrapport i dataene"} · <span class="mono">${esc(sel.isin)}</span></p></div><span class="chip warn num">${nf(sel.historikk.slice(-1)[0]?.[1] || 0, 2)} %</span></div>
             <div class="chart short" id="ch-short"></div>
             ${sel.aktive.length ? `<table class="data"><thead><tr><th>Hvem</th><th class="r">Andel</th><th class="r">Dato</th></tr></thead><tbody>${sel.aktive.slice().sort((a, b) => b.andel - a.andel).map((p) => `<tr><td>${esc(nice(p.hvem))}</td><td class="r num">${nf(p.andel, 2)} %</td><td class="r num">${esc(p.dato)}</td></tr>`).join("")}</tbody></table>` : '<p class="muted small">Ingen aktive posisjoner nå.</p>'}` : ""}
           </section>
         </div>
+        ${card("Hvem shorter hva", `Aktørene (rosa ruter) og aksjene (cyan sirkler) med minst én offentlig posisjon nå, en linje per posisjon. Større node: flere posisjoner eller høyere sum. Hold musen over for å se forbindelsene, dra for å flytte.`, '<div class="chart net" id="ch-net" role="img" aria-label="Nettverk av aktører og aksjene de shorter"></div>')}
         <div class="grid g2">
           ${card("Hva skiller de shortede selskapene fra resten?", `Siste årsrapport (fra 2024 eller senere) for ${cmp.shorted} selskaper som er shortet nå, mot ${cmp.never} som ikke har vært i registeret de siste to årene. Medianer.`, `<div class="table-wrap"><table class="data"><thead><tr><th>Tall</th><th class="r">Shortet nå</th><th class="r">Aldri i registeret</th><th class="r">p</th></tr></thead><tbody>${Object.entries(cmp.metrics).map(([k, v]) => `<tr><td>${NAMES[k]?.[0] || esc(k)}</td><td class="r num">${NAMES[k][1](v.shorted)}</td><td class="r num">${NAMES[k][1](v.never)}</td><td class="r num">${nf(v.p, 3)}${v.p < limit ? ' <span class="chip good">tydelig</span>' : ""}</td></tr>`).join("")}</tbody></table></div>
             <p class="note">p-verdien er fra en permutasjonstest med 10 000 omstokkinger: hvor ofte en tilfeldig deling gir minst like stor forskjell. Med ${tests} tester er bare p under ${nf(limit, 4)} tydelig (Bonferroni). Den tydeligste forskjellen er størrelse, men heller ikke den klarer kravet. Det passer med at short krever aksjer å låne, og det finnes mest i store, likvide selskaper. Tabellen beskriver; den sier ikke at tallene er grunnen til shorten, og ingenting om kursen etterpå (vi har ikke kurser).</p>`)}
@@ -1148,6 +1204,7 @@
         </div>`,
     );
     if (sel) shortChart($("#ch-short"), sel);
+    network($("#ch-net"));
     $$("[data-isin]").forEach((b) => b.addEventListener("click", () => go("short", { aksje: b.dataset.isin }, true)));
   }
 
@@ -1243,8 +1300,8 @@
     page(
       head("Om prosjektet", "KI-kontroll", "To steg bruker en språkmodell, og begge er målt mot en fasit som er regnet uten modellen. Rettingen er gjort av kode, ikke av et menneske.") +
         `<section class="kpis">
-          ${kpi("Bransje, testhalvdel", `${s.v2.test[0]} av ${s.v2.test[1]}`, `enig med næringskoden; første instruks ${s.v1.enige[0]} av ${s.v1.enige[1]}`)}
-          ${held.map((r) => kpi(`Nye spørsmål · ${esc(r.modell)}`, `${r.riktig} av ${r.n}`, `${r.sporbare} av ${r.n} med bare sporbare tall · median ${nf(r.median_sekunder, 0)} s`)).join("")}
+          ${kpi("Bransje, testhalvdel", `${s.v2.test[0]} av ${s.v2.test[1]}`, `enig med næringskoden; første instruks ${s.v1.enige[0]} av ${s.v1.enige[1]}`, s.v2.test[0] / s.v2.test[1])}
+          ${held.map((r) => kpi(`Nye spørsmål · ${esc(r.modell)}`, `${r.riktig} av ${r.n}`, `${r.sporbare} av ${r.n} med bare sporbare tall · median ${nf(r.median_sekunder, 0)} s`, r.riktig / r.n)).join("")}
         </section>
         ${card("1. Plassere selskapene i bransjer", "For omtrent hvert tredje selskap sier næringskoden ingenting (holdingselskap, «forskning», utenlandsk selskap). Der leser en lokal modell (qwen3:14b) selskapets egen beskrivelse. Der næringskoden er entydig, kan modellens svar sjekkes mot den.",
           `<div class="table-wrap"><table class="data"><thead><tr><th>Instruks</th><th class="r">Enig med næringskoden</th><th class="r">Plassert i oljeservice</th><th></th></tr></thead><tbody>

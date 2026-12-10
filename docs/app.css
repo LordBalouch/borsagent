@@ -20,13 +20,13 @@
 
 :root, [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #03040a;
-  --bg-raised: #0b1020;
-  --bg-sunk: rgba(0, 0, 0, 0.32);
-  --card: rgba(12, 17, 34, 0.58);
+  --bg: #05061c;
+  --bg-raised: #0d0f30;
+  --bg-sunk: rgba(2, 3, 20, 0.45);
+  --card: rgba(14, 16, 48, 0.58);
   --glass: rgba(255, 255, 255, 0.035);
   --glass-hover: rgba(140, 170, 255, 0.07);
-  --glass-strong: rgba(6, 9, 20, 0.72);
+  --glass-strong: rgba(6, 7, 30, 0.74);
   --line: rgba(148, 170, 255, 0.10);
   --line-strong: rgba(148, 170, 255, 0.22);
   --text: #eef2ff;
@@ -36,7 +36,7 @@
   --accent-text: #67e8f9;
   --accent-soft: rgba(34, 211, 238, 0.13);
   --accent-2: #a78bfa;
-  --accent-3: #f472b6;
+  --accent-3: #e879f9;
   --edge-a: rgba(34, 211, 238, 0.55);
   --edge-b: rgba(167, 139, 250, 0.45);
   --edge-0: rgba(148, 170, 255, 0.07);
@@ -52,9 +52,9 @@
   --critical-soft: rgba(248, 113, 113, 0.14);
   --shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 30px 60px -30px rgba(0, 0, 0, 0.85);
   --grid-line: rgba(148, 170, 255, 0.055);
-  --orb-1: rgba(34, 211, 238, 0.28);
-  --orb-2: rgba(124, 58, 237, 0.30);
-  --orb-3: rgba(236, 72, 153, 0.16);
+  --orb-1: rgba(34, 211, 238, 0.26);
+  --orb-2: rgba(124, 58, 237, 0.38);
+  --orb-3: rgba(217, 70, 239, 0.24);
   --noise-opacity: 0.05;
   /* series, fixed order */
   --s1: #22d3ee; --s2: #a78bfa; --s3: #f59e0b; --s4: #fb7185;
@@ -85,7 +85,7 @@
   --accent-text: #0e7490;
   --accent-soft: rgba(8, 145, 178, 0.10);
   --accent-2: #7c3aed;
-  --accent-3: #db2777;
+  --accent-3: #c026d3;
   --edge-a: rgba(8, 145, 178, 0.45);
   --edge-b: rgba(124, 58, 237, 0.38);
   --edge-0: rgba(30, 41, 90, 0.08);
@@ -598,3 +598,16 @@ html.still *, html.still *::before, html.still *::after { animation: none !impor
 }
 .leaves tr.extra { display: none; }
 .lk.all .leaves tr.extra, .leaves tr.extra.hit { display: table-row; }
+
+/* ---------- Rings (shares) ---------- */
+.ring { display: block; width: 100%; height: 100%; overflow: visible; }
+.ring-ticks { fill: none; stroke: var(--line-strong); stroke-width: 1.2; stroke-dasharray: 0.8 3.2; }
+.ring-bg { fill: none; stroke: var(--line); stroke-width: 7; }
+.ring-fg { fill: none; stroke-width: 7; stroke-linecap: round; stroke-dashoffset: var(--o); filter: drop-shadow(0 0 4px rgba(34, 211, 238, 0.55)); animation: draw 1500ms var(--ease) both; }
+[data-theme="light"] .ring-fg { filter: none; }
+@keyframes draw { from { stroke-dashoffset: var(--c); } }
+.kpi.has-ring { display: grid; grid-template-columns: minmax(0, 1fr) 68px; gap: 4px 14px; align-items: center; }
+.kpi.has-ring .kpi-ring { grid-column: 2; grid-row: 1 / span 3; width: 68px; height: 68px; }
+.kpi.has-ring > span:not(.kpi-ring) { grid-column: 1; }
+.chart.net { height: 580px; }
+.bars.scroll { max-height: 560px; overflow: auto; padding-right: 4px; }

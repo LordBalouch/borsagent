@@ -32,7 +32,7 @@ agenten viser alltid de samme tallene. Nettsiden bare velger, sorterer og format
 | | |
 | --- | --- |
 | ![Oversikt](skjermbilder/oversikt.png) | ![Selskap](skjermbilder/selskap.png) |
-| ![Bransjer](skjermbilder/bransjer.png) | |
+| ![Bransjer](skjermbilder/bransjer.png) | ![Short: hvem shorter hva](skjermbilder/short.png) |
 
 Et ekte svar fra testen (gpt-oss:20b), med oppslagene agenten gjorde:
 
