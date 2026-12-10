@@ -109,7 +109,7 @@
   // ---------- theme ----------
   const mq = window.matchMedia("(prefers-color-scheme: dark)");
   function themeChoice() {
-    return document.documentElement.getAttribute("data-tema-valg") || "system";
+    return document.documentElement.getAttribute("data-tema-valg") || "lys";
   }
   function applyTheme(choice) {
     const dark = choice === "mork" || (choice === "system" && mq.matches);
@@ -1238,7 +1238,7 @@
             ${sel.aktive.length ? `<table class="data"><thead><tr><th>Hvem</th><th class="r">Andel</th><th class="r">Dato</th></tr></thead><tbody>${sel.aktive.slice().sort((a, b) => b.andel - a.andel).map((p) => `<tr><td>${esc(nice(p.hvem))}</td><td class="r num">${nf(p.andel, 2)} %</td><td class="r num">${esc(p.dato)}</td></tr>`).join("")}</tbody></table>` : '<p class="muted small">Ingen aktive posisjoner nå.</p>'}` : ""}
           </section>
         </div>
-        ${card("Hvem shorter hva", `Aktørene (rosa ruter) og aksjene (cyan sirkler) med minst én offentlig posisjon nå, en linje per posisjon. Større node: flere posisjoner eller høyere sum. Hold musen over for å se forbindelsene, dra for å flytte.`, '<div class="chart net" id="ch-net" role="img" aria-label="Nettverk av aktører og aksjene de shorter"></div>')}
+        ${card("Hvem shorter hva", `Aktørene (ruter) og aksjene (sirkler) med minst én offentlig posisjon nå, en linje per posisjon. Større node: flere posisjoner eller høyere sum. Hold musen over for å se forbindelsene, dra for å flytte.`, '<div class="chart net" id="ch-net" role="img" aria-label="Nettverk av aktører og aksjene de shorter"></div>')}
         <div class="grid g2">
           ${card("Hva skiller de shortede selskapene fra resten?", `Siste årsrapport (fra 2024 eller senere) for ${cmp.shorted} selskaper som er shortet nå, mot ${cmp.never} som ikke har vært i registeret de siste to årene. Medianer.`, `<div class="table-wrap"><table class="data"><thead><tr><th>Tall</th><th class="r">Shortet nå</th><th class="r">Aldri i registeret</th><th class="r">p</th></tr></thead><tbody>${Object.entries(cmp.metrics).map(([k, v]) => `<tr><td>${NAMES[k]?.[0] || esc(k)}</td><td class="r num">${NAMES[k][1](v.shorted)}</td><td class="r num">${NAMES[k][1](v.never)}</td><td class="r num">${nf(v.p, 3)}${v.p < limit ? ' <span class="chip good">tydelig</span>' : ""}</td></tr>`).join("")}</tbody></table></div>
             <p class="note">p-verdien er fra en permutasjonstest med 10 000 omstokkinger: hvor ofte en tilfeldig deling gir minst like stor forskjell. Med ${tests} tester er bare p under ${nf(limit, 4)} tydelig (Bonferroni). Den tydeligste forskjellen er størrelse, men heller ikke den klarer kravet. Det passer med at short krever aksjer å låne, og det finnes mest i store, likvide selskaper. Tabellen beskriver; den sier ikke at tallene er grunnen til shorten, og ingenting om kursen etterpå (vi har ikke kurser).</p>`)}
