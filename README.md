@@ -5,7 +5,34 @@ lokalt og svarer på norsk ut fra årsrapportene til 316 børsselskaper (2021–
 Finanstilsynets shortregister og Norges Banks valutakurser. Hvert tall i svaret kommer fra et
 oppslag, og hvert oppslag har lenke til årsrapporten det kom fra.
 
-**Side:** <https://lordbalouch.github.io/borsagent/>
+**Appen:** <https://lordbalouch.github.io/borsagent/>
+
+![Spør agenten: hvert tall i svaret er koblet til oppslaget det kom fra](skjermbilder/spor.png)
+
+## Appen
+
+Én app i to utgaver, med samme sider:
+
+- **På egen maskin** (`make app`) svarer den levende agenten. Oppslagene vises etter hvert som
+  modellen gjør dem, og svaret kommer med en strek under hvert tall. Hold musen over tallet, så
+  lyser oppslaget og verdien det kom fra opp. Et tall uten kilde får gul ramme.
+- **På GitHub Pages** kjører ingen modell, så «Spør agenten» spiller av ekte svar fra
+  testkjøringene, med de samme oppslagene og den samme sporingen, og sier at det er opptak.
+
+Sidene: **Oversikt**, **Spør agenten**, **Selskaper** (søk, sortering, ett kort per selskap med
+nøkkeltall mot bransjens median, alle tall år for år med lenke til årsrapporten, i rapportens
+valuta eller kroner), **Bransjer** (varmekart over medianer, klikk en rute for selskapene bak),
+**Short** (historikk og hvem som shorter), **Sammenlign** (inntil fire selskaper i kroner),
+**KI-kontroll** (alle testsvar med fasit og sporing) og **Metode og kilder**. Lyst og mørkt tema
+(eller som systemet), søk med ⌘K, og ingenting lastes fra andre nettsteder.
+
+All regning skjer i Python med den samme koden som agentens verktøy (`bundle.py`), så appen og
+agenten viser alltid de samme tallene. Nettsiden bare velger, sorterer og formaterer.
+
+| | |
+| --- | --- |
+| ![Oversikt](skjermbilder/oversikt.png) | ![Selskap](skjermbilder/selskap.png) |
+| ![Bransjer](skjermbilder/bransjer.png) | |
 
 Et ekte svar fra testen (gpt-oss:20b), med oppslagene agenten gjorde:
 
@@ -53,7 +80,7 @@ data/: 22 tall per selskap og år, i rapportens valuta, med IFRS-begrepet det ko
    ├─► agenten: modellen velger verktøy, koden sjekker at hvert tall har kilde        (ask)
    ├─► test: 21 spørsmål med fasit + 12 nye, kjørt én gang per modell             (eval_ask)
    ▼
-analyse og side (docs/)                                                     (analysis, dashboard)
+appen (web/): lokalt med levende agent, eller statisk med opptak (docs/)   (bundle, app, site)
 ```
 
 ## Funn
@@ -196,7 +223,8 @@ make test
 | `make sectors` | Sektor per selskap (rundt 40 minutter med qwen3:14b) |
 | `make ask Q="…"` | Still agenten ett spørsmål |
 | `make eval` | Kjør de 21 spørsmålene mot fasit |
-| `make pages` | Bygg `docs/index.html` |
+| `make app` | Start appen med den levende agenten på <http://127.0.0.1:8765> |
+| `make site` | Bygg den statiske utgaven til GitHub Pages i `docs/` |
 
 ```bash
 .venv/bin/python -m borsagent.ask "Hvilket rederi hadde høyest driftsmargin i 2024?"
@@ -210,5 +238,6 @@ MIT for koden. Årsrapportene er offentlige rapporter samlet av XBRL Internation
 filings.xbrl.org. Shortposisjonene er publisert av Finanstilsynet etter EUs
 shortsalgsforordning; alle som shorter, er selskaper. GLEIF-data er CC0, Brønnøysundregistrene
 NLOD, Norges Banks data er åpne. Rådata lastes ned med `make fetch` og ligger ikke i git; de
-små, avledede filene i `data/` gjør at siden kan bygges uten nett. Dette er ikke
-investeringsråd.
+små, avledede filene i `data/` gjør at appen kan bygges uten nett. Appen bruker Apache
+ECharts (Apache-2.0) og skriftene Inter og JetBrains Mono (SIL Open Font License), lagt inn i
+`web/`. Dette er ikke investeringsråd.

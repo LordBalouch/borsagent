@@ -76,10 +76,18 @@ def _chat(messages: list, tools: list, model: str = MODEL) -> dict:
         return json.load(r).get("message") or {}
 
 
-def ask(question: str, store: Store | None = None, chat=None, model: str = MODEL) -> Answer:
+def system_prompt(store: Store) -> str:
+    return SYSTEM.format(context=json.dumps(context(store), ensure_ascii=False, indent=1))
+
+
+def ask(question: str, store: Store | None = None, chat=None, model: str = MODEL,
+        on_event=None) -> Answer:  # fmt: skip
+    """on_event, if given, hears each step as it happens (for the app): {"type": "tenker"},
+    {"type": "oppslag", ...} and {"type": "tilbake", "tall": ...}."""
     store = store or Store.load()
     chat = chat or (lambda messages, tools: _chat(messages, tools, model))
-    system = SYSTEM.format(context=json.dumps(context(store), ensure_ascii=False, indent=1))
+    say = on_event or (lambda event: None)
+    system = system_prompt(store)
     tools = [{"type": "function", "function": {"name": t.name, "description": t.description,
                                                "parameters": t.schema()}}
              for t in TOOLS.values()]  # fmt: skip
@@ -87,6 +95,7 @@ def ask(question: str, store: Store | None = None, chat=None, model: str = MODEL
     lookups: list[Lookup] = []
     nudged = False
     for round_ in range(1, MAX_ROUNDS + 1):
+        say({"type": "tenker", "runde": round_})
         message = chat(messages, tools)
         calls = message.get("tool_calls") or []
         messages.append({"role": "assistant", "content": message.get("content", ""),
@@ -101,6 +110,7 @@ def ask(question: str, store: Store | None = None, chat=None, model: str = MODEL
                               for x in loose)  # fmt: skip
             if loose and not nudged:
                 nudged = True
+                say({"type": "tilbake", "tall": shown})
                 messages.append({"role": "user", "content": NO_SOURCE.format(numbers=shown)})
                 continue
             if loose:
@@ -124,6 +134,8 @@ def ask(question: str, store: Store | None = None, chat=None, model: str = MODEL
             if round_ == MAX_ROUNDS - 1:
                 content += "\n\nSiste oppslag. Svar nå med det du har."
             lookups.append(lookup)
+            say({"type": "oppslag", "tool": lookup.tool, "arguments": lookup.arguments,
+                 "result": lookup.result, "error": lookup.error})  # fmt: skip
             messages.append({"role": "tool", "content": content, "tool_name": lookup.tool})
     return Answer(question, "Modellen fortsatte å slå opp uten å svare. Prøv igjen.", lookups)
 

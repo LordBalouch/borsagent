@@ -14,9 +14,15 @@ from .tools import YEARS, Store
 
 
 def readability(store: Store) -> dict:
-    """How often each figure is tagged with a standard IFRS concept we can read."""
+    """How often each figure is tagged with a standard IFRS concept we can read. A figure we
+    derived ourselves (total debt as assets minus equity) does not count as tagged."""
     n = len(store.rows)
-    items = {i.key: sum(1 for r in store.rows if i.key in r["tall"]) / n for i in ITEMS}
+
+    def tagged(row: dict, key: str) -> bool:
+        fig = row["tall"].get(key)
+        return fig is not None and not fig["konsept"].startswith("utledet")
+
+    items = {i.key: sum(1 for r in store.rows if tagged(r, i.key)) / n for i in ITEMS}
     revenue = Counter(r["tall"].get("driftsinntekter", {}).get("konsept", "mangler")
                       for r in store.rows)  # fmt: skip
     currencies = Counter(r["valuta"] for r in store.rows)

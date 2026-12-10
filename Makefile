@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 
-.PHONY: test lint fmt fetch build sectors ask eval pages all
+.PHONY: test lint fmt fetch build sectors ask eval app site all
 
 test:
 	.venv/bin/pytest
@@ -33,8 +33,12 @@ ask:
 eval:
 	caffeinate -i $(PY) -m borsagent.eval_ask
 
-# The page: docs/index.html.
-pages:
-	$(PY) -m borsagent.dashboard
+# The app on this machine, with the live agent: http://127.0.0.1:8765
+app:
+	$(PY) -m borsagent.app
 
-all: build sectors pages
+# The app for GitHub Pages -> docs/ (recorded answers instead of a live model).
+site:
+	$(PY) -m borsagent.site
+
+all: build sectors site

@@ -44,12 +44,72 @@ def untraced(answer: str, results: list, extra: str = "") -> list:
     loose: list = [d for d in ("-".join(m) for m in _DATE.findall(answer)) if d not in source]
     known = numbers(_DATE.sub(" ", source))
     for n in numbers(_DATE.sub(" ", answer)):
-        if 1990 <= n <= 2030 and n == int(n):
-            continue
-        if abs(n) <= 10 and n == int(n):
-            continue
-        if any(abs(n - k) <= max(abs(k) * 0.006, 0.051) or abs(n * 1000 - k) <= abs(k) * 0.006
-               for k in known):  # fmt: skip
+        if _free(n) or any(_close(n, k) for k in known):
             continue
         loose.append(n)
     return loose
+
+
+def _free(n: float) -> bool:
+    """A year, or a small whole number ("to selskaper"): needs no source."""
+    return n == int(n) and (1990 <= n <= 2030 or abs(n) <= 10)
+
+
+def _close(n: float, k: float) -> bool:
+    """The same number, rounded, or in billions where the lookup has millions."""
+    return abs(n - k) <= max(abs(k) * 0.006, 0.051) or abs(n * 1000 - k) <= abs(k) * 0.006
+
+
+def _leaves(obj, path: str = ""):
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            yield from _leaves(v, f"{path}.{k}" if path else str(k))
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            yield from _leaves(v, f"{path}[{i}]")
+    elif obj is not None and not isinstance(obj, bool):
+        yield path, obj
+
+
+def spans(answer: str, results: list, extra: str = "") -> list[dict]:
+    """Where each number and date in the answer comes from, for the page.
+
+    One entry per number: its place in the answer (start, end), a status and the values in the
+    lookups it matches, as (lookup number, path). Status: "kilde" (found in a lookup), "fri"
+    (a year or a small whole number), "spørsmål" (only in the question or the instructions) or
+    "ukjent". The rules are those of `untraced`: a number is "ukjent" exactly when untraced
+    lists it.
+    """
+    leaves = []  # (lookup, path, numbers, text)
+    for i, result in enumerate(results):
+        for path, value in _leaves(result):
+            if isinstance(value, (int, float)):
+                leaves.append((i, path, [float(value)], ""))
+            else:
+                text = str(value)
+                leaves.append((i, path, numbers(_DATE.sub(" ", text)), text))
+    extra_known = numbers(_DATE.sub(" ", extra))
+    out = []
+    for m in _DATE.finditer(answer):
+        date = "-".join(m.groups())
+        hits = [[i, path] for i, path, _, text in leaves if date in text]
+        status = "kilde" if hits else ("spørsmål" if date in extra else "ukjent")
+        out.append({"start": m.start(), "end": m.end(), "status": status, "treff": hits})
+    # Blank the dates out but keep every other character where it is.
+    masked = _DATE.sub(lambda m: " " * len(m.group()), answer.replace("−", "-"))
+    for m in _NUM.finditer(masked):
+        found = numbers(m.group())
+        if not found:
+            continue
+        n = found[0]
+        hits = [[i, path] for i, path, nums, _ in leaves if any(_close(n, k) for k in nums)]
+        if _free(n):
+            status = "fri"
+        elif hits:
+            status = "kilde"
+        elif any(_close(n, k) for k in extra_known):
+            status = "spørsmål"
+        else:
+            status = "ukjent"
+        out.append({"start": m.start(), "end": m.end(), "status": status, "treff": hits})
+    return sorted(out, key=lambda s: s["start"])
