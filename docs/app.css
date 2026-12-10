@@ -148,7 +148,7 @@ kbd { font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius
 .topbar .tb-r { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
 main { padding: 24px var(--pad) 56px; min-width: 0; outline: none; flex: 1; }
-.page { max-width: 1440px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; animation: enter 300ms var(--ease); }
+.page { max-width: 1680px; margin: 0; display: flex; flex-direction: column; gap: 20px; animation: enter 300ms var(--ease); }
 @keyframes enter { from { opacity: 0; transform: translateY(4px); } }
 
 h1 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
