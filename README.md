@@ -25,8 +25,8 @@ ett kort per selskap med nøkkeltall mot bransjens median, alle tall år for år
 årsrapporten, i rapportens valuta eller kroner), **Bransjer** (varmekart over medianer, klikk en
 rute for selskapene bak), **Short** (historikk, og hvem som shorter hva som nettverk),
 **Sammenlign** (inntil fire selskaper i kroner),
-**KI-kontroll** (alle testsvar med fasit og sporing) og **Metode og kilder**. Mørkt tema,
-søk med ⌘K, og ingenting lastes fra andre nettsteder. Hver graf har et funn
+**KI-kontroll** (alle testsvar med fasit og sporing) og **Metode og kilder**. Lyst og mørkt tema
+(eller som systemet), søk med ⌘K, og ingenting lastes fra andre nettsteder. Hver graf har et funn
 som overskrift, og forklaringene står under «Om tallene» nederst på siden.
 
 All regning skjer i Python med den samme koden som agentens verktøy (`bundle.py`), så appen og
