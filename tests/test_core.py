@@ -5,7 +5,7 @@ import pytest
 
 from borsagent.ask import ask
 from borsagent.build import pick, read_filing
-from borsagent.sectors import rule
+from borsagent.sectors import named_sectors, rule
 from borsagent.sources import chosen
 from borsagent.tools import Store, ToolError, run
 
@@ -139,7 +139,7 @@ def test_ratios_skip_negative_equity_and_compare_ranks_in_nok(store):
     ratios = run(store, "key_ratios", {"company": "LAKS HOLDING"})["nøkkeltall"]
     assert ratios["egenkapitalavkastning"]["verdi"] is None
     assert ratios["driftsmargin"]["verdi"] == -10.0
-    top = run(store, "compare", {"metric": "driftsinntekter", "year": 2024})
+    top = run(store, "compare", {"metric": "driftsinntekter", "year": 2024, "sector": "alle"})
     assert [r["selskap"] for r in top["rangert"]] == ["LAKS ASA", "SKIP LTD", "LAKS HOLDING AS"]
     sea = run(
         store,
@@ -218,6 +218,50 @@ def test_dates_are_checked_whole_whatever_the_dash():
     results = [{"dato": "2026-12-07", "andel": 3.56}]
     assert untraced("Shortet 3,56 % (2026‑12‑07).", results) == []
     assert untraced("Shortet 3,56 % per 2026‑12‑04.", results) == ["2026-12-04"]
+
+
+def test_compare_needs_a_sector_or_alle(store):
+    # gpt-oss sent sector "" for "Hvilket rederi ...", got every company back and named one
+    # that is not a shipping company. Now the sector must be named, or "alle" for every company.
+    for args in ({"metric": "driftsmargin", "year": 2024},
+                 {"metric": "driftsmargin", "year": 2024, "sector": ""},
+                 {"metric": "driftsmargin", "year": 2024, "sector": "  "}):  # fmt: skip
+        with pytest.raises(ToolError, match="sector mangler"):
+            run(store, "compare", args)
+    every = run(store, "compare", {"metric": "driftsmargin", "year": 2024, "sector": "Alle"})
+    assert every["sektor"] == "alle" and len(every["rangert"]) == 3
+
+
+def test_a_question_that_names_a_sector_sends_alle_back_once(store):
+    alle = {"metric": "driftsmargin", "year": 2024, "sector": "alle"}
+    call = lambda args: {"tool_calls": [{"function": {"name": "compare", "arguments": args}}]}  # noqa: E731
+    replies = iter([call(alle), call({**alle, "sector": "Shipping"}),
+                    {"content": "SKIP LTD hadde 30 % driftsmargin i 2024."}])  # fmt: skip
+    answer = ask("Hvilket rederi hadde høyest driftsmargin i 2024?", store=store,
+                 chat=lambda m, t: next(replies))  # fmt: skip
+    first, second = answer.lookups
+    assert "«rederi»" in first.error and "«Shipping»" in first.error and first.result is None
+    assert second.result["rangert"][0]["selskap"] == "SKIP LTD"
+
+    # Only once: "alle" a second time is taken as meant.
+    replies = iter([call(alle), call(alle), {"content": "LAKS ASA hadde 25 %."}])
+    answer = ask("Hvilket rederi hadde høyest driftsmargin i 2024?", store=store,
+                 chat=lambda m, t: next(replies))  # fmt: skip
+    assert answer.lookups[0].error and answer.lookups[1].result["sektor"] == "alle"
+
+    # A question without a sector word ranks every company at once.
+    replies = iter([call(alle), {"content": "LAKS ASA hadde 25 %."}])
+    answer = ask("Hvem hadde høyest driftsmargin i 2024?", store=store,
+                 chat=lambda m, t: next(replies))  # fmt: skip
+    assert answer.lookups[0].result["sektor"] == "alle"
+
+
+def test_sector_words_skip_norges_bank():
+    assert named_sectors("Hvilket tankrederi tjente mest?") == {"Shipping": "tankrederi"}
+    assert named_sectors("Omregnet med Norges Banks kurs?") == {}
+    assert named_sectors("Hvilket bioteknologiselskap ...") == {
+        "Helse og bioteknologi": "bioteknologiselskap"
+    }
 
 
 def test_a_value_outside_a_fixed_list_is_an_error_not_a_default(store):

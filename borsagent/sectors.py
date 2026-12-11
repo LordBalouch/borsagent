@@ -18,6 +18,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import urllib.request
 from pathlib import Path
 
@@ -27,6 +28,62 @@ SECTORS = [
     "Industri", "Handel og forbruk", "Telekom og media", "Bygg og anlegg",
     "Transport og logistikk", "Annet",
 ]  # fmt: skip
+
+# One line per sector, the same length and kind. Used in the instruction below, and given to
+# the agent so it knows what each sector holds (it once read "rederi" as every company).
+DESCRIPTIONS = {
+    "Sjømat": "oppdrett, fiske, fiskefôr og foredling av sjømat.",
+    "Shipping": "eier eller driver skip som frakter gods eller passasjerer.",
+    "Olje og gass": "leter etter og produserer olje og gass selv.",
+    "Oljeservice og offshore": "rigger, boring, utstyr og tjenester til olje- og gassfelt.",
+    "Kraft og fornybar": "produserer eller selger strøm, fjernvarme, sol, vind eller hydrogen.",
+    "Bank, finans og forsikring": "bank, kreditt, forsikring, fond og inkasso.",
+    "Eiendom": "eier, leier ut eller utvikler eiendom.",
+    "Teknologi": "programvare, IT-tjenester, elektronikk og nettjenester.",
+    "Helse og bioteknologi": "legemidler, medisinsk utstyr, helsetjenester og bioteknologi.",
+    "Industri": "produserer maskiner, materialer eller andre varer, og ingeniørtjenester.",
+    "Handel og forbruk": "butikker, netthandel, merkevarer, mat og drikke, hotell og reise.",
+    "Telekom og media": "telefoni, nett, TV, aviser og annonseplattformer.",
+    "Bygg og anlegg": "bygger hus, veier og anlegg.",
+    "Transport og logistikk": "transport på land og i luften, havner og lager.",
+    "Annet": "passer ikke i noen av de andre.",
+}  # fmt: skip
+assert list(DESCRIPTIONS) == SECTORS
+
+# Words in a question that name a sector. Used by the agent: if a question says "rederi" and
+# the model ranks every company ("alle"), the lookup is sent back once with the sector to use.
+# gpt-oss did that for "Hvilket rederi hadde høyest driftsmargin i 2024?" and named an
+# investment company. A word that fits two sectors (olje, energi) is left out.
+WORDS = {
+    "Sjømat": r"\bsjømat\w*|\boppdrett\w*|\blakse\w*|\bfiskeri\w*",
+    "Shipping": r"\w*rederi\w*|\bshipping\w*",
+    "Olje og gass": r"\boljeselskap\w*|\bolje- og gass\w*",
+    "Oljeservice og offshore": r"\boljeservice\w*|\boffshore\w*|\briggselskap\w*",
+    "Kraft og fornybar": r"\bkraftselskap\w*|\bfornybar\w*",
+    "Bank, finans og forsikring": r"\bbank(?:er|en|ene)?\b|\bsparebank\w*|\bforsikring\w*|"
+    r"\bfinansselskap\w*",
+    "Eiendom": r"\beiendom\w*",
+    "Teknologi": r"\bteknologi\w*|\bprogramvare\w*|\bit-selskap\w*",
+    "Helse og bioteknologi": r"\bhelse\w*|\bbioteknologi\w*|\bbiotek\w*|\blegemiddel\w*",
+    "Industri": r"\bindustri\w*",
+    "Handel og forbruk": r"\bhandel\w*|\bdetaljhandel\w*|\bbutikk\w*",
+    "Telekom og media": r"\btelekom\w*|\bmedie\w*|\bmedia\b",
+    "Bygg og anlegg": r"\bbygg\w*|\banleggs\w*",
+    "Transport og logistikk": r"\btransport\w*|\blogistikk\w*|\bflyselskap\w*",
+}  # fmt: skip
+
+
+def named_sectors(question: str) -> dict[str, str]:
+    """Sector -> the word in the question that names it. "Norges Bank" (the exchange rates) is
+    not a sector."""
+    text = re.sub(r"norges bank\w*", " ", question.casefold())
+    hits = {}
+    for sector, pattern in WORDS.items():
+        m = re.search(pattern, text)
+        if m:
+            hits[sector] = m.group(0)
+    return hits
+
 
 # Prefix of the NACE code -> sector. Longest prefix wins. Only codes that leave no doubt.
 RULES = {
@@ -38,6 +95,8 @@ RULES = {
     "42": "Bygg og anlegg", "43": "Bygg og anlegg", "21": "Helse og bioteknologi",
     "86": "Helse og bioteknologi", "47": "Handel og forbruk", "49": "Transport og logistikk",
     "51": "Transport og logistikk", "53": "Transport og logistikk",
+    # Added after the first runs: the model put Yara (20.15, fertiliser) in seafood.
+    "20": "Industri",
 }  # fmt: skip
 
 MODEL = os.environ.get("BORS_MODEL", "qwen3:14b")
@@ -51,25 +110,12 @@ PROMPT = """Plasser selskapet i én sektor ut fra hva konsernet tjener pengene s
 Et holdingselskap plasseres etter virksomheten i datterselskapene.
 
 Sektorene:
-- Sjømat: oppdrett, fiske, fiskefôr og foredling av sjømat.
-- Shipping: eier eller driver skip som frakter gods eller passasjerer.
-- Olje og gass: leter etter og produserer olje og gass selv.
-- Oljeservice og offshore: rigger, boring, utstyr og tjenester til olje- og gassfelt.
-- Kraft og fornybar: produserer eller selger strøm, fjernvarme, sol, vind eller hydrogen.
-- Bank, finans og forsikring: bank, kreditt, forsikring, fond og inkasso.
-- Eiendom: eier, leier ut eller utvikler eiendom.
-- Teknologi: programvare, IT-tjenester, elektronikk og nettjenester.
-- Helse og bioteknologi: legemidler, medisinsk utstyr, helsetjenester og bioteknologi.
-- Industri: produserer maskiner, materialer eller andre varer, og ingeniørtjenester.
-- Handel og forbruk: butikker, netthandel, merkevarer, mat og drikke, hotell og reise.
-- Telekom og media: telefoni, nett, TV, aviser og annonseplattformer.
-- Bygg og anlegg: bygger hus, veier og anlegg.
-- Transport og logistikk: transport på land og i luften, havner og lager.
-- Annet: passer ikke i noen av de andre.
+{sector_lines}
 
 Svar med JSON: sektor og en kort begrunnelse på norsk (én setning).
 
 {facts}"""
+PROMPT = PROMPT.replace("{sector_lines}", "\n".join(f"- {k}: {v}" for k, v in DESCRIPTIONS.items()))
 
 
 def half(lei: str) -> str:

@@ -30,6 +30,10 @@ VERSIONS = [
     ("sporsmal-qwen3_14b", "3", "Sjekken leser tusenskille med smalt mellomrom og datoer riktig. "
      "Meldingen ved tilbakesending sier at tallene som er slått opp, skal stå."),
     ("sporsmal-gpt-oss_20b", "3", "Samme som over."),
+    ("sporsmal-qwen3_14b-v4", "4", "Verdier utenfor en fast liste avvises. Sammenligning krever "
+     "sektor eller «alle»; nevner spørsmålet en bransje, sendes «alle» tilbake én gang. Agenten "
+     "får en kort beskrivelse av hver sektor. Nytt spørsmål om rederier (22 i alt)."),
+    ("sporsmal-gpt-oss_20b-v4", "4", "Samme som over."),
 ]  # fmt: skip
 
 

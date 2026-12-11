@@ -469,8 +469,8 @@
  },
  "5967007LIEEXZXGYXC05": {
   "sektor": "Industri",
-  "kilde": "modell",
-  "nace_sektor": null,
+  "kilde": "nace",
+  "nace_sektor": "Industri",
   "modell_sektor": "Industri",
   "begrunnelse": "Borregaard produserer spesialiserte biokjemikalier og biomaterialer, som tilhører industriell produksjon av kjemiske råvarer.",
   "modell": "qwen3:14b",
@@ -829,8 +829,8 @@
  },
  "549300CVBE06T0SH6T76": {
   "sektor": "Industri",
-  "kilde": "modell",
-  "nace_sektor": null,
+  "kilde": "nace",
+  "nace_sektor": "Industri",
   "modell_sektor": "Industri",
   "begrunnelse": "Elkem ASA produserer avanserte materialer som siliconer og karbonløsninger, noe som faller under industri-sektoren som produserer maskiner, materialer og andre varer.",
   "modell": "qwen3:14b",
@@ -2772,9 +2772,9 @@
   "instruks": 2
  },
  "213800WKOUWXWFJ5Z514": {
-  "sektor": "Sjømat",
-  "kilde": "modell",
-  "nace_sektor": null,
+  "sektor": "Industri",
+  "kilde": "nace",
+  "nace_sektor": "Industri",
   "modell_sektor": "Sjømat",
   "begrunnelse": "Yara International ASA produserer gjødsel og nitrogenforbindelser som brukes i oppdrett av fisk og akvaskap, noe som plasserer selskapet i sjømatsektoren.",
   "modell": "qwen3:14b",

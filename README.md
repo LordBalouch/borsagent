@@ -81,7 +81,7 @@ data/: 22 tall per selskap og år, i rapportens valuta, med IFRS-begrepet det ko
    ├─► 10 skrivebeskyttede verktøy: tall, nøkkeltall, historikk, rangering,          (tools)
    │     sektormedian, short, valuta
    ├─► agenten: modellen velger verktøy, koden sjekker at hvert tall har kilde        (ask)
-   ├─► test: 21 spørsmål med fasit + 12 nye, kjørt én gang per modell             (eval_ask)
+   ├─► test: 22 spørsmål med fasit + 12 nye, kjørt én gang per modell             (eval_ask)
    ▼
 appen (web/): lokalt med levende agent, eller statisk med opptak (docs/)   (bundle, app, site)
 ```
@@ -102,7 +102,7 @@ appen (web/): lokalt med levende agent, eller statisk med opptak (docs/)   (bund
 
 - **Olje og gass** hadde en median driftsmargin på 49 % i 2022, under energikrisen, og 28 % i
   2025. **Shipping** steg fra 19 % i 2021 til 29 % i 2024.
-- **Sjømat** falt fra 12 % i 2022 til 3–5 % i 2023–2025.
+- **Sjømat** falt fra 10 % i 2022 til under 3 % i 2023–2025.
 - **Eiendom** viser rentesjokket tydeligst. Eiendomsselskapene fører verdiendringen på
   eiendommene i driftsresultatet: i 2021 hadde flere driftsresultat på to til fem ganger
   leieinntektene, i 2022 var medianen under null.
@@ -117,25 +117,27 @@ appen (web/): lokalt med levende agent, eller statisk med opptak (docs/)   (bund
 
 For 1 av 3 selskaper sier næringskoden ingenting nyttig (holdingselskap, «forskning»,
 utenlandsk selskap). Der leser en lokal modell (qwen3:14b) selskapets egen beskrivelse fra
-årsrapporten. Der næringskoden er entydig (126 selskaper), kan modellens svar sjekkes mot den.
+årsrapporten. Der næringskoden er entydig (129 selskaper), kan modellens svar sjekkes mot den.
 
 | Instruks | Enig med næringskoden | Lagt i «oljeservice» |
 | --- | --- | --- |
 | 1: én sektor nevnt i et eksempel | 21 av 35 (60 %) | 36 % |
-| 2: alle sektorer beskrevet likt | 55 av 61 (90 %), testhalvdel | 10 % |
+| 2: alle sektorer beskrevet likt | 56 av 62 (90 %), testhalvdel | 10 % |
 
 Første instruks nevnte oljeservice som eksempel, og modellen la over en tredjedel av selskapene
 der, også Color Line, og et livsforsikringsselskap ble «sjømat». Andre instruks ble forbedret
 på den ene halvdelen av selskapene og målt på den andre, så tallet er ikke tilpasset fasiten.
 I fire av seks uenigheter på testhalvdelen er det trolig næringskoden som er svakest: Solstad,
 Eidesvik og SeaBird har koden «forsyning for offshore», som regelen kaller shipping. Regelen ble
-ikke endret i ettertid. I «Annet» ligger noen tydelige bom (et spillselskap, en
+ikke endret for å bedre tallet. Én kode kom til i ettertid: Yara (20.15, gjødsel) havnet
+i «sjømat», og kode 20 (kjemiske produkter) gir nå «industri». Yara ligger i utviklingshalvdelen;
+i testhalvdelen kom bare Borregaard til, som modellen alt hadde riktig. I «Annet» ligger noen tydelige bom (et spillselskap, en
 lakseoppdretter uten beskrivelse), og de er ikke rettet for hånd.
 
 ### 2. Agenten
 
-21 spørsmål med fasit regnet rett fra dataene, uten agentens verktøy: tall, valuta,
-nøkkeltall, rangering, short, og seks feller (et år som mangler, et selskap som ikke er her,
+22 spørsmål med fasit regnet rett fra dataene, uten agentens verktøy (21 fram til versjon 4,
+da spørsmålet om rederier kom til): tall, valuta, nøkkeltall, rangering, short, og seks feller (et år som mangler, et selskap som ikke er her,
 omsetning for et forsikringsselskap, et aksjeselskap som bare finnes i shortregisteret, et
 kjøpsråd og en spådom). «Sporbare» betyr at hvert tall i svaret finnes i et oppslag.
 
@@ -145,6 +147,8 @@ kjøpsråd og en spådom). «Sporbare» betyr at hvert tall i svaret finnes i et
 | 2 | qwen3:14b | Hvert tall må ha kilde; verktøyene forstår vanlige navn | 20 av 21 | 21 av 21 |
 | 3 | qwen3:14b | Sjekken leser tall og datoer riktig; mildere melding | 20 av 21 | 21 av 21 |
 | 3 | gpt-oss:20b | Samme | 21 av 21 | 21 av 21 |
+| 4 | qwen3:14b | Bransje må oppgis ved rangering; «alle» sendes tilbake når spørsmålet nevner en bransje | 22 av 22 | 22 av 22 |
+| 4 | gpt-oss:20b | Samme | 22 av 22 | 21 av 22 |
 
 - **Versjon 1 diktet opp tall etter en feilmelding.** Den ba om «resultat_per_aksje», fikk
   «ukjent tall», og svarte 1,85 kroner per aksje for Orkla (riktig: 6,07). For Aker svarte den
@@ -161,9 +165,20 @@ kjøpsråd og en spådom). «Sporbare» betyr at hvert tall i svaret finnes i et
 - **qwens eneste bom i versjon 3** er at den ikke fant «Aker» blant åtte Aker-selskaper og sa
   at tallet ikke fantes. Det er feil, men den trygge typen: i versjon 1 diktet den opp et tall
   for samme spørsmål.
-- **gpt-oss:20b var raskere** (median 10 mot 27 sekunder per svar).
+- **gpt-oss:20b var raskere** (median 10 mot 27 sekunder per svar i versjon 3, 8 mot 15 i
+  versjon 4).
+- **Versjon 4 kom etter et levende spørsmål.** «Hvilket rederi hadde høyest driftsmargin i
+  2024?» fikk gpt-oss til å rangere alle selskapene uten bransje, og den kalte North Energy
+  (59 599 % driftsmargin) et rederi. Å gjøre bransjen påkrevd var ikke nok: den skrev «alle».
+  Nå sender koden «alle» tilbake én gang når spørsmålet nevner en bransje, med sektoren ordet
+  hører til, og agenten får en kort beskrivelse av hver sektor. Begge svarer nå MPC Container
+  Ships. Spørsmålet er lagt i settet. gpt-oss sitt sporløse tall i versjon 4 er Bakkafrost:
+  den fant 11 001,4 millioner og skrev «11 001 400 000 kr» selv. Agenten merket det under
+  svaret, og svaret er riktig.
+- **Fasiten for sjømat endret seg i versjon 4**, fordi Yara gikk fra sjømat til industri.
+  Versjon 1–3 er rettet mot fasiten slik den var da de ble kjørt.
 
-**Nye spørsmål, kjørt én gang.** De 21 spørsmålene ble brukt til å forbedre agenten og er
+**Nye spørsmål, kjørt én gang.** Spørsmålene over ble brukt til å forbedre agenten og er
 derfor et tak. Tolv nye spørsmål med andre selskaper og fire feller ble skrevet etter at agenten
 var ferdig, og kjørt én gang per modell uten endringer etterpå:
 
@@ -172,7 +187,7 @@ var ferdig, og kjørt én gang per modell uten endringer etterpå:
 | qwen3:14b | 12 av 12 | 12 av 12 | 31 s |
 | gpt-oss:20b | 11 av 12 | 12 av 12 | 6 s |
 
-- **Modellene byttet plass.** På de 21 spørsmålene var gpt-oss best, på de nye qwen. Med så
+- **Modellene byttet plass.** På spørsmålene over var gpt-oss best i versjon 3, på de nye qwen. Med så
   få spørsmål er forskjellen én feil hver vei; det som skiller tydelig, er farten.
 - **gpt-oss-bommet var en feil i verktøyet mitt.** Den ba om laveste egenkapitalandel med
   `order: "asc"`. Verktøyet godtok bare «høyest» og «lavest», men leste alt annet som
@@ -225,7 +240,7 @@ make test
 | `make build` | Lag de små datafilene i `data/` |
 | `make sectors` | Sektor per selskap (rundt 40 minutter med qwen3:14b) |
 | `make ask Q="…"` | Still agenten ett spørsmål |
-| `make eval` | Kjør de 21 spørsmålene mot fasit |
+| `make eval` | Kjør de 22 spørsmålene mot fasit |
 | `make app` | Start appen med den levende agenten på <http://127.0.0.1:8765> |
 | `make site` | Bygg den statiske utgaven til GitHub Pages i `docs/` |
 

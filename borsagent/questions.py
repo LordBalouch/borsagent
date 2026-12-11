@@ -98,6 +98,10 @@ def questions(companies: dict, rows: dict, fx: dict) -> list[Question]:
                  "name", [biggest_revenue_nok(2024).split()[0]]),
         Question("beste-shipping", "Hvilket shippingselskap hadde høyest driftsmargin i 2024?",
                  "name", [best_margin("Shipping", 2024).split()[0]]),
+        # Added for version 4: gpt-oss ranked every company for "rederi" and named one that is
+        # not a shipping company. Same key as above, other word.
+        Question("rederi", "Hvilket rederi hadde høyest driftsmargin i 2024?",
+                 "name", [best_margin("Shipping", 2024).split()[0]]),
         Question("median-sjomat", "Hva var median egenkapitalandel for sjømatselskapene i 2024?",
                  "all", [median_equity_ratio("Sjømat", 2024)]),
         Question("short-mest", "Hvilken aksje er mest shortet nå?", "name",

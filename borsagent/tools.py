@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from .items import BY_KEY, ITEMS, RATIO_BY_KEY, RATIOS
-from .sectors import SECTORS
+from .sectors import DESCRIPTIONS, SECTORS
 
 ROOT = Path(__file__).resolve().parent.parent
 YEARS = range(2021, 2026)
@@ -235,7 +235,16 @@ def compare(store: Store, args: dict) -> dict:
     year = int(args.get("year") or max(YEARS))
     if year not in YEARS:
         raise ToolError(f"Årene som finnes er {YEARS.start}–{YEARS.stop - 1}.")
-    sector = _sector(args.get("sector"))
+    # The sector must be named, also when the answer is every company ("alle"). gpt-oss once
+    # left it empty for "Hvilket rederi ...", got every company back and called the top one,
+    # an investment company, a shipping company.
+    asked = (args.get("sector") or "").strip()
+    if not asked:
+        raise ToolError(
+            "sector mangler. Skriv sektoren spørsmålet gjelder, eller «alle» for "
+            f"alle selskaper. Sektorene er: {', '.join(SECTORS)}."
+        )
+    sector = None if asked.casefold() == "alle" else _sector(asked)
     rows, missing = [], 0
     for lei, by_year in store.by_company.items():
         if sector and store.sector(lei) != sector:
@@ -350,11 +359,12 @@ TOOLS = {t.name: t for t in [
          key_ratios, ("company",)),
     Tool("history", "Ett tall eller nøkkeltall for ett selskap, år for år.",
          {"company": _S, "metric": _S}, history, ("company", "metric")),
-    Tool("compare", "Ranger selskaper på ett tall eller nøkkeltall ett år, eventuelt i én "
-         "sektor. Beløp er i millioner NOK.",
-         {"metric": _S, "year": _I, "sector": _S,
+    Tool("compare", "Ranger selskaper på ett tall eller nøkkeltall ett år, i én sektor eller "
+         "blant alle. Beløp er i millioner NOK.",
+         {"metric": _S, "year": _I,
+          "sector": {"type": "string", "description": "Sektoren spørsmålet gjelder, eller «alle»."},
           "order": {"type": "string", "enum": ["høyest", "lavest"]}, "limit": _I},
-         compare, ("metric",)),
+         compare, ("metric", "sector")),
     Tool("sector_overview", "Median av ett tall eller nøkkeltall per sektor ett år.",
          {"metric": _S, "year": _I}, sector_overview, ("metric",)),
     Tool("short_interest", "Shortposisjoner i ett selskap fra Finanstilsynet: sum nå, høyeste "
@@ -391,7 +401,7 @@ def context(store: Store) -> dict:
         "år": [YEARS.start, YEARS.stop - 1],
         "kilder": "Årsrapporter i ESEF-format fra selskaper på Oslo Børs (filings.xbrl.org), "
         "Finanstilsynets shortregister, Norges Banks valutakurser",
-        "sektorer": SECTORS,
+        "sektorer": DESCRIPTIONS,
         "beløp": "millioner; mill_nok er omregnet med Norges Banks kurs",
         "short_oppdatert": store.short["oppdatert"],
     }

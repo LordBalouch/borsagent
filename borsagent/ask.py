@@ -14,6 +14,7 @@ import os
 import urllib.request
 from dataclasses import dataclass, field
 
+from .sectors import named_sectors
 from .tools import TOOLS, Store, ToolError, context, run
 from .trace import untraced
 
@@ -48,6 +49,10 @@ NO_SOURCE = (
     "slå dem opp. Tallene du faktisk fant i oppslagene, skal stå. Gjett aldri et tall."
 )
 WARNING = "\n\n(Merk: {numbers} kunne ikke spores til et oppslag.)"
+SECTOR_HINT = (
+    "Spørsmålet nevner {words}. Bruk sector {sectors} i stedet for «alle». Gjelder spørsmålet "
+    "virkelig alle selskaper, send «alle» igjen."
+)
 
 
 @dataclass
@@ -94,6 +99,7 @@ def ask(question: str, store: Store | None = None, chat=None, model: str = MODEL
     messages = [{"role": "system", "content": system}, {"role": "user", "content": question}]
     lookups: list[Lookup] = []
     nudged = False
+    sector_nudged = False
     for round_ in range(1, MAX_ROUNDS + 1):
         say({"type": "tenker", "runde": round_})
         message = chat(messages, tools)
@@ -126,6 +132,21 @@ def ask(question: str, store: Store | None = None, chat=None, model: str = MODEL
                     args = {}
             lookup = Lookup(fn.get("name", ""), args)
             try:
+                # Ranking every company when the question names a sector is sent back once.
+                named = named_sectors(question)
+                if (
+                    lookup.tool == "compare"
+                    and named
+                    and not sector_nudged
+                    and str(args.get("sector") or "").strip().casefold() == "alle"
+                ):
+                    sector_nudged = True
+                    raise ToolError(
+                        SECTOR_HINT.format(
+                            words=", ".join(f"«{w}»" for w in named.values()),
+                            sectors=" eller ".join(f"«{s}»" for s in named),
+                        )
+                    )
                 lookup.result = run(store, lookup.tool, args)
                 content = json.dumps(lookup.result, ensure_ascii=False)
             except (ToolError, ValueError, TypeError, KeyError) as exc:
